@@ -1,0 +1,141 @@
+---
+id: ASVS-V17-WEBRTC-001
+priority: P3
+reference: "OWASP ASVS v5.0.0 | V17 WebRTC"
+description: "Trigger when implementing WebRTC or real-time media features"
+globs: ["apps/**/src/**"]
+alwaysApply: false
+---
+
+# ASVS-V17-WEBRTC-001: WebRTC
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-asvs/V17-webrtc.mdc`. **Index:** [README.mdc](./README.mdc). Requirement IDs use `v5.0.0-{chapter}.{section}.{requirement}` per [OWASP ASVS v5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0).
+
+---
+
+## 1. Context and scope
+
+Applies to **ASVS V17** (WebRTC) when mapping automated checks or audits to the upstream standard.
+
+## Requirement index
+
+Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-asvs/V17-webrtc.mdc` + `v5.0.0-V1.1.1` (version-prefixed ID), or the file-level YAML `id`.
+
+| ID | Level | Summary |
+|----|-------|---------|
+| [v5.0.0-V17.1.1](#v17-1-1) | L2 | Verify that the Traversal Using Relays around NAT (TURN) service only allows ac… |
+| [v5.0.0-V17.1.2](#v17-1-2) | L3 | Verify that the Traversal Using Relays around NAT (TURN) service is not suscept… |
+| [v5.0.0-V17.2.1](#v17-2-1) | L2 | Verify that the key for the Datagram Transport Layer Security (DTLS) certificat… |
+| [v5.0.0-V17.2.2](#v17-2-2) | L2 | Verify that the media server is configured to use and support approved Datagram… |
+| [v5.0.0-V17.2.3](#v17-2-3) | L2 | Verify that Secure Real-time Transport Protocol (SRTP) authentication is checke… |
+| [v5.0.0-V17.2.4](#v17-2-4) | L2 | Verify that the media server is able to continue processing incoming media traf… |
+| [v5.0.0-V17.2.5](#v17-2-5) | L3 | Verify that the media server is able to continue processing incoming media traf… |
+| [v5.0.0-V17.2.6](#v17-2-6) | L3 | Verify that the media server is not susceptible to the "ClientHello" Race Condi… |
+| [v5.0.0-V17.2.7](#v17-2-7) | L3 | Verify that any audio or video recording mechanisms associated with the media s… |
+| [v5.0.0-V17.2.8](#v17-2-8) | L3 | Verify that the Datagram Transport Layer Security (DTLS) certificate is checked… |
+| [v5.0.0-V17.3.1](#v17-3-1) | L2 | Verify that the signaling server is able to continue processing legitimate inco… |
+| [v5.0.0-V17.3.2](#v17-3-2) | L2 | Verify that the signaling server is able to continue processing legitimate sign… |
+
+---
+## 2. Core constraints
+
+#### v5.0.0-V17.1.1
+
+**ASVS:** `V17.1.1` (level **L2**) · **Section:** TURN Server
+
+**Verify that:** Verify that the Traversal Using Relays around NAT (TURN) service only allows access to IP addresses that are not reserved for special purposes (e.g., internal networks, broadcast, loopback). Note that this applies to both IPv4 and IPv6 addresses.
+
+---
+
+#### v5.0.0-V17.1.2
+
+**ASVS:** `V17.1.2` (level **L3**) · **Section:** TURN Server
+
+**Verify that:** Verify that the Traversal Using Relays around NAT (TURN) service is not susceptible to resource exhaustion when legitimate users attempt to open a large number of ports on the TURN server.
+
+---
+
+#### v5.0.0-V17.2.1
+
+**ASVS:** `V17.2.1` (level **L2**) · **Section:** Media
+
+**Verify that:** Verify that the key for the Datagram Transport Layer Security (DTLS) certificate is managed and protected based on the documented policy for management of cryptographic keys.
+
+---
+
+#### v5.0.0-V17.2.2
+
+**ASVS:** `V17.2.2` (level **L2**) · **Section:** Media
+
+**Verify that:** Verify that the media server is configured to use and support approved Datagram Transport Layer Security (DTLS) cipher suites and a secure protection profile for the DTLS Extension for establishing keys for the Secure Real-time Transport Protocol (DTLS-SRTP).
+
+---
+
+#### v5.0.0-V17.2.3
+
+**ASVS:** `V17.2.3` (level **L2**) · **Section:** Media
+
+**Verify that:** Verify that Secure Real-time Transport Protocol (SRTP) authentication is checked at the media server to prevent Real-time Transport Protocol (RTP) injection attacks from leading to either a Denial of Service condition or audio or video media insertion into media streams.
+
+---
+
+#### v5.0.0-V17.2.4
+
+**ASVS:** `V17.2.4` (level **L2**) · **Section:** Media
+
+**Verify that:** Verify that the media server is able to continue processing incoming media traffic when encountering malformed Secure Real-time Transport Protocol (SRTP) packets.
+
+---
+
+#### v5.0.0-V17.2.5
+
+**ASVS:** `V17.2.5` (level **L3**) · **Section:** Media
+
+**Verify that:** Verify that the media server is able to continue processing incoming media traffic during a flood of Secure Real-time Transport Protocol (SRTP) packets from legitimate users.
+
+---
+
+#### v5.0.0-V17.2.6
+
+**ASVS:** `V17.2.6` (level **L3**) · **Section:** Media
+
+**Verify that:** Verify that the media server is not susceptible to the "ClientHello" Race Condition vulnerability in Datagram Transport Layer Security (DTLS) by checking if the media server is publicly known to be vulnerable or by performing the race condition test.
+
+---
+
+#### v5.0.0-V17.2.7
+
+**ASVS:** `V17.2.7` (level **L3**) · **Section:** Media
+
+**Verify that:** Verify that any audio or video recording mechanisms associated with the media server are able to continue processing incoming media traffic during a flood of Secure Real-time Transport Protocol (SRTP) packets from legitimate users.
+
+---
+
+#### v5.0.0-V17.2.8
+
+**ASVS:** `V17.2.8` (level **L3**) · **Section:** Media
+
+**Verify that:** Verify that the Datagram Transport Layer Security (DTLS) certificate is checked against the Session Description Protocol (SDP) fingerprint attribute, terminating the media stream if the check fails, to ensure the authenticity of the media stream.
+
+---
+
+#### v5.0.0-V17.3.1
+
+**ASVS:** `V17.3.1` (level **L2**) · **Section:** Signaling
+
+**Verify that:** Verify that the signaling server is able to continue processing legitimate incoming signaling messages during a flood attack. This should be achieved by implementing rate limiting at the signaling level.
+
+---
+
+#### v5.0.0-V17.3.2
+
+**ASVS:** `V17.3.2` (level **L2**) · **Section:** Signaling
+
+**Verify that:** Verify that the signaling server is able to continue processing legitimate signaling messages when encountering malformed signaling message that could cause a denial of service condition. This could include implementing input validation, safely handling integer overflows, preventing buffer overflows, and employing other robust error-handling techniques.
+
+---
+
+## 3. Related
+
+- [ASVS index](./README.mdc)
+- [OWASP ASVS v5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0)

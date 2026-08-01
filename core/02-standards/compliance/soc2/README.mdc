@@ -1,0 +1,28 @@
+---
+id: COMPLIANCE-SOC2-INDEX
+priority: P1
+reference: "SOC 2 | Trust Services Criteria"
+description: "Trigger when citing SOC 2 TSC common criteria for @compliance tests"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+# COMPLIANCE-SOC2-INDEX: SOC 2 Trust Services Criteria
+
+**Source:** AICPA Trust Services Criteria. **Index:** [compliance/README.mdc](../README.mdc). **Mapping:** [compliance/mappings/soc2-mapping.md](../../../../compliance/mappings/soc2-mapping.md).
+
+**Requirement IDs:** `SOC2-{criteria}` (e.g. `SOC2-CC7.1`).
+
+## Topic index (Common Criteria)
+
+| ID | Criteria area | File |
+|----|---------------|------|
+| COMPLIANCE-SOC2-CC6-001 | CC6 Logical and physical access | [`CC6-logical-access.mdc`](./CC6-logical-access.mdc) |
+| COMPLIANCE-SOC2-CC7-001 | CC7 System operations | [`CC7-system-operations.mdc`](./CC7-system-operations.mdc) |
+| COMPLIANCE-SOC2-CC8-001 | CC8 Change management | [`CC8-change-management.mdc`](./CC8-change-management.mdc) |
+
+## Composer usage
+
+```text
+Map stability test to @docs/defaults/core/02-standards/compliance/soc2/CC7-system-operations.mdc (SOC2-CC7.1).
+```

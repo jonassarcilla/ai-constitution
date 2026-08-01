@@ -1,0 +1,71 @@
+---
+id: COMPLIANCE-WCAG-V02-001
+priority: P1
+reference: "WCAG 2.1 | Principle 2 Operable"
+description: "Trigger when verifying keyboard access, timing, seizures, navigation, and input modalities"
+globs: ["packages/react/*/src/**", "apps/**/src/**"]
+alwaysApply: false
+---
+
+# COMPLIANCE-WCAG-V02-001: Operable
+
+**Canonical path:** `docs/defaults/core/02-standards/compliance/wcag/V02-operable.mdc`. **Index:** [README.mdc](./README.mdc).
+
+---
+
+## 1. Context and scope
+
+Principle **2 Operable** — UI components and navigation must be operable (keyboard, sufficient time, no seizure triggers, navigable).
+
+Implementation patterns: [`a11y.mdc`](../../a11y.mdc) §2 (keyboard), §5.2 (VSCode widgets). Testing: [`reactjs/a11y-testing.mdc`](../../reactjs/a11y-testing.mdc).
+
+## Requirement index
+
+| ID | Level | Summary |
+|----|-------|---------|
+| [WCAG-2.1-2.1.1](#wcag-2-1-2-1-1) | A | Keyboard — all functionality available via keyboard |
+| [WCAG-2.1-2.4.7](#wcag-2-1-2-4-7) | AA | Focus visible — keyboard focus indicator visible |
+| [WCAG-2.2-2.5.8](#wcag-2-2-2-5-8) | AA | Target size minimum (24×24 CSS px) |
+| *Reserved* | — | Add rows (e.g. 2.4.3 Focus Order) when `@compliance` tests cite them |
+
+---
+
+## 2. Core constraints
+
+### WCAG-2.1-2.1.1
+
+**Keyboard (Level A).** Every interactive VSCode component and the host project widget must be operable without a pointing device.
+
+| Pattern | Requirement | Verified in |
+|---------|-------------|-------------|
+| Native `button` | Space and Enter activate | `Button`, `IconButton`, `SplitIconButton` `@compliance` |
+| `role="switch"` | Space and Enter toggle | `ToggleButton.compliance.test.tsx` |
+| Native checkbox | Space toggles | `Checkbox.compliance.test.tsx` |
+| Text input | Tab focuses; typing updates value | `TextField.compliance.test.tsx` |
+| Listbox APG | ArrowDown opens; Enter selects; Escape closes + refocus trigger | `Dropdown.compliance.test.tsx`, `TypePill` (§2.1) |
+| Tab strip | Tab to item; Enter/Space selects | `ActivityBar.compliance.test.tsx` |
+| Button group | Tab through children; Space/Enter on each | `ButtonGroup.compliance.test.tsx` |
+
+**Gaps (track in component backlog):** `Dialogs` focus trap + Escape; `Labels` actionable chips; full `VscodeShell` tab order.
+
+### WCAG-2.1-2.4.7
+
+**Focus Visible (Level AA).** Interactive controls use `:focus-visible` (or design-system equivalent) so keyboard users see which element is focused. See [`A11Y-002`](../../a11y.mdc#a11y-002). Verified manually in Storybook and browser specs where focus ring CSS is asserted.
+
+### WCAG-2.2-2.5.8
+
+**Target Size (Minimum) (Level AA, WCAG 2.2).** Pointer targets are at least **24×24 CSS pixels**, or have sufficient spacing so that a 24px diameter circle centered on each target does not intersect another target or the edge of another undersized target.
+
+**the host project UI kit:**
+
+- `Button`, `IconButton`, `Checkbox`, and activity bar items meet minimum hit area via padding tokens.
+- At **200% zoom**, verify primary controls remain easy to hit — [`REACT-007-D-B`](../../reactjs/a11y-magnification.mdc#react-007-d-b).
+
+---
+
+## 3. Related
+
+- [a11y.mdc](../../a11y.mdc) — keyboard and focus patterns
+- [reactjs/a11y-magnification.mdc](../../reactjs/a11y-magnification.mdc) — zoom and magnifier verification
+- [V04-robust.mdc](./V04-robust.mdc) — 4.1.2 Name, Role, Value
+- [V01-perceivable.mdc](./V01-perceivable.mdc)

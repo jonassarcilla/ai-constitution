@@ -1,74 +1,60 @@
 # ai-constitution
 
-Reusable Cursor agent-rules pack (`.mdc` / `.md`) for TypeScript / React engineering standards: Clean Code, OWASP ASVS/WSTG, WCAG, Biome, and related shards.
+Shared engineering standards for AI coding agents (Cursor, Claude Code, Copilot, Codex, …).
 
-Intended to be mounted by host repositories at **`docs/defaults`** via **git submodule**. Hosts keep product-specific rules under **`docs/overrides/`**.
-
-## Precedence
-
-**`docs/overrides/` > `docs/defaults/` > none.**
-
-Same concern in both trees → override wins. Empty `overrides/` is valid (pure defaults).
+Hosts mount this repo as a **git submodule** at `docs/defaults`. Product rules stay in the host under `docs/overrides/`.
 
 ## Layout
 
 ```text
-00-global/          # meta-rules, defaults-index
-01-architecture/    # portable patterns (twelve-factor)
-02-standards/       # TS, React, security, compliance, clean-code, …
-templates/          # rule-blueprint
-troubleshooting/    # portable ops notes
-scripts/            # sync-asvs-mdc, sync-wstg-mdc
+core/                 # shared standards (one source of truth)
+  00-global/
+  01-architecture/
+  02-standards/       # TS, React, OWASP, WCAG, Clean Code, …
+  templates/
+  troubleshooting/
+  scripts/            # OWASP sync
+cursor/               # Cursor adapter (.cursor/rules pointers)
+claude/               # Claude Code adapter (CLAUDE.md template)
+copilot/              # GitHub Copilot adapter
+codex/                # AGENTS.md / Codex adapter
 examples/
-  overrides-minimal/  # starter host override pack
+  overrides-minimal/
 ```
 
-## Install in a host repo
+**Do not duplicate standards under tool folders.** Adapters only wire each tool into `core/`.
+
+## Precedence (in a host)
+
+`docs/overrides/` > `docs/defaults/core/` > none.
+
+## Install
 
 ```bash
 git submodule add git@github.com:jonassarcilla/ai-constitution.git docs/defaults
 git submodule update --init --recursive
-mkdir -p docs/overrides/00-global
+mkdir -p docs/overrides
 cp -R docs/defaults/examples/overrides-minimal/* docs/overrides/
 ```
 
-Wire Cursor path pointers under `.cursor/rules/` to `docs/defaults/...` and `docs/overrides/...`. Only the host `workspace-context.mdc` should use `alwaysApply: true`.
+### Pick tools (optional adapters)
 
-Keep root **`AGENT.md`** host-owned.
+| Tool | Install |
+|------|---------|
+| Cursor | `cp docs/defaults/cursor/rules/*.mdc .cursor/rules/` |
+| Claude | `cp docs/defaults/claude/CLAUDE.md ./CLAUDE.md` |
+| Copilot | `cp docs/defaults/copilot/copilot-instructions.md .github/copilot-instructions.md` |
+| Codex / AGENTS.md | `cp docs/defaults/codex/AGENTS.md ./AGENTS.md` |
 
-## Pin and update
-
-- **Pin a SHA** (recommended for apps): commit the submodule gitlink; CI runs `git submodule update --init --recursive`.
-- **Follow a branch:** `git submodule update --remote docs/defaults` then commit the new gitlink.
-
-## ID scheme
-
-Neutral prefixes in this pack: `TS-`, `BIOME-`, `REACT-`, `CC-`, `CR-`, `ASVS-`, `WSTG-`, `TEST-`, …  
-Host product rules should use a project prefix (e.g. `SF-*`) under `docs/overrides/`.
-
-Registry: [`00-global/defaults-index.mdc`](./00-global/defaults-index.mdc).
-
-## Sync OWASP chapters
-
-From a host that mounts this pack at `docs/defaults`:
-
-```bash
-node docs/defaults/scripts/sync-asvs-mdc.mjs
-node docs/defaults/scripts/sync-wstg-mdc.mjs
-```
-
-Or add host `package.json` scripts that call those paths.
-
-## Authoring
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md) and [`templates/rule-blueprint.mdc`](./templates/rule-blueprint.mdc).
+Cursor-only hosts skip Claude/Copilot/Codex copies. Cursor + Claude hosts install both adapters; both read the same `core/`.
 
 ## Versioning
 
-One semver for the whole pack. Hosts pin the submodule SHA or tag (e.g. `v0.1.0`).
+One semver for the whole pack. Tag releases (e.g. `v0.2.0`); hosts pin the submodule SHA/tag.
+
+## Sync OWASP chapters
 
 ```bash
-git tag -a v0.1.0 -m "Initial release"
-git push origin main --tags
+npm run sync:asvs-mdc   # or: node core/scripts/sync-asvs-mdc.mjs
+npm run sync:wstg-mdc
 ```
-

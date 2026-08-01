@@ -1,0 +1,36 @@
+---
+id: CC-INDEX
+priority: P2
+reference: "Clean Code chapter index"
+description: "Trigger when selecting which Clean Code chapter to @ for a review or refactor topic"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+**Canonical path:** `docs/defaults/core/02-standards/clean-code/README.mdc`. Consolidated rules: [`docs/defaults/core/02-standards/clean-code.mdc`](../clean-code.mdc). **Code reviews:** [`docs/defaults/core/02-standards/code-review.mdc`](../code-review.mdc) (bundle, severities, smell IDs). Source PDF in this directory.
+
+## Section reference IDs
+
+Each chapter file uses **`#### CC-CHnn-NNN`** headings (like **`#### v5.0.0-V1.2.1`** in owasp-asvs chapters). The summary [`clean-code.mdc`](../clean-code.mdc) uses **`#### CC-001`** … **`CC-014`**. Cite in prompts: `@03-functions.mdc` + `CC-CH03-012`, or `CC-007` for null handling.
+
+## Chapters
+
+- [`00-foreword.mdc`](./00-foreword.mdc) — `CC-CH00-FWD-001`
+- [`00-introduction.mdc`](./00-introduction.mdc)
+- [`01-clean-code.mdc`](./01-clean-code.mdc)
+- [`02-meaningful-names.mdc`](./02-meaningful-names.mdc)
+- [`03-functions.mdc`](./03-functions.mdc)
+- [`04-comments.mdc`](./04-comments.mdc)
+- [`05-formatting.mdc`](./05-formatting.mdc)
+- [`06-objects-and-data-structures.mdc`](./06-objects-and-data-structures.mdc)
+- [`07-error-handling.mdc`](./07-error-handling.mdc)
+- [`08-boundaries.mdc`](./08-boundaries.mdc)
+- [`09-unit-tests.mdc`](./09-unit-tests.mdc)
+- [`10-classes.mdc`](./10-classes.mdc)
+- [`11-systems.mdc`](./11-systems.mdc)
+- [`12-emergence.mdc`](./12-emergence.mdc)
+- [`13-concurrency.mdc`](./13-concurrency.mdc)
+- [`14-successive-refinement.mdc`](./14-successive-refinement.mdc)
+- [`15-junit-internals.mdc`](./15-junit-internals.mdc)
+- [`16-refactoring-serialdate.mdc`](./16-refactoring-serialdate.mdc)
+- [`17-smells-and-heuristics.mdc`](./17-smells-and-heuristics.mdc)

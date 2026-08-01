@@ -1,0 +1,47 @@
+---
+id: MASVS-M05-001
+priority: P2
+reference: "OWASP MASVS v2 | MASVS-NETWORK"
+description: "Trigger when mobile host app configures network/TLS (dormant until apps/mobile exists)"
+globs: ["apps/mobile/**"]
+alwaysApply: false
+---
+
+# MASVS-M05-001: Network
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-masvs/M05-network.mdc`. **Status:** Dormant — **host app only**.
+
+---
+
+## Requirement index
+
+| ID | Summary |
+|----|---------|
+| [MASVS-NETWORK-1](#masvs-network-1) | TLS for all API traffic |
+| [MASVS-NETWORK-2](#masvs-network-2) | Certificate pinning when required by policy |
+
+---
+
+## 2. Core constraints
+
+#### MASVS-NETWORK-1
+
+**MASVS:** MASVS-NETWORK · **Default scope:** host-app
+
+Host apps submitting form data must use HTTPS with modern TLS. No cleartext exceptions for authenticated endpoints.
+
+**Refs:** `v5.0.0-V12.*` · [WSTG weak crypto](../owasp-wstg/W09-weak-cryptography.mdc)
+
+---
+
+#### MASVS-NETWORK-2
+
+**MASVS:** MASVS-NETWORK · **Default scope:** host-app
+
+Certificate or public-key pinning is a host-app decision documented in SOA — not implemented inside the form library.
+
+---
+
+## 3. Related
+
+- [MASVS index](./README.mdc)

@@ -1,0 +1,99 @@
+---
+id: CC-CH11-001
+priority: P2
+reference: "Clean Code ch. 11"
+description: "Trigger when separating construction from use or thinning bootstrap"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+**Canonical path:** `docs/defaults/core/02-standards/clean-code/11-systems.mdc`. Part of **[Clean Code](https://github.com/jbarroso/clean-code)** chapter notes (see also `docs/defaults/core/02-standards/clean-code.mdc`). Source book: `Clean Code_ A Handbook of Agile Software Craftsmanship - Robert C. Martin.pdf`.
+
+**Chapter:** Chapter 11: Systems
+
+---
+
+## How Would You Build a City?
+
+#### CC-CH11-001
+
+
+Grow systems incrementally; avoid big-bang construction.
+
+## Separate Constructing a System from Using It
+
+#### CC-CH11-002
+
+
+- **Construction** (wiring, config, DI) is separate from **runtime use** (business logic).
+- Keep **`main`** / bootstrap thin; compose objects in a composition root or factory.
+
+## Separation of Main
+
+#### CC-CH11-003
+
+
+Entry points should only construct and delegate—no business rules in `main`.
+
+## Factories
+
+#### CC-CH11-004
+
+
+Encapsulate object graphs and hide `new` chains from application code.
+
+## Dependency Injection
+
+#### CC-CH11-005
+
+
+Inject abstractions at boundaries of volatility; eases testing and swapping implementations.
+
+## Scaling Up
+
+#### CC-CH11-006
+
+
+Defer premature distribution; scale when metrics justify it.
+
+## Cross-Cutting Concerns
+
+#### CC-CH11-007
+
+
+Logging, persistence, security—prefer composition/DI over scattering through domain code.
+
+## Test Drive the System Architecture
+
+#### CC-CH11-008
+
+
+Architecture should emerge from tests and incremental delivery, not upfront speculation alone.
+
+## Optimize Decision Making
+
+#### CC-CH11-009
+
+
+Defer irreversible decisions; keep options open until you have data.
+
+## Use Standards Wisely, When They Add Demonstrable Value
+
+#### CC-CH11-010
+
+
+Adopt standards that reduce cost—not ceremony for its own sake.
+
+## Systems Need Domain-Specific Languages
+
+#### CC-CH11-011
+
+
+Internal DSLs (fluent APIs, test helpers) clarify intent for your team’s vocabulary.
+
+## Conclusion
+
+#### CC-CH11-012
+
+
+Separate build from use; compose in one place; test architecture through delivery.

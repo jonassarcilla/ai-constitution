@@ -1,0 +1,56 @@
+---
+id: MASVS-M08-001
+priority: P1
+reference: "OWASP MASVS v2 | MASVS-PRIVACY"
+description: "Trigger when React Native or telemetry paths could leak PII (dormant until packages/react/native exists)"
+globs: ["packages/react/native/**", "packages/telemetry-ts/**"]
+alwaysApply: false
+---
+
+# MASVS-M08-001: Privacy
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-masvs/M08-privacy.mdc`. **Status:** Dormant for RN; telemetry globs active for `@screamform/telemetry-ts`.
+
+---
+
+## Requirement index
+
+| ID | Summary |
+|----|---------|
+| [MASVS-PRIVACY-1](#masvs-privacy-1) | No field values in logs or analytics |
+| [MASVS-PRIVACY-2](#masvs-privacy-2) | Scrub PII from telemetry spans |
+| [MASVS-PRIVACY-3](#masvs-privacy-3) | No screenshots of sensitive fields in debug tooling |
+
+---
+
+## 2. Core constraints
+
+#### MASVS-PRIVACY-1
+
+**MASVS:** MASVS-PRIVACY · **Default scope:** library
+
+Never log, print, or send form field values (especially passwords, tokens, government IDs) to console, crash reporters, or analytics from library code.
+
+**Refs:** `v5.0.0-V16.3.1` · [observability.mdc](../../observability.mdc)
+
+---
+
+#### MASVS-PRIVACY-2
+
+**MASVS:** MASVS-PRIVACY · **Default scope:** library + telemetry
+
+Telemetry attributes must not include raw user input. Use path keys and event names only.
+
+---
+
+#### MASVS-PRIVACY-3
+
+**MASVS:** MASVS-PRIVACY · **Default scope:** library
+
+Debug/story tooling for sensitive widgets must not capture screenshots with filled values by default.
+
+---
+
+## 3. Related
+
+- [MASVS index](./README.mdc) · [MASTG privacy tests](../owasp-mastg/T08-privacy-testing.mdc)

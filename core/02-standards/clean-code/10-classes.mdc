@@ -1,0 +1,102 @@
+---
+id: CC-CH10-001
+priority: P2
+reference: "Clean Code ch. 10"
+description: "Trigger when class size, SRP, or cohesion smells appear"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+**Canonical path:** `docs/defaults/core/02-standards/clean-code/10-classes.mdc`. Part of **[Clean Code](https://github.com/jbarroso/clean-code)** chapter notes (see also `docs/defaults/core/02-standards/clean-code.mdc`). Source book: `Clean Code_ A Handbook of Agile Software Craftsmanship - Robert C. Martin.pdf`.
+
+**Chapter:** Chapter 10: Classes
+
+---
+
+Classes belong to higher levels of code organization.
+
+## Class Organization 
+
+#### CC-CH10-001
+
+Like a newspapaer article:
+* public static constants
+* private static variables
+* private instance variables
+* public functions
+* private functions
+
+
+## Encapsulation 
+
+#### CC-CH10-002
+
+Utitlity functions should be private but could be protected to be accesible by tests in the same package.
+
+
+## Classes Should Be Small!
+
+#### CC-CH10-003
+
+... and then should be smaller than that!.
+
+With functions we count lines, with classes we count responsibilities.
+
+Too many responsibilities => God class.
+
+Avoid to include words like 'Processor, Manager, Super' in classnames => aggregation of responsibilities.
+
+Class **description in 25 words** without "if", "and", "or", "but"...
+
+
+## The Single Responsibility Principle
+
+#### CC-CH10-004
+
+**Classes should have one responsibility**--**one reason to change**.
+
+Too many of us think that we are done once the program works. We move on the next problem rather than going back and breaking the classes into decoupled units with single responsibilities.
+
+We have to organize system complexity. A developer should know where to look to find things and need only understand the directly affected complexity at any given time.
+
+We want systems composed of many small classes. Single responsibility and single reason to change. They colaborate with a few others to achieve the desired system behavior.
+
+
+## Cohesion
+
+#### CC-CH10-005
+
+Small number of instance variables => each method manipulates one or more of those variables. => more variables manipulate => more cohesive a method is.
+
+A class in which each variable is used by each method is maximally cohesive.
+
+
+## Maintaining Cohesion Results in Many Small Classes
+
+#### CC-CH10-006
+
+When classes lose cohesion split them!
+
+Breaking a large function into many smaller functions often gives us the opportunity to split several smaller classes out as well => better organization and more transparent structure.
+
+Do it with tests => write a test suit that verified the precise behavior of the first version. Then tiny little changes, one at a time to get the desired result.
+
+## Organizing for Change 
+
+#### CC-CH10-007
+
+**Open-Closed Principle** => Our classes should be open for extension but closed for modification.
+
+Allow new functionality via subclassing.
+
+We incorporate new features by extending the system, not by making modifications to existing code.
+
+## Isolating from Change
+
+#### CC-CH10-008
+
+**Dependency Inversion Principle (DIP)** => Classes should depend upon abstractions, not on concrete details.
+
+## Bibliography
+
+#### CC-CH10-009

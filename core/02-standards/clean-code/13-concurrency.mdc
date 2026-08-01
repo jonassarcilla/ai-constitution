@@ -1,0 +1,158 @@
+---
+id: CC-CH13-001
+priority: P2
+reference: "Clean Code ch. 13"
+description: "Trigger when adding threads, async workers, or shared mutable state"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+**Canonical path:** `docs/defaults/core/02-standards/clean-code/13-concurrency.mdc`. Part of **[Clean Code](https://github.com/jbarroso/clean-code)** chapter notes (see also `docs/defaults/core/02-standards/clean-code.mdc`). Source book: `Clean Code_ A Handbook of Agile Software Craftsmanship - Robert C. Martin.pdf`.
+
+**Chapter:** Chapter 13: Concurrency
+
+---
+
+## Why Concurrency? 
+
+#### CC-CH13-001
+
+
+## Myths and Misconceptions
+
+#### CC-CH13-002
+
+
+## Challenges 
+
+#### CC-CH13-003
+
+
+## Concurrency Defense Principles
+
+#### CC-CH13-004
+
+
+## Single Responsibility Principle 
+
+#### CC-CH13-005
+
+
+## Corollary: Limit the Scope of Data 
+
+#### CC-CH13-006
+
+
+## Corollary: Use Copies of Data 
+
+#### CC-CH13-007
+
+
+## Corollary: Threads Should Be as Independent as Possible 
+
+#### CC-CH13-008
+
+
+## Know Your Library 
+
+#### CC-CH13-009
+
+
+## Thread-Safe Collections
+
+#### CC-CH13-010
+
+
+## Know Your Execution Models 
+
+#### CC-CH13-011
+
+
+## Producer-Consumer
+
+#### CC-CH13-012
+
+
+## Readers-Writers
+
+#### CC-CH13-013
+
+
+## Dining Philosophers 
+
+#### CC-CH13-014
+
+
+## Beware Dependencies Between Synchronized Methods 
+
+#### CC-CH13-015
+
+
+## Keep Synchronized Sections Small
+
+#### CC-CH13-016
+
+
+## Writing Correct Shut-Down Code Is Hard
+
+#### CC-CH13-017
+
+
+## Testing Threaded Code 
+
+#### CC-CH13-018
+
+
+## Treat Spurious Failures as Candidate Threading Issues 
+
+#### CC-CH13-019
+
+
+## Get Your Nonthreaded Code Working First
+
+#### CC-CH13-020
+
+
+## Make Your Threaded Code Pluggable 
+
+#### CC-CH13-021
+
+
+## Make Your Threaded Code Tunable
+
+#### CC-CH13-022
+
+
+## Run with More Threads Than Processors
+
+#### CC-CH13-023
+
+
+## Run on Different Platforms 
+
+#### CC-CH13-024
+
+
+## Instrument Your Code to Try and Force Failures
+
+#### CC-CH13-025
+
+
+## Hand-Coded 
+
+#### CC-CH13-026
+
+
+## Automated 
+
+#### CC-CH13-027
+
+
+## Conclusion
+
+#### CC-CH13-028
+
+
+## Bibliography
+
+#### CC-CH13-029

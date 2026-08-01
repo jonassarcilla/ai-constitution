@@ -1,0 +1,81 @@
+---
+id: SECURITY-HOST-DEPLOY-001
+priority: P1
+reference: "the host project host-deploy integrity and hardening principles"
+description: "Trigger when designing host deploy, CI install, CDN/SRI, CSP/CloudFront headers, or production client protection for apps/*"
+globs: ["apps/**", "infra/**", "**/.github/workflows/**", "**/cdk/**"]
+alwaysApply: false
+---
+
+# SECURITY-HOST-DEPLOY-001: Host-deploy security
+
+**Canonical path:** `docs/defaults/core/02-standards/security/host-deploy-security.mdc`. **Hub:** [security/README.mdc](./README.mdc) (`SECURITY-INDEX`).
+
+---
+
+## 1. Context and scope
+
+Host apps (`apps/*`) and future AWS edge (CloudFront / CDK) own deploy hardening. Published `@screamform/*` packages stay environment-agnostic: no deploy secrets, no edge header injection, no production obfuscation in library builds.
+
+**Status:** standards for future deploy — document contracts now. **SRI:** enabled on `apps/demo-next` and `apps/screamdrive-hybrid` (`experimental.sri`, sha384). Implement CDK headers / Jscrambler when those surfaces land.
+
+---
+
+## 2. Principles
+
+#### HOST-DEPLOY-001
+
+| # | Principle | Meaning |
+|---|-----------|---------|
+| 1 | **Integrity ≠ secrecy ≠ obfuscation** | Lockfile / SRI prove bytes. CSP constrains sources. Jscrambler raises reverse-engineering cost. Do not conflate. |
+| 2 | **Verify at the boundary, fail closed** | Install / SRI / CSP mismatches fail the build or block the resource after enforce — no soft-ignore in production. |
+| 3 | **Protect the final artifact** | Fixed pipeline order (below). SRI and CSP apply to post-Jscrambler bytes. |
+| 4 | **Libraries stay clean; hosts harden** | No Jscrambler, deploy secrets, or edge CSP/HSTS inside published `@screamform/*`. |
+| 5 | **Least privilege for secrets and install scripts** | CI secret stores only. Bun lifecycle / `trustedDependencies` are explicit trust decisions. |
+| 6 | **Edge owns browser security headers** | HSTS, CSP, frame protection, nosniff, Referrer-Policy, Permissions-Policy live on CloudFront `ResponseHeadersPolicy` in CDK (`override: true`). Not primary on every Lambda JSON response. |
+
+---
+
+## 3. Layer taxonomy
+
+#### HOST-DEPLOY-002
+
+| Layer | Rule | Trust boundary |
+|-------|------|----------------|
+| Dependency install | [dependency-governance.mdc](./dependency-governance.mdc) | Registry tarball ↔ `bun.lock` (+ origin lint DEPS-007) |
+| Served asset integrity | [integrity-checking.mdc](./integrity-checking.mdc) | CDN / S3 / edge ↔ browser (SRI) |
+| Client obfuscation | [jscrambler-apps.mdc](./jscrambler-apps.mdc) | Harder reverse-engineering of `apps/*` production JS |
+| Browser load policy + headers | [csp-edge-cdk.mdc](./csp-edge-cdk.mdc) | CloudFront → browser (CSP + SiPHON-class headers) |
+
+**Pipeline:** `bun install --frozen-lockfile` (+ lockfile origin lint DEPS-007) → `next build` → Jscrambler (if `JSCRAMBLER_ENABLE=1`) → SRI on final bytes → CloudFront security headers / CSP.
+
+---
+
+## 4. Deferred (name only — no rule bodies yet)
+
+#### HOST-DEPLOY-003
+
+| Planned rule | When |
+|--------------|------|
+| `ci-cd-integrity.mdc` | Branch protection, OIDC→cloud, immutable deploy artifacts |
+| `package-publish-integrity.mdc` | npm provenance / SBOM when publishing `@screamform/*` |
+
+---
+
+## 5. Composer examples
+
+```text
+Host deploy / CloudFront headers — pin @docs/defaults/core/02-standards/security/host-deploy-security.mdc then @docs/defaults/core/02-standards/security/csp-edge-cdk.mdc.
+Lockfile / bun audit — pin @docs/defaults/core/02-standards/security/dependency-governance.mdc.
+CDN scripts / SRI — pin @docs/defaults/core/02-standards/security/integrity-checking.mdc (+ V03 for ASVS cite).
+Production app obfuscation — pin @docs/defaults/core/02-standards/security/jscrambler-apps.mdc (never on packages/*).
+```
+
+---
+
+## 6. Related
+
+- [dependency-governance.mdc](./dependency-governance.mdc) · [integrity-checking.mdc](./integrity-checking.mdc)
+- [csp-edge-cdk.mdc](./csp-edge-cdk.mdc) · [jscrambler-apps.mdc](./jscrambler-apps.mdc)
+- [deployment-surface.mdc](./deployment-surface.mdc) · [ASVS V03](./owasp-asvs/V03-web-frontend-security.mdc)
+- [twelve-factor](../../01-architecture/twelve-factor.md)

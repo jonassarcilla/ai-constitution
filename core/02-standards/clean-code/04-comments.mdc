@@ -1,0 +1,173 @@
+---
+id: CC-CH04-001
+priority: P2
+reference: "Clean Code ch. 04"
+description: "Trigger when deciding whether to comment or refactor for clarity"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+**Canonical path:** `docs/defaults/core/02-standards/clean-code/04-comments.mdc`. Part of **[Clean Code](https://github.com/jbarroso/clean-code)** chapter notes (see also `docs/defaults/core/02-standards/clean-code.mdc`). Source book: `Clean Code_ A Handbook of Agile Software Craftsmanship - Robert C. Martin.pdf`.
+
+**Chapter:** Chapter 4: Comments
+
+---
+
+If we were expressive enough in our programming language we would not need comments.
+
+Comments are always failures. **Express yourself in code instead!**
+
+Code changes and evolves...the comments don't always get moved or updated with code changes!
+
+
+## Comments Do Not Make Up for Bad Code
+
+#### CC-CH04-001
+
+"Ooh, I would better comment that!" => No! You would be better clean it!
+
+
+## Explain Yourself in Code 
+
+#### CC-CH04-002
+
+This:
+```java
+// Check to see if the employee is eligible for full benefits
+if (employee.flags && HOURLY_FLAG) && (employee.age >65)) {
+```
+vs:
+```java
+// Check to see if the employee is eligible for full benefits
+if (employee.isEligibleForFullBenefits()){
+```
+=> **Create a function that says the same thing as the comment you want to write**
+
+
+## Good Comments
+
+#### CC-CH04-003
+
+The only truly good comment is the comment you found a way not to write.
+
+
+### Legal Comments
+Put all the terms and conditions into an external document.
+
+
+### Informative Comments
+Useful information about the implementation and taken decisions.
+
+
+### Explanation of Intent
+Take care that there is no better way, and then take even more care that they are accurate.
+
+
+### Clariﬁcation
+If you do it take care that there is no better way and the are accurate.
+
+
+### Warning of Consequences 
+Warn other programmers about certain consequences:
+- Maybe a test that lasts a lot => try to use @Ignore
+- Something that is not thread safe and you have to use "new" each time.
+
+
+### TODO Comments
+It is not an excuse to leave bad code in the system.
+
+You do not want your code to be littered with TODOS => san them regularly and eliminate the ones you can.
+
+
+### Ampliﬁcation
+If something is very very important you can amplify it.
+
+
+### Javadocs in Public APIs
+If you are writing a public API => write good docs for it. (but they can lie as any other kind of comment).
+
+
+## Bad Comments 
+
+#### CC-CH04-004
+
+Most comments fall into this category.
+
+
+### Mumbling 
+A catch block empty with a comment => was the author trying to tell himself to come later to do it?
+
+Any comment that forces you to look in another module to know the meaning is wrong.
+
+
+### Redundant Comments 
+* Less information than the code.
+* It is not easier to read than the code.
+* It is less precise
+
+
+### Misleading Comments
+
+
+### Mandated Comments
+**A rule that says that every function/property/variable must have a javadoc is stupid**
+
+You will finally get things like: @param author The author
+
+
+### Journal Comments
+We have source control now => they should be completely removed.
+
+
+### Noise Comments 
+Auto generated or very obvious comments that are nothing but noise.
+
+
+### Scary Noise 
+Maybe with copy/paste errores... are they a bug?
+
+
+### Don’t Use a Comment When You Can Use a Function or a Variable
+Consider the following stretch of code:
+
+```java
+// does the module from the global list <mod> depend on the
+// subsystem we are part of?
+if (smodule.getDependSubsystems().contains(subSysMod.getSubSystem()))
+```
+This could be rephrased without the comment as
+```java
+ArrayList moduleDependees = smodule.getDependSubsystems();
+String ourSubSystem = subSysMod.getSubSystem();
+if (moduleDependees.contains(ourSubSystem))
+```
+
+### Position Markers
+Things like:
+```java
+// Actions ////////////////////////////////////////////////
+```
+Noise, obvious and usually ignored... do not use banners
+
+### Closing Brace Comments
+Might leave a comment to mark which braces close which part of the function. Better to write shorter functions without so much nesting.
+
+### Attributions and Bylines
+Added by:... SCM's are a better place for this.
+
+### Commented-Out Code
+Trust in SCM's... **delete the code**.
+
+### HTML Comments 
+HTML in source code comments is an abomination: it makes them really hard to read.
+
+### Nonlocal Information 
+The comment should describe the code it appears near.
+
+### Too Much Information 
+
+### Inobvious Connection
+Maybe the comment needs its own explanation...
+
+### Function Headers
+Short functions do not need much description. We prefer well-chosen names than a comment header.

@@ -1,0 +1,102 @@
+---
+id: SECURITY-DEPS-001
+priority: P1
+reference: "the host project dependency and lockfile governance"
+description: "Trigger when changing package.json, bun.lock, overrides, install CI, or dependency audit policy"
+globs: ["**/package.json", "bun.lock", "apps/**", "packages/**", "**/.github/workflows/**"]
+alwaysApply: false
+---
+
+# SECURITY-DEPS-001: Dependency governance
+
+**Canonical path:** `docs/defaults/core/02-standards/security/dependency-governance.mdc`. **Hub:** [host-deploy-security.mdc](./host-deploy-security.mdc) (`SECURITY-HOST-DEPLOY-001`).
+
+---
+
+## 1. Context and scope
+
+Install-time supply-chain controls for the Bun monorepo. Integrity of registry tarballs is necessary but not sufficient — also audit, control overrides, and treat install scripts as trust decisions.
+
+---
+
+## 2. Lockfile and install
+
+#### DEPS-001
+
+- Commit root [`bun.lock`](../../../bun.lock). Never gitignore it.
+- CI and Docker: `bun install --frozen-lockfile`.
+- Never pass `--no-verify` in CI or production install paths.
+- Cite twelve-factor factor II in [twelve-factor.md](../../01-architecture/twelve-factor.md).
+
+#### DEPS-002
+
+| Do | Do not |
+|----|--------|
+| Fail the build when the lockfile would change | Let deploy rewrite `bun.lock` silently |
+| Review lockfile diffs in PRs that add deps | Treat “versions locked” as “versions safe” |
+
+#### DEPS-007 — Lockfile origin lint (CI)
+
+Attackers can hand-edit a lockfile to point installs at unverified origins. **Frozen install + hash verify is not enough** — also lint the lockfile structure in CI.
+
+**Bun, not npm `lockfile-lint`:** this repo uses [`bun.lock`](../../../bun.lock). Do **not** install npm’s `lockfile-lint` with `--type npm` as the primary control — it does not understand Bun’s format. Prefer a **Bun-aware** check (small repo script under `scripts/`, or a tool that explicitly supports `bun.lock`).
+
+CI intent (fail the job on violation):
+
+| Check | Rule |
+|-------|------|
+| Integrity present | Every `packages` entry that is not `workspace:*` carries a non-empty `sha512-…` integrity token |
+| No cleartext HTTP | Reject any package origin / tarball / git URL using `http://` (non-TLS) |
+| Allowed origins | Empty origin string = default registry (npm) — allowed. Explicit origins must be HTTPS and on an allowlist (default: `registry.npmjs.org`, `registry.npmmirror.com` only if intentionally approved). Reject unexpected `git+`, `github:`, `http(s)://` tarball hosts, or `file:` unless allowlisted in the script config |
+| No stripped hashes | Fail if a non-workspace package lacks integrity (hand-edited or corrupted lockfile) |
+
+Wire as a dedicated CI step (e.g. `bun run lint:lockfile`) on PRs and main, **in addition to** `bun install --frozen-lockfile`. Document allowlist exceptions in the PR that introduces them.
+
+---
+
+## 3. Vulnerability scanning
+
+#### DEPS-003
+
+- CI intent: run `bun audit` and/or `bun pm scan` on the workspace.
+- Do not silently ignore **high** / **critical** findings without a recorded exception (ticket or compliance note).
+- Triage before merging dependency bumps that introduce known critical CVEs.
+
+---
+
+## 4. Overrides and install scripts
+
+#### DEPS-004
+
+- Root / workspace `package.json` `overrides` require review justification in the PR (why pin, what risk).
+- Prefer fixing the declaring package over long-lived overrides.
+
+#### DEPS-005
+
+- Bun lifecycle scripts (`postinstall`, etc.) are a trust boundary.
+- Add packages to `trustedDependencies` only deliberately; prefer default-untrusted behavior for new deps with scripts.
+
+---
+
+## 5. Future (do not invent tooling now)
+
+#### DEPS-006
+
+- SBOM (e.g. CycloneDX) and npm provenance for published `@screamform/*` — see deferred `package-publish-integrity.mdc` in [host-deploy-security.mdc](./host-deploy-security.mdc).
+
+---
+
+## 6. Composer examples
+
+```text
+Add a dependency / change overrides — pin @docs/defaults/core/02-standards/security/dependency-governance.mdc.
+CI install step — frozen-lockfile + never --no-verify (DEPS-001).
+Lockfile origin / hash structure — DEPS-007 (Bun-aware lint; do not use npm lockfile-lint on bun.lock).
+```
+
+---
+
+## 7. Related
+
+- [host-deploy-security.mdc](./host-deploy-security.mdc) · [integrity-checking.mdc](./integrity-checking.mdc)
+- [twelve-factor.md](../../01-architecture/twelve-factor.md)

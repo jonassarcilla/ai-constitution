@@ -1,0 +1,197 @@
+---
+id: OBS-001
+priority: P2
+reference: "@screamform/telemetry-ts | OpenTelemetry"
+description: "Trigger when adding spans, configuring telemetry, screamform.package attributes, or error boundaries with reporting"
+globs: ["packages/**/src/**/*.{ts,tsx}", "apps/**/src/**/*.{ts,tsx}"]
+alwaysApply: false
+---
+
+**Canonical path:** `docs/defaults/core/02-standards/observability.mdc`. Cursor may load the same file via symlink **[`.cursor/rules/observability.mdc`](../../../.cursor/rules/observability.mdc)**—edit either path; content should stay identical.
+
+This document captures **team intent** for observability and telemetry. It is **not** a committed product dependency list: adopt concrete SDKs (OpenTelemetry, Sentry, `web-vitals`, etc.) when an app or service integrates the host project and needs production signal.
+
+---
+
+## What “observability” means here
+
+#### OBS-001
+
+
+**Observability** is the ability to understand system behavior from **external outputs** (traces, metrics, logs, and real-user data)—not from reading source or attaching a debugger in production.
+
+**React** and **TypeScript** deliberately stay **unopinionated** about how you monitor performance or errors. Libraries ship small hooks (e.g. React **Profiler**, **error boundaries**); full observability is **layered in** with third-party or in-house telemetry.
+
+---
+
+## Telemetry pillars (when to use which)
+
+#### OBS-002
+
+
+| Pillar | Typical tools / patterns | Best for |
+|--------|---------------------------|----------|
+| **Distributed tracing** | OpenTelemetry, Jaeger, Grafana Tempo, Zipkin, vendor APM traces | Waterfall views, parent/child **spans**, latency inside a single workflow or request, async pipelines |
+| **Error / crash reporting** | Sentry, Bugsnag, Rollbar | Grouped exceptions, stack traces, release health, user/session context |
+| **Metrics** | Prometheus, OTel metrics, Datadog metrics, CloudWatch | Rates, histograms, SLO/SLI alerts, capacity (“p95 latency” dashboards) |
+| **Structured logging** | Pino, Winston, JSON logs → Loki / ELK / CloudWatch Logs | Audit trails, narrative context, search; pair with **trace IDs** |
+| **RUM / Web Vitals** | `web-vitals`, browser SDKs | Real users: LCP, INP, CLS, long tasks; geography/device |
+| **Synthetic checks** | Checkly, Pingdom, scheduled probes | “Is it up?” from known locations; complements RUM, does not replace it |
+
+**OpenTelemetry** is often the **shared plumbing** that can emit traces, metrics, and log correlation; exporters send data to Jaeger, Prometheus, Tempo, or vendor backends.
+
+---
+
+## this repository layering
+
+#### OBS-003
+
+
+| Package / surface | Role | Guidance |
+|-------------------|------|----------|
+| **`@screamform/core`** | Framework-agnostic logic (e.g. `Result`, validation, schema work) | Keep **vendor-neutral** at the API boundary: optional thin **facade** (interfaces + no-op default), or depend on OTel only if the team accepts that weight. Prefer **structured fields** (operation name, ids) over ad-hoc strings. |
+| **`@screamform/react`** | UI bindings | **Error boundaries** → reporting; **Web Vitals** / RUM for real-user performance; optional client spans if the host app uses tracing. **No** Node-only loggers in published browser paths unless tree-shaken. |
+| **Host application** | Wires SDKs, keys, sampling, dashboards | Owns Sentry DSN, OTel exporter endpoints, log drains, and alert rules. |
+
+For **JavaScript delivery size**, tree-shaking, and bundle analysis workflows, see **[bundle-size.mdc](./bundle-size.mdc)**.
+
+### `@screamform/telemetry-ts` (monorepo package)
+
+The repo ships **[`@screamform/telemetry-ts`](../../packages/telemetry-ts)** — a **vendor-neutral** façade: **`Logger`**, **`Tracer`** / **`TelemetrySpan`**, **`withSpan`**, **`configureTelemetry`**, **`createTelemetry`**, and **Stage 3 method decorators** **`@Trace()`** / **`@Span('explicitName')`**. Defaults are **no-op** until the host installs real implementations.
+
+**Internal consumers (workspace):** add a dependency with Bun workspaces, e.g. `"@screamform/telemetry-ts": "workspace:*"`, then `import { withSpan, Trace, configureTelemetry } from '@screamform/telemetry-ts'`.
+
+**`@Trace` / `@Span` vs `withSpan`**
+
+| API | Use when |
+|-----|----------|
+| **`@Trace()`** / **`@Span('name')`** on a **class method** | You want cross-cutting spans without wrapping the method body; span name defaults from the method name, or from the string passed to `@Span`. |
+| **`withSpan(name, () => …)`** | Logic is **functional** (no class), dynamic span names, or `Result`-heavy flows where a one-off block is clearer. |
+
+**Phase 2 (optional):** an OpenTelemetry-backed adapter (e.g. peer **`@opentelemetry/api`**) can implement **`Tracer`** / **`TelemetrySpan`** and be passed to **`configureTelemetry`** — keep **`@screamform/core`** / **`@screamform/react`** free of vendor imports unless you explicitly adopt that peer.
+
+### the host project span identification (core vs react)
+
+When multiple packages share one **`Tracer`** / log drain, **filters must tell which library created a span** (dashboards, sampling rules, support triage).
+
+| Rule | Detail |
+|------|--------|
+| **Span attribute** | Set **`screamform.package`** on every span **created by published the host project code** (`@screamform/core`, `@screamform/react`). Allowed values: **`@screamform/core`**, **`@screamform/react`**. Keep values stable (npm package names). |
+| **Constants** | **`@screamform/telemetry-ts`**: **`SCREAMFORM_PACKAGE`**, **`SCREAMFORM_PACKAGE_CORE`**, **`SCREAMFORM_PACKAGE_REACT`**, **`SCREAMFORM_TELEMETRY_TS_VERSION_ATTR`**, **`PACKAGE_RUNTIME_VERSION`**. **`@screamform/core`**: re-exports package + core constants, **`SCREAMFORM_CORE_VERSION_ATTR`**, **`PACKAGE_RUNTIME_VERSION`**. **`@screamform/react`**: **`SCREAMFORM_REACT_VERSION_ATTR`**, **`defaultReactSpanAttributes`**, **`PACKAGE_RUNTIME_VERSION`** (see **`src/observability-constants.ts`**). |
+| **`runUnderSpan` / `withSpan`** | Optional third argument: **`{ attributes: { [SCREAMFORM_PACKAGE]: SCREAMFORM_PACKAGE_REACT } }`** (and equivalents). |
+| **`@Trace` / `@Span`** | Object form: **`@Trace({ name: 'optional', attributes: { [SCREAMFORM_PACKAGE]: SCREAMFORM_PACKAGE_REACT } })`** when decorating methods outside core. |
+| **Cardinality** | Do not add high-cardinality attributes (raw user ids, unbounded paths) on every span; **`screamform.package`** is two fixed values. |
+
+**`@screamform/core`** applies **`screamform.package` = `@screamform/core`** automatically on **`screamForm`** and **`screamForm.validate`** when the host supplies **`runUnderSpan`**.
+
+### Library versions (search & triage)
+
+Expose **`package.json` `version`** on spans as **low-cardinality** attributes so vendor UIs (Datadog, Grafana, Honeycomb, etc.) can filter or group by **which release** of each library ran.
+
+| Attribute | Value | Who sets it |
+|-----------|--------|-------------|
+| **`screamform.telemetry_ts.version`** | Semver of **`@screamform/telemetry-ts`** | **`runUnderSpan`** / **`withSpan`** merge it on **every** span they open (before caller-supplied attributes). |
+| **`screamform.core.version`** | Semver of **`@screamform/core`** | **`screamForm`** / **`screamForm.validate`** when the host passes **`runUnderSpan`**. |
+| **`screamform.react.version`** | Semver of **`@screamform/react`** | Included in **`defaultReactSpanAttributes`** for React-originated spans. |
+
+**Sync:** monorepo **`scripts/write-package-runtime-version.mjs`** writes **`src/package-runtime-version.ts`** next to each workspace **`package.json`** that has a **`src/`** directory (scans **`packages/*`** and **`apps/*`** when run from the repo root). **`pretest`** / **`prebuild`** in **`packages/*`** invoke that script with cwd = the package; the root **`pretest`** / **`sync-versions`** runs a full scan. Import **`PACKAGE_RUNTIME_VERSION`** from **`./package-runtime-version.js`** (or path alias) in that package. Do not hand-edit the generated file.
+
+**Host apps** should still set **`service.version`** (or equivalent) for the **deployable**; these keys identify **library** lines in a shared trace.
+
+### Multi-tenant SaaS (tenant context)
+
+When the product is deployed **per tenant** (isolated or shared infrastructure), **apps** (the **host** under **`apps/*`** or your delivery service) should attach **tenant** context to telemetry so traces, logs, and metrics can be **filtered and triaged by customer** without inferring from payloads.
+
+| Guideline | Detail |
+|-----------|--------|
+| **Who sets it** | The **host application** only — after auth / tenant resolution (middleware, API gateway, or equivalent). **`@screamform/core`**, **`@screamform/react`**, and **`@screamform/telemetry-ts`** stay **tenant-agnostic**; do not bake tenant defaults into published libraries. |
+| **Primary attribute** | Prefer a **stable, opaque tenant identifier** (e.g. **`tenant.id`**, UUID or internal slug from your tenancy store) on the **root request span** (or equivalent) so the **whole trace** inherits context in backends that support propagation. |
+| **Display name** | Optional **`tenant.name`** (or org slug) on spans or logs for support workflows — treat as **sensitive** (PII exposure, retention, RBAC on who can query). Prefer **id** for metrics and high-volume facets. |
+| **OpenTelemetry shape** | Often **`service.name`** = product, plus **resource** or **span** attributes for tenant; exact names follow your vendor’s conventions — align **`tenant.id`** across traces and structured logs for correlation. |
+| **Cardinality** | One dimension **per tenant** is normal for SaaS; avoid unbounded labels (per-end-user id on every metric series, raw URLs, free-text). See **Cardinality** under span identification above. |
+| **Privacy** | Match **Correlation and privacy** below: no secrets in attributes; minimize PII; document retention per tenant signal. |
+
+---
+
+## Combining approaches (“both”)
+
+#### OBS-004
+
+
+Teams routinely combine **complementary** stacks:
+
+- **Tracing + error reporting** (e.g. OTel + Sentry): traces for *where* time went; Sentry for *grouped* crashes and release metadata. Link with a shared **`trace_id`** on events and spans when vendors support it.
+- **Tracing + structured logs**: same correlation IDs in log lines and span context.
+- **Metrics + traces**: metrics for alerts; traces for drill-down after an alert fires.
+
+**Caveats**
+
+- **Overlap**: many products span “errors + performance + traces.” Pick a **primary** for traces and a **primary** for errors to avoid duplicate noise and cost.
+- **Volume**: use **sampling** for high-traffic traces; keep cardinality of metric labels bounded.
+- **Library purity**: public APIs in core/react should not **require** a telemetry vendor; injection or optional side modules preserve embeddability.
+
+---
+
+## Distributed tracing and waterfall UIs
+
+#### OBS-005
+
+
+A **trace** is one logical operation (e.g. “accept group invite”). It contains **spans**: named units of work with start/end times and optional attributes. Parent spans contain child spans; UIs render a **waterfall** (durations and dependencies).
+
+Implementation shape (conceptual—not a committed API):
+
+- Start a **root span** for the use-case.
+- Create **child spans** around discrete steps (DB read, validation, transaction).
+- End spans in `finally` or equivalent so failures still close telemetry.
+- Export to a backend (Jaeger, Tempo, Honeycomb, Highlight.io, etc.) for visualization—graphs are generated by the backend, not hand-built in app code.
+
+---
+
+## TypeScript ergonomics (decorators vs explicit spans)
+
+#### OBS-006
+
+
+**Stage 3 decorators** can attach cross-cutting tracing to **methods** without editing every line inside the body. **`@screamform/telemetry-ts`** exports **`@Trace()`** / **`@Span()`** and **`withSpan`** with Promise-aware span end and exception recording (see **[`packages/telemetry-ts/README.md`](../../packages/telemetry-ts/README.md)** for `types/` / `ports/` / `domain/` / `use-cases/` layout). Trade-offs for the host project:
+
+- **Functional style + `Result`**: most logic may live in **functions**, not class methods—decorators apply unevenly. Prefer **`withSpan`** there.
+- **Async / errors**: real tracing must handle **Promises**, **span status**, and **recording exceptions**—avoid `console.log`-only or `any`-heavy shortcuts in production adapters.
+- Prefer **explicit** span boundaries at **use-case** or **I/O** edges first; add fine-grained spans only when profiling shows need.
+
+---
+
+## Correlation and privacy
+
+#### OBS-007
+
+
+- Propagate **trace id** (and optionally **span id**) into logs and error reports for a single story across systems.
+- Avoid logging **secrets**, raw tokens, or full PII; use stable opaque identifiers where possible.
+
+---
+
+## References
+
+#### OBS-008
+
+
+- [OpenTelemetry](https://opentelemetry.io/) — traces, metrics, logs, context propagation  
+- [web-vitals](https://github.com/GoogleChrome/web-vitals) — Core Web Vitals in the browser  
+- [React — Profiler API](https://react.dev/reference/react/Profiler)  
+- [React — error boundaries](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary)  
+
+---
+
+## Document status
+
+#### OBS-009
+
+
+| Field | Value |
+|-------|--------|
+| **Status** | Draft |
+| **Owner** | Maintainers |
+| **Last reviewed** | — |
+
+**Package name:** `@screamform/telemetry-ts` (see table above). When CI gates or OTel wiring land, extend this file with **sampling policy** and **where trace IDs are injected** (core vs host).

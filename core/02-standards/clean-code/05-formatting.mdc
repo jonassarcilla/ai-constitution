@@ -1,0 +1,224 @@
+---
+id: CC-CH05-001
+priority: P2
+reference: "Clean Code ch. 05"
+description: "Trigger when layout, vertical density, or newspaper ordering hurts readability"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+**Canonical path:** `docs/defaults/core/02-standards/clean-code/05-formatting.mdc`. Part of **[Clean Code](https://github.com/jbarroso/clean-code)** chapter notes (see also `docs/defaults/core/02-standards/clean-code.mdc`). Source book: `Clean Code_ A Handbook of Agile Software Craftsmanship - Robert C. Martin.pdf`.
+
+**Chapter:** Chapter 5: Formatting
+
+---
+
+We want people to perceive that professionals have been at work... not to see a scrambled mass of code that looks like it was written by a bevy of drunken sailors.
+
+**You should take care your code is nicely formatted**
+
+In a team: define a single set of formatting rules that everybody should comply.
+
+## The Purpose of Formatting 
+
+#### CC-CH05-001
+
+Code formatting is about communication.
+
+Readability of code.
+
+## Vertical Formatting 
+
+#### CC-CH05-002
+
+Small files are easier to understand than large files.
+
+It is possible to build significant systems(junit, tomcat, ant, fitnesse) with files between **200-500 lines.**
+
+## The Newspaper Metaphor 
+
+#### CC-CH05-003
+
+**We would like a source file to be like a newspaper article**:
+- At the top you expect a headline
+- The first paragraph gives you a synopsis of the whole story.
+- As you continue downward the details increase
+
+In a source file: 
+high-level concepts and algorithms => lowest level functions and details
+
+
+## Vertical Openness Between Concepts 
+
+#### CC-CH05-004
+
+* line => expression or clause.
+* group of lines => complete thought.
+* thoughts are separated with blank lines.
+
+
+## Vertical Density 
+
+#### CC-CH05-005
+
+Useless comments in class's properties make the class more difficult to read it. Example
+```java
+public class ReporterConfig {
+ /**
+ * The class name of the reporter listener
+ */
+ private String m_className;
+ /**
+ * The properties of the reporter listener
+ */
+ private List<Property> m_properties = new ArrayList<Property>();
+
+ public void addProperty(Property property) {
+   m_properties.add(property);
+}
+```
+vs
+
+```java
+public class ReporterConfig {
+ private String m_className;
+ private List<Property> m_properties = new ArrayList<Property>();
+
+ public void addProperty(Property property) {
+   m_properties.add(property);
+}
+```
+
+## Vertical Distance 
+
+#### CC-CH05-006
+
+
+### Variable declaration:
+**Variables should be declared as close to their usage as possible**
+Our functions are short -> local variables at the top.
+Control variables for loops => declare them within the loop statement
+
+### Instance variables
+Should be declared at the top of the class.
+Everybody should know where to go to see the declarations.
+
+### Dependent functions
+If one functions calls another they should be vertically close, an the caller should be above the callee, if it is possible.
+
+### Conceptual Affinity
+Group of functions performing a similar operation.
+They share common naming scheme and perform variations of the same task. We want them to be close together.
+
+## Vertical Ordering 
+
+#### CC-CH05-007
+
+Downward direction => flow from high level to low level
+
+## Horizontal Formatting
+
+#### CC-CH05-008
+
+Programmers clearly prefer short lines.
+**Keep your lines short!**
+**Limit 120 characters**
+You should never have to scroll to the right
+
+## Horizontal Openness and Density 
+
+#### CC-CH05-009
+
+We use white spaces in:
+* Operators to accentuate them.
+* Arguments in function calls and definitions (after the comma).
+
+Don't put white spaces between function's name and the opening parenthesis => They are closely related
+
+Example:
+```java
+public class Quadratic {
+ public static double root1(double a, double b, double c) {
+   double determinant = determinant(a, b, c);
+   return (-b + Math.sqrt(determinant)) / (2*a);
+ }
+
+ public static double root2(int a, int b, int c) {
+   double determinant = determinant(a, b, c);
+   return (-b - Math.sqrt(determinant)) / (2*a);
+ }
+
+ private static double determinant(double a, double b, double c) {
+  return b*b - 4*a*c;
+ }
+}
+```
+
+## Horizontal Alignment
+
+#### CC-CH05-010
+
+Horizontal alignment is not useful:
+* You read down the list of variable names without looking a their types.
+* You look down the list of rvalues without ever seeing the assignment operator.
+* Automatic reformatting tools usually eliminate it.
+Example:
+```java
+public class FitNesseExpediter implements ResponseSender
+{
+  private    Socket        socket;
+  private    InputStrea    input;
+
+  public FitNesseExpediter(Socket          s,
+                           FitNesseContext context) throws Exception
+  {
+    this.context = context;
+    input =        s.getInputStream();
+  }
+}
+``` 
+vs
+```java
+public class FitNesseExpediter implements ResponseSender
+{
+  private Socket socket;
+  private InputStream input;
+
+  public FitNesseExpediter(Socket s, FitNesseContext context) throws Exception {
+    this.context = context;
+    input = s.getInputStream();
+  }
+}
+
+``` 
+
+## Indentation
+
+#### CC-CH05-011
+
+**Without indentation programs would be virtually unreadable by humans**
+
+Try to avoid breaking rules collapsing everything in one line with short if's, loops, functions.
+
+
+## Dummy Scopes
+
+#### CC-CH05-012
+
+If the body of a while/for is a dummy make the body indented and surrounded by braces.
+
+
+## Team Rules
+
+#### CC-CH05-013
+
+**Every programmer has his own favorite formatting rules, but if he works in a team, them the team rules**
+
+---
+
+## the host project additions
+
+#### CC-CH05-014
+
+
+- Team formatting is enforced by **Biome**—see **`biome.mdc`** and **`typescript.mdc`**.

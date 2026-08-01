@@ -12,7 +12,7 @@ alwaysApply: false
 **Precedence:** `docs/overrides/` > `docs/defaults/` > none.
 
 **Workspace pointer:** [`workspace-context.mdc`](./workspace-context.mdc) (`HOST-WS-001`).  
-**Defaults pack:** [`../../defaults/00-global/defaults-index.mdc`](../../defaults/00-global/defaults-index.mdc).
+**Defaults pack:** [`../../defaults/core/00-global/defaults-index.mdc`](../../defaults/core/00-global/defaults-index.mdc).
 
 ## Overrides (this host)
 
@@ -24,4 +24,4 @@ Add package and architecture override rows here.
 
 ## Defaults (submodule)
 
-Pin standards via `@docs/defaults/02-standards/…` — see the defaults index for the full table.
+Pin standards via `@docs/defaults/core/02-standards/…` — see the defaults index for the full table.

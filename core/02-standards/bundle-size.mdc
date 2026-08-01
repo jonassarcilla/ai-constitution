@@ -1,0 +1,310 @@
+---
+id: BUNDLE-001
+priority: P2
+reference: "tree-shaking | publish surfaces"
+description: "Trigger when changing public exports, lazy loading, or running bundle-size scripts for @screamform/react"
+globs: ["packages/react/**", "scripts/bundle-size/**"]
+alwaysApply: false
+---
+
+**Canonical path:** `docs/defaults/core/02-standards/bundle-size.mdc`. Cursor may load the same file via symlink **[`.cursor/rules/bundle-size.mdc`](../../../.cursor/rules/bundle-size.mdc)**—edit either path; content should stay identical.
+
+This document is the **single place** for team intent on **shipping lean JavaScript**: tree-shaking, publish boundaries, code splitting, gzip budgets, and how to **investigate** bundle regressions. It complements **[typescript.mdc](./typescript.mdc)** (compiler, lint, `import type`) and **[reactjs.mdc](./reactjs.mdc)** / **[reactjs/granular-rendering.mdc](./reactjs/granular-rendering.mdc)** (React idioms and subscription boundaries); it does not repeat those catalogs.
+
+---
+
+## Scope and relationship to other rules
+
+#### BUNDLE-001
+
+
+| Document | This doc defers to it for… |
+|----------|----------------------------|
+| **typescript.mdc** | `verbatimModuleSyntax`, `import type` vs value imports, strict compiler baseline. |
+| **reactjs.mdc** | React router; shards under **`reactjs/`**. |
+| **reactjs/granular-rendering.mdc** | Editor subpath imports; no Legend in editor base; isolate form vs chrome. |
+| **observability.mdc** | Telemetry stacks; keep Node-only or vendor-heavy code out of browser paths unless intentionally tree-shaken. |
+
+---
+
+## Tree-shaking and the module graph
+
+#### BUNDLE-002
+
+
+Modern bundlers build a **module graph** and remove **unreachable** exports when they can prove it is safe (**tree-shaking** / dead-code elimination).
+
+- Prefer **static ESM** `import` / `export` at package boundaries so the graph stays analyzable.
+- **`package.json` `sideEffects`:** use `false` only when the package truly has **no** import-time side effects (no top-level mutation, no registration-on-import). If some files must run for side effects (for example CSS entrypoints), list them explicitly—**never** mark `sideEffects: false` when that would be a lie.
+- **`package.json` `exports`:** prefer **explicit** public entrypoints so consumers do not accidentally pull a kitchen-sink barrel.
+
+### Patterns that often defeat or weaken tree-shaking
+
+- **`import * as X`** followed by **re-exporting** or stuffing `X` into a **value** object (`export const Ui = { Buttons, Dialogs }`)—bundlers frequently retain the whole namespace subgraph. Prefer **named imports** of the symbols you use.
+- **Wildcard imports of large vendor namespaces** (for example `import * as Material from '@mui/material'`)—same effect at scale.
+- **Top-level side effects** in library modules—forces those modules to stay in the bundle.
+- **CommonJS-only dependencies** are **much harder** to tree-shake than ESM; prefer ESM-first packages, **documented per-path imports** when the vendor supports them, or smaller alternatives. Background: [CommonJS can lead to larger bundles](https://web.dev/articles/commonjs-larger-bundles).
+
+---
+
+## Barrels, cycles, and TypeScript
+
+#### BUNDLE-003
+
+
+- Prefer **small, domain-scoped** barrels over a single repo-wide barrel that re-exports everything.
+- Avoid **internal** modules importing the package **public barrel** (`index.ts`) from inside the same package—this invites **circular** graphs and accidental “pull it all in” edges.
+- Use **`import type`** for type-only dependencies so you do not introduce a **runtime** edge (see typescript.mdc).
+- Component-folder DAG rules, lean helper imports, and enforcement (`noImportCycles`, madge): **[`sustainability/circular-deps.mdc`](./sustainability/circular-deps.mdc)** (`GSF-ARCH-acyclic-components`).
+
+---
+
+## Code splitting and React
+
+#### BUNDLE-004
+
+
+- Use **`React.lazy`** and **`Suspense`** (or framework route-level `import()`) for **route- or feature-sized** UI so heavy UI is not on the critical path until needed.
+- Use **`import()`** for non-React modules (large parsers, editors, maps) when loading can wait for user intent.
+- Splitting has a cost (latency, waterfalls); **measure** before multiplying async chunks without need.
+- This repo does not mandate a specific meta-framework (Next.js, Remix, etc.); host apps own their SSR/RSC rules.
+
+---
+
+## Dependency hygiene
+
+#### BUNDLE-005
+
+
+- Avoid **duplicate** libraries in the same domain (multiple date stacks, charting stacks, etc.)—each adds bytes and cognitive load.
+- Trace **transitive** dependencies when a package appears unexpectedly: `bun pm why <pkg>` (or `pnpm why` / `npm why` depending on toolchain).
+
+---
+
+## Gzipped bundle size rubric
+
+#### BUNDLE-006
+
+
+Use **gzip-compressed JavaScript** as a common baseline for comparisons and PR discussion (Brotli is often smaller on the wire; gzip stays portable for quick CLI checks).
+
+| Gzip size | Rating | Impact on user experience |
+|-----------|--------|---------------------------|
+| < 100 KB | Elite | Instant feel on mobile devices and on 3G-class connections. |
+| 100 – 170 KB | Good | Typical for modern, well-optimized React or Next.js apps. |
+| 170 – 300 KB | Fair | Noticeable delay on mid-range mobile devices. |
+| 300 – 500 KB | Warning | Likely to surface “Reduce JavaScript execution time” style warnings in Lighthouse-class audits. |
+| > 1 MB | Poor | High abandonment risk on mobile; heavy data usage. |
+
+The band **500 KB – 1 MB** is not a separate row; treat it as **escalating risk** between **Warning** and **Poor**.
+
+### Advisory goals (this repo)
+
+Goals in **`scripts/bundle-size/goals.json`** are **team aspirations for PR discussion**. **`bun run bundle:size`** compares consumer fixtures to those goals and **`console.warn`s** when exceeded—it **always exits 0** and is **not** wired into default CI, `test`, or `lint`.
+
+| Surface | Measured (fixture largest chunk, gzip) | Advisory goal (gzip) | Notes |
+|---------|----------------------------------------|----------------------|--------|
+| **minimal-core** | ~5.5 KB | ~5.8 KB | `screamForm` + validate from `@screamform/core` only |
+| **minimal-form** | ~89 KB | ~93.5 KB | `usethe host project` + `ScreamField` + one `TextInput` subpath (includes fixture app graph) |
+| **default-registry** | ~95 KB | ~99.7 KB | Full `createDefaultWidgetRegistry` via `@screamform/react/registry/default` |
+| **combined** minimal-core + minimal-form | ~94.5 KB | ~99.3 KB | Aspiration toward Elite band for owned library code on critical path |
+
+Fixture apps live under **`scripts/bundle-size/fixtures/`**. They bundle **production `dist/`** via Vite aliases (see **`scripts/bundle-size/workspace-aliases.mjs`**), so numbers reflect publish output—not Storybook dev bundles.
+
+Re-run **`bun run bundle:size:update-goals`** after intentional size changes to refresh goals (+5% headroom).
+
+---
+
+## Commands (monorepo)
+
+#### BUNDLE-007
+
+
+| Command | Behavior |
+|---------|----------|
+| **`bun run build`** | Quiet production build (core + react). No size table. |
+| **`bun run build:report`** | `build` then **`scripts/print-dist-sizes.mjs`** — every `dist/**/*.js` for core and react (raw + gzip). |
+| **`bun run bundle:size`** | Rebuild core/react, build three fixtures, compare gzip to **`goals.json`** (warn-only, exit 0). |
+| **`bun run bundle:size:update-goals`** | Same as `bundle:size`, then rewrite **`goals.json`** from measurements. |
+| **`cd packages/react && bun run build:analyze`** | Sets **`SF_BUNDLE_ANALYZE=1`** → **`dist/stats.html`** treemap (internal module graph). |
+
+**`build:analyze`** ≠ **`build:report`**: analyze shows Rollup’s module graph; report lists **published output files** under `dist/`.
+
+---
+
+## Publish layout (`@screamform/react`)
+
+#### BUNDLE-008
+
+
+The React package ships **ESM with `preserveModules`** (Vite library build). Each public subpath is a **separate Rollup entry**; implementation modules stay as sibling files so host bundlers can tree-shake.
+
+### Main entry (slim)
+
+**`@screamform/react`** exports only the form shell: **`usethe host project`**, **`the host projectProvider`**, **`ScreamField`**, field-presentation helpers, types, **`mergeWidgetRegistry`**. It does **not** export widgets or **`createDefaultWidgetRegistry`**.
+
+### Subpath exports
+
+| Import | Runtime (`import`) | Types (`types`) |
+|--------|-------------------|-----------------|
+| `@screamform/react` | `dist/index.js` | `dist/index.d.ts` |
+| `@screamform/react/registry/default` | `dist/registry/default.js` | `dist/registry/default.d.ts` |
+| `@screamform/react/widgets/text-input` | `dist/widgets/text-input.js` | `dist/widgets/TextInput/index.d.ts` |
+| `@screamform/react/widgets/email-input` | `dist/widgets/email-input.js` | `dist/widgets/EmailInput/index.d.ts` |
+| `@screamform/react/widgets/number-input` | `dist/widgets/number-input.js` | `dist/widgets/NumberInput/index.d.ts` |
+| `@screamform/react/widgets/select-input` | `dist/widgets/select-input.js` | `dist/widgets/SelectInput/index.d.ts` |
+| `@screamform/react/widgets/checkbox` | `dist/widgets/checkbox.js` | `dist/widgets/CheckboxInput/index.d.ts` |
+| `@screamform/react/widgets/switch-input` | `dist/widgets/switch-input.js` | `dist/widgets/SwitchInput/index.d.ts` |
+| `@screamform/react/widgets/polymorphic-field` | `dist/widgets/polymorphic-field.js` | `dist/widgets/PolymorphicField/index.d.ts` |
+| `@screamform/react/widgets/fallback-input` | `dist/widgets/fallback-input.js` | `dist/widgets/FallbackInput/index.d.ts` |
+| `@screamform/react/global.css` | `dist/global.css` | — |
+| `@screamform/react/theme.css` | `dist/theme.css` | — |
+
+Kebab-case **`.js` entry stubs** re-export preserved modules under `dist/widgets/TextInput/`, etc.
+
+### Measured publish files (gzip, after `bun run build:report`)
+
+Representative **`@screamform/react`** files (2026-05-16):
+
+| File | gzip |
+|------|------|
+| `index.js` | ~0.8 KB |
+| `use-scream-form.js` | ~0.6 KB |
+| `scream-field.js` | ~1.2 KB |
+| `registry/default.js` (entry stub) | ~0.1 KB |
+| `widgets/text-input.js` (entry stub) | ~0.1 KB |
+| `widgets/TextInput/TextInput.js` | ~0.5 KB |
+| `widgets/create-default-widget-registry.js` | ~0.4 KB |
+| `components/ui/type-pill.js` | ~1.8 KB |
+
+**`@screamform/core`** (multi-file ESM, `sideEffects: false`):
+
+| File | gzip |
+|------|------|
+| `index.js` | ~0.6 KB |
+| `use-cases/scream-form.js` | ~2.2 KB |
+| `domain/schema/evaluate-json-schema.js` | ~4.7 KB |
+
+Full tables: **`bun run build:report`**.
+
+### Externals (not in react `dist`)
+
+Library build **externalizes**: `react`, `react-dom`, `@screamform/core`, **`@legendapp/state`**, Radix packages used by widgets, `clsx`, `tailwind-merge`, `class-variance-authority`. The **host** must install peers and dedupe them.
+
+---
+
+## Tree-shaking contract (`usethe host project`)
+
+#### BUNDLE-009
+
+
+**`baseWidgetRegistry` is required.** The hook no longer statically imports the default registry (that forced the full widget graph into any bundle that imported `usethe host project`).
+
+**Before (monolith entry):**
+
+```tsx
+import { usethe host project, createDefaultWidgetRegistry } from '@screamform/react';
+
+usethe host project({ definition, baseWidgetRegistry: createDefaultWidgetRegistry() });
+```
+
+**After (explicit registry subpath or minimal widgets):**
+
+```tsx
+import { usethe host project } from '@screamform/react';
+import { createDefaultWidgetRegistry } from '@screamform/react/registry/default';
+
+usethe host project({ definition, baseWidgetRegistry: createDefaultWidgetRegistry() });
+```
+
+```tsx
+import { DEFAULT_WIDGET_ID } from '@screamform/core';
+import { usethe host project } from '@screamform/react';
+import { TextInput } from '@screamform/react/widgets/text-input';
+
+usethe host project({
+  definition,
+  baseWidgetRegistry: { [DEFAULT_WIDGET_ID.TextInput]: TextInput },
+});
+```
+
+---
+
+## Host install (Next.js and other apps)
+
+#### BUNDLE-010
+
+
+Install **all** runtime peers so the app bundler resolves one copy:
+
+```bash
+bun add @screamform/react @screamform/core react react-dom @legendapp/state@3.0.0-beta.47
+```
+
+- Import **`@screamform/react/global.css`** (or **`theme.css`**) once in a client layout.
+- Wrap form UI in **`'use client'`** when using the App Router.
+- **`@legendapp/state`** is a **peer** of `@screamform/react` (form store); do not rely on a transitive copy inside the library `dist`.
+- Radix / `clsx` / `tailwind-merge` ship as **dependencies of `@screamform/react`**; hosts only need them directly if importing primitives outside the package.
+
+Lighthouse / INP tuning is a **host-app** concern; measure production builds there.
+
+---
+
+## Investigation workflow
+
+#### BUNDLE-011
+
+
+1. Produce a **production** build of the package under investigation.
+2. Run **`bun run build:report`** for per-file `dist` sizes, or **`build:analyze`** for the treemap.
+3. For consumer impact, run **`bun run bundle:size`**.
+4. For each suspect: confirm reachability from public API → hypothesis → one change → re-measure.
+
+Do not commit generated **`dist/stats.html`** to git.
+
+---
+
+## the host project package notes
+
+#### BUNDLE-012
+
+
+| Package | Notes |
+|---------|--------|
+| **`@screamform/core`** | `sideEffects: false`. Multi-file ESM under `dist/`. |
+| **`@screamform/react`** | `sideEffects` lists CSS paths. **`preserveModules`** + multi-entry Vite build with **`cssCodeSplit`**: editor and **widget** subpaths (`@screamform/react/widgets/*`) emit per-entry CSS when their `*.module.css` is imported. Hosts import **`global.css`** once; widget CSS loads with the widget entry. **`@legendapp/state`** peer. Main entry excludes widgets/registry. |
+
+---
+
+## Advanced reading (optional tooling)
+
+#### BUNDLE-013
+
+
+For **source-level** dependency graphs or **cycle** detection (different from “bytes shipped”), teams sometimes adopt [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) or [madge](https://github.com/pahen/madge). Not installed by default in this repo.
+
+---
+
+## References
+
+#### BUNDLE-014
+
+
+- [Reducing bundle size in TypeScript projects (Level Up / gitconnected)](https://levelup.gitconnected.com/reducing-bundle-size-in-typescript-projects-effective-strategies-for-a-smaller-build-8e0487cf75f8)
+- [Best practices for code splitting, lazy loading, and bundle size (Medium)](https://medium.com/@lisags98765/best-practices-for-code-splitting-lazy-loading-and-optimizing-bundle-size-in-react-applications-2d4bf01920bb)
+- [Bundle size investigation (developerway)](https://www.developerway.com/posts/bundle-size-investigation)
+- MDN [Tree shaking](https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking)
+- [web.dev — CommonJS larger bundles](https://web.dev/articles/commonjs-larger-bundles)
+
+---
+
+## Document status
+
+#### BUNDLE-015
+
+
+| Field | Value |
+|-------|--------|
+| **Status** | Active |
+| **Owner** | Maintainers |
+| **Last reviewed** | 2026-05-16 |

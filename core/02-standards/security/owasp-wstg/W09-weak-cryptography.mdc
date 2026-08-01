@@ -1,0 +1,102 @@
+---
+id: WSTG-W09-CRYP-001
+priority: P2
+reference: "OWASP WSTG v4.2 | WSTG-CRYP Testing for Weak Cryptography"
+description: "Trigger when testing weak crypto, TLS, and sensitive data transport"
+globs: ["packages/**/src/**","apps/**/src/**"]
+alwaysApply: false
+---
+
+# WSTG-W09-CRYP-001: Testing for Weak Cryptography
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-wstg/W09-weak-cryptography.mdc`. **Index:** [README.mdc](./README.mdc). Test IDs use `WSTG-v42-{CATEGORY}-{NN}` per [OWASP WSTG referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
+
+---
+
+## 1. Context and scope
+
+Applies to **WSTG WSTG-CRYP** (Testing for Weak Cryptography) when mapping pen-test or automated security checks to the upstream standard.
+
+**Default priority:** P2. **Default scope:** `host-app` — pin [deployment-surface.mdc](../deployment-surface.mdc) when unsure (mobile browser uses WSTG, not MASVS).
+
+**ASVS cross-ref:** V11 (cryptography), V12 (communication).
+
+## Requirement index
+
+Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W09-weak-cryptography.mdc` + `WSTG-v42-INPV-01`, or the file-level YAML `id`.
+
+| ID | Default scope | Summary |
+|----|------------------|---------|
+| [WSTG-v42-CRYP-01](#wstg-v42-cryp-01) | host-app | Testing for Weak Transport Layer Security |
+| [WSTG-v42-CRYP-02](#wstg-v42-cryp-02) | host-app | Testing for Padding Oracle |
+| [WSTG-v42-CRYP-03](#wstg-v42-cryp-03) | host-app | Testing for Sensitive Information Sent via Unencrypted Channels |
+| [WSTG-v42-CRYP-04](#wstg-v42-cryp-04) | host-app | Testing for Weak Cryptographic Primitives |
+
+---
+## 2. Test scenarios
+
+#### WSTG-v42-CRYP-01
+
+**WSTG:** `WSTG-CRYP-01` · **Default scope:** host-app · **ASVS:** V11 (cryptography), V12 (communication)
+
+**Test:** Testing for Weak Transport Layer Security
+
+**Objectives:**
+
+- Validate the service configuration.
+- Review the digital certificate's cryptographic strength and validity.
+- Ensure that the TLS security is not bypassable and is properly implemented across the application.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/09-Testing_for_Weak_Cryptography/01-Testing_for_Weak_Transport_Layer_Security
+
+---
+
+#### WSTG-v42-CRYP-02
+
+**WSTG:** `WSTG-CRYP-02` · **Default scope:** host-app · **ASVS:** V11 (cryptography), V12 (communication)
+
+**Test:** Testing for Padding Oracle
+
+**Objectives:**
+
+- Identify encrypted messages that rely on padding.
+- Attempt to break the padding of the encrypted messages and analyze the returned error messages for further analysis.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/09-Testing_for_Weak_Cryptography/02-Testing_for_Padding_Oracle
+
+---
+
+#### WSTG-v42-CRYP-03
+
+**WSTG:** `WSTG-CRYP-03` · **Default scope:** host-app · **ASVS:** V11 (cryptography), V12 (communication)
+
+**Test:** Testing for Sensitive Information Sent via Unencrypted Channels
+
+**Objectives:**
+
+- Identify sensitive information transmitted through the various channels.
+- Assess the privacy and security of the channels used.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/09-Testing_for_Weak_Cryptography/03-Testing_for_Sensitive_Information_Sent_via_Unencrypted_Channels
+
+---
+
+#### WSTG-v42-CRYP-04
+
+**WSTG:** `WSTG-CRYP-04` · **Default scope:** host-app · **ASVS:** V11 (cryptography), V12 (communication)
+
+**Test:** Testing for Weak Cryptographic Primitives
+
+**Objectives:**
+
+Provide a guideline for the identification weak encryption or hashing uses and implementations.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/09-Testing_for_Weak_Cryptography/04-Testing_for_Weak_Cryptographic_Primitives
+
+---
+
+## 3. Related
+
+- [WSTG index](./README.mdc)
+- [Deployment surface](../deployment-surface.mdc)
+- [OWASP Web Security Testing Guide v4.2](https://owasp.org/www-project-web-security-testing-guide/)

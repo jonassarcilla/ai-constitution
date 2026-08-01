@@ -1,0 +1,54 @@
+---
+id: COMPLIANCE-ISO-40500-001
+priority: P1
+reference: "ISO/IEC 40500:2012 | Accessibility"
+description: "Trigger when citing ISO/IEC 40500 success criteria (WCAG-harmonized) in @compliance tests"
+globs: ["packages/react/*/src/**", "apps/**/src/**"]
+alwaysApply: false
+---
+
+# COMPLIANCE-ISO-40500-001: ISO/IEC 40500 accessibility
+
+**Canonical path:** `docs/defaults/core/02-standards/compliance/iso/IEC-40500-accessibility.mdc`. **Index:** [README.mdc](./README.mdc).
+
+**Source:** [ISO/IEC 40500:2012](https://www.iso.org/standard/58625.html) — international adoption of WCAG 2.0 success criteria.
+
+---
+
+## 1. Context and scope
+
+ISO/IEC 40500 maps to WCAG success criteria. `@compliance` tests use the `ISO-IEC-40500-` prefix to cite the ISO adoption explicitly (often alongside `WCAG-` tests for the same behavior).
+
+## Requirement index
+
+| ID | WCAG equivalent | Summary |
+|----|-----------------|---------|
+| [ISO-IEC-40500-1.3.1](#iso-iec-40500-1-3-1) | 1.3.1 | Info and relationships exposed programmatically |
+
+*Add rows as new ISO/IEC 40500 criteria are tested.*
+
+---
+
+## 2. Core constraints
+
+#### ISO-IEC-40500-1.3.1
+
+**ISO/IEC 40500:** Clause 1.3.1 (equivalent to **WCAG 2.0** 1.3.1 Info and Relationships)
+
+**Verify that:** Information, structure, and relationships are programmatically determinable.
+
+**the host project UI kit:**
+
+- Accessible names on landmarks, groups, tooltips, and labelled icons (`aria-label`, `aria-labelledby`).
+- Decorative glyphs marked `aria-hidden`.
+- Search/filter inputs in galleries are native `<input>` elements with associated labels.
+- Dialogs expose `aria-modal` and an accessible name when modal.
+
+**@compliance tests:** cite `ISO-IEC-40500-1.3.1:` in the `it` name.
+
+---
+
+## 3. Related
+
+- [WCAG V01-perceivable](../wcag/V01-perceivable.mdc) (`WCAG-2.1-1.3.1`)
+- [a11y.mdc](../../a11y.mdc)

@@ -1,0 +1,41 @@
+---
+id: CC-CH00-FWD-001
+priority: P2
+reference: "Clean Code ch. 00"
+description: "Trigger when grounding reviews in craftsmanship mindset (foreword)"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+#### CC-CH00-FWD-001
+
+*Section:* Foreword (single reference block for this chapter file).
+
+**Canonical path:** `docs/defaults/core/02-standards/clean-code/00-foreword.mdc`. Part of **[Clean Code](https://github.com/jbarroso/clean-code)** chapter notes (see also `docs/defaults/core/02-standards/clean-code.mdc`). Source book: `Clean Code_ A Handbook of Agile Software Craftsmanship - Robert C. Martin.pdf`.
+
+**Chapter:** Foreword
+
+---
+
+Small things matter. God is in the details.
+
+80% or more of what we do is quaintly called "maintenance": the act or repair.
+
+They introduce us the concept of Total Productive Maintenance (TMP) (1951 from the Japaneses):
+* **Seiri**: Knowing where things are: naming is crucial.
+* **Seiton**: A piece of code should be where you expect to find it.
+* **Seiso**: Keep the workplace free of unuseful things (comments, etc).
+* **Seiketsu**: Standardization. The group agrees about how to keep the workplace clean.
+* **Shutsuke**: Discipline. Follow the practices.
+
+You should name a variable using the same care with which you name a first-born child.
+
+They talk about that they found significant indicators that code with consistent indentation style had lower bug density than code with bad indentation.
+
+Try to do the best to leave the campground cleaner than you find it.
+
+The code is the design and Simple Code are their mantras.
+
+In Scrum make refactoring part of your concept of done.
+
+Be honest about the state of your code because code is never perfect.

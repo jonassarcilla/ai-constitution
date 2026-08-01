@@ -1,0 +1,275 @@
+---
+id: CC-CH02-001
+priority: P2
+reference: "Clean Code ch. 02"
+description: "Trigger when renaming variables, parameters, or APIs for searchability and intent"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+**Canonical path:** `docs/defaults/core/02-standards/clean-code/02-meaningful-names.mdc`. Part of **[Clean Code](https://github.com/jbarroso/clean-code)** chapter notes (see also `docs/defaults/core/02-standards/clean-code.mdc`). Source book: `Clean Code_ A Handbook of Agile Software Craftsmanship - Robert C. Martin.pdf`.
+
+**Chapter:** Chapter 2: Meaningful Names
+
+---
+
+## Introduction
+
+#### CC-CH02-001
+
+Names are everywhere in software: variables, functions, args, classes, packages, files...
+
+## Use Intention-Revealing Names
+
+#### CC-CH02-002
+
+The name should answer all the big questions:
+* Why it exists?
+* What it does? 
+* How it is used?
+
+Avoid use this like:
+```java
+int d; // elapsed time in days
+```
+Instead of that use a name that specifies what is being measured and his unit:
+```java
+int elapsedTimeInDays;
+```
+Choosing names that reveal intent can make it much easier to understand and change code. This is helpful to others as well as your future self. What is the purpose of this code?
+
+From this:
+```java
+public List<int[]> getThem() {
+	List<int[]> list1 = new ArrayList<int[]>();
+	for (int[] x : theList)
+		if (x[0] == 4)
+			list1.add(x);
+	return list1;
+}
+```
+We can improve it only with revealing naming:
+
+```java
+public List<int[]> getFlaggedCells() {
+	List<int[]> flaggedCells = new ArrayList<int[]>();
+	for (int[] cell : gameBoard)
+		if (cell[STATUS_VALUE] == FLAGGED)
+			flaggedCells.add(cell);
+	return flaggedCells;
+}
+```
+And it is still better with a Cell class:
+
+```java
+public List<Cell> getFlaggedCells() {
+	List<Cell> flaggedCells = new ArrayList<Cell>();
+	for (Cell cell : gameBoard)
+		if (cell.isFlagged())
+			flaggedCells.add(cell);
+	return flaggedCells;
+}
+```
+
+## Avoid Disinformation 
+
+#### CC-CH02-003
+
+If you want to name a group of accounts use **accounts** try to avoid *accountList* (maybe its type is not a List)
+
+Beware of using names that are very similar *XYZFooBarClassForBlabla* and *XYZFooBarClassForBlablable*
+
+Using lower case *l* (looks like 1) and uppercase *O* (looks like 0) are also unhelpful.
+
+## Make Meaningful Distinctions 
+
+#### CC-CH02-004
+
+
+Do not use number-series naming: a1, a2, ... aN
+
+```java
+public static void copyChars(char a1[], char a2[]) {
+	for (int i = 0; i < a1.length; i++) {
+		a2[i] = a1[i];
+	}
+}
+```
+This would be much better with **source** and **destination** as argument names.
+
+Avoid Noise words (Info, Data, a, an, the, variable, table, String): 
+* ProductInfo and ProductData are more or less the same.
+* Is nameString better than name? No.
+
+The same for methods, what I should do?: 
+getActiveAccount() getActiveAccounts() getActiveAccountInfo()
+
+
+## Use Pronounceable Names
+
+#### CC-CH02-005
+
+If you can't pronounce it you can't discuss it without sounding like an idiot. Example:
+```java
+// generation date, year, months, day, hour, minute, and second
+class DtaRcrd102 {
+	private Date genymdhms;
+	/* ... */
+}
+
+// better:
+class Customer {
+	private Date generationTimestamp;
+	/* ... */
+}
+```
+
+## Use Searchable Names 
+
+#### CC-CH02-006
+
+Single letter names and numeric constants are not easy to locate across a body of text.
+i.e.:
+```java
+for (int j=0; j<34; j++) {
+	s += (t[j]*4)/5;
+}
+```
+It's better when has searchable names:
+```java
+int realDaysPerIdealDay = 4;
+const int WORK_DAYS_PER_WEEK = 5;
+int sum = 0;
+for (int j=0; j < NUMBER_OF_TASKS; j++) {
+	int realTaskDays = taskEstimate[j] * realDaysPerIdealDay;
+	int realTaskWeeks = (realdays / WORK_DAYS_PER_WEEK);
+	sum += realTaskWeeks;
+}
+```
+
+## Avoid Encodings 
+
+#### CC-CH02-007
+
+
+Don't use symbols, emojis.
+
+## Hungarian Notation, Member Preﬁxes
+
+#### CC-CH02-008
+
+
+Old examples from Fortran, BASIC. No longer likely to be applicable.
+
+## Interfaces and Implementations 
+
+#### CC-CH02-009
+
+Leave interfaces unadorned:
+
+*ShapeFactory* and *ShapeFactoryImp* are better than *IShapeFactory* and *ShapeFactory*
+
+## Avoid Mental Mapping 
+
+#### CC-CH02-010
+
+Just because you *can* remember that `this` means `that` doesn't mean you should write your code that way.
+> One difference between a smart programmer and a professional programmer is that the professional understands *clarity is king*. Professionals use their powers for good and write code that others can understand.
+
+## Class Names 
+
+#### CC-CH02-011
+
+A class name should be a **noun**, not a verb. Avoid words like Manager, Processor, Data, or Info.
+Good names could be: Customer, WikiPage, Account, AddressParser.
+
+## Method Names
+
+#### CC-CH02-012
+
+Methods should have verb or verb phrase names like postPayment, deletePage, save...
+
+When constructors are overloaded use static factory methods with names that describe the arguments:
+```java
+Complex fulcrumPoint = Complex.FromRealNumber(23.0);
+```
+better than
+```java
+Complex fulcrumPoint = new Complex(23.0);
+```
+
+## Don’t Be Cute 
+
+#### CC-CH02-013
+
+Don't use slang!: whack() instead of kill()
+
+**Say what you mean. Mean what you say.**
+
+## Pick One Word per Concept
+
+#### CC-CH02-014
+
+If you choose *get()* use it always (instead of fetch, retrieve, etc.)
+
+## Don’t Pun 
+
+#### CC-CH02-015
+
+Avoid using the same word for two purposes (*add()* method could mean different things in different classes...)
+
+**Make your code as easy as possible to understand.**
+
+## Use Solution Domain Names 
+
+#### CC-CH02-016
+
+Use pattern names: Factory, Visitor, Decorator, etc. The people who read your code will be programmers so if there is a commonly understood term, it's ok to use it.
+
+## Use Problem Domain Names
+
+#### CC-CH02-017
+
+And you could ask a domain expert if you have doubts when there is no 'programmer way' to define something. I.e. the term you use is familiar to people in the project, company, etc.
+
+## Add Meaningful Context 
+
+#### CC-CH02-018
+
+Variables usually don't have a mean by themselves. You will need a context.
+
+Names like: firstName, lastName, street, postalCode, etc. Are names from an address.
+
+If you have problems with context you can add a prefix: addrFirstName, addrLastName, etc.
+
+But It would be better if you put them into a class Address => you will have a great context.
+
+When a method has a lot of variables with an unclear context you can try to break it into smaller functions.
+
+
+## Don’t Add Gratuitous Context 
+
+#### CC-CH02-019
+
+Don't use prefix in all your classes/methods to say that they belongs to an specific context.
+Gas Station Deluxe => GSD and then you have: GSDAccountAddress... it is not a good name.
+
+**Shorter names are generally better than longer ones**.
+
+
+## Final Words 
+
+#### CC-CH02-020
+
+Follow these rules and refactor code to help resolve these problems.
+
+---
+
+## the host project additions
+
+#### CC-CH02-021
+
+
+- **Closed sets:** no new standard **`enum`**—use string literal unions or **`as const`** + derived type (**`typescript.mdc`** § Enums and closed sets).
+- **Locals (`const` / `let`) and parameters:** Name bindings for **what they hold**, not type or position alone. Avoid single-letter names for intermediate results—prefer `typeErrorMessage`, `walkResult`, `enumMembers`. Narrow exceptions: tiny loop indices; regex capture groups after a named `match`; handler params like `event` instead of `e` when clearer.
+- **Formatting/lint:** See **`typescript.mdc`** and **`biome.mdc`** for enforced naming and style.

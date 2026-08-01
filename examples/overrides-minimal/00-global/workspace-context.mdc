@@ -12,8 +12,8 @@ alwaysApply: true
 **Precedence:** `docs/overrides/` > `docs/defaults/` > none.
 
 **Rule index:** [`cursor-rules-index.mdc`](./cursor-rules-index.mdc).  
-**Defaults registry:** [`../../defaults/00-global/defaults-index.mdc`](../../defaults/00-global/defaults-index.mdc).  
-**Meta:** [`../../defaults/00-global/meta-rules.mdc`](../../defaults/00-global/meta-rules.mdc).
+**Defaults registry:** [`../../defaults/core/00-global/defaults-index.mdc`](../../defaults/core/00-global/defaults-index.mdc).  
+**Meta:** [`../../defaults/core/00-global/meta-rules.mdc`](../../defaults/core/00-global/meta-rules.mdc).
 
 ## Agent playbook
 
@@ -36,6 +36,6 @@ This file is the **only** `alwaysApply: true` Cursor rule. On every session, tre
 
 | Task | Pin these rules |
 |------|-----------------|
-| TypeScript / lint | `@docs/defaults/02-standards/typescript.mdc` (`TS-001`), `@docs/defaults/02-standards/biome.mdc` (`BIOME-001`) |
-| PR review | `@docs/defaults/02-standards/code-review.mdc` (`CR-001`) |
-| Security (web) | `@docs/defaults/02-standards/security/owasp-asvs/README.mdc` + chapter |
+| TypeScript / lint | `@docs/defaults/core/02-standards/typescript.mdc` (`TS-001`), `@docs/defaults/core/02-standards/biome.mdc` (`BIOME-001`) |
+| PR review | `@docs/defaults/core/02-standards/code-review.mdc` (`CR-001`) |
+| Security (web) | `@docs/defaults/core/02-standards/security/owasp-asvs/README.mdc` + chapter |

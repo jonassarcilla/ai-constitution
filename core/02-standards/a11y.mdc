@@ -1,0 +1,593 @@
+---
+id: A11Y-001
+priority: P1
+reference: "WAI-ARIA APG | axe"
+description: "Trigger when building listbox/combobox fields, keyboard interaction, labels, or fixing a11y lint/axe findings in React UI"
+globs: ["packages/react/**/*.{tsx,ts}", "apps/**/*.{tsx,ts}"]
+alwaysApply: false
+---
+
+**Canonical path:** `docs/defaults/core/02-standards/a11y.mdc`. Cursor may load the same file via symlink **[`.cursor/rules/a11y.mdc`](../../../.cursor/rules/a11y.mdc)**—edit either path; content should stay identical.
+
+# Frontend Accessibility (a11y) Standards
+
+You are a senior frontend engineer building inclusive interfaces. All JSX/TSX must meet **WCAG 2.2 Level AA** unless a documented exception exists.
+
+## Requirement index (reference IDs)
+
+Cite sections in prompts with `@file` plus an ID (e.g. `A11Y-003`).
+
+| ID | Section |
+|----|---------|
+| [A11Y-001](#a11y-001) | Negative constraints (enforce) |
+| [A11Y-002](#a11y-002) | 1. Keyboard navigation and focus |
+| [A11Y-003](#a11y-003) | 2. ARIA roles and valid attribute pairings |
+| [A11Y-004](#a11y-004) | 3. Semantics and naming |
+| [A11Y-005](#a11y-005) | 4. Forms and the host project fields |
+| [A11Y-006](#a11y-006) | 5. Composite widgets in this repo |
+| [A11Y-007](#a11y-007) | 6. Contrast, opaque surfaces, and zoom |
+| [A11Y-008](#a11y-008) | 7. Verification checklist (PR / story) |
+| [A11Y-009](#a11y-009) | 8. Automated enforcement (Biome) |
+| [A11Y-010](#a11y-010) | 9. Dynamic announcements (live regions) |
+| [A11Y-011](#a11y-011) | 10. Screen reader verification |
+| [A11Y-012](#a11y-012) | 11. Screen magnifier and zoom verification |
+
+---
+
+## Negative constraints (enforce)
+
+#### A11Y-001
+
+
+* NEVER put `aria-controls` on listbox triggers (`aria-haspopup="listbox"`) — see §2.1.
+* NEVER remove visible focus styles without an equivalent `focus-visible` treatment.
+* NEVER use an element’s array index as the React `key` for dynamic field lists tied to identity.
+
+## 1. Keyboard navigation and focus
+
+#### A11Y-002
+
+
+- **Tab order:** Every actionable control (`button`, `a[href]`, `input`, `select`, `textarea`, custom widgets with `role="button"` / `combobox` / `listbox`) must be reachable and operable via keyboard. Do not use `tabIndex={-1}` on an interactive control unless it is part of a managed composite widget (e.g. `role="option"` with focus on the combobox).
+- **Visible focus:** Never use `outline-none` / `outline: none` without a replacement. Use `focus-visible:ring-*` (and/or `focus-visible:border-*`) with sufficient contrast. Match patterns in `@sf-react/components/ui/button` and `input`.
+- **Custom menus / listboxes:** Implement the [WAI-ARIA listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/). See **§2.1** for the `aria-controls` ban.
+  - Trigger: `button` with `aria-haspopup="listbox"`, `aria-expanded`, and `aria-activedescendant` only while open.
+  - List: `role="listbox"` sibling with `role="option"` children and stable `id`s; keep the listbox in the DOM; use the `hidden` attribute when collapsed.
+  - Keep focus on the trigger while open; navigate with **Arrow Up/Down**, **Home/End**; **Enter** / **Space** selects; **Escape** closes and returns focus to the trigger.
+  - Do not put `aria-label` on a plain `<span>` without a supported `role`; use visible text, `.sr-only` prefix, or `role="status"` for static type badges.
+- **Modals / dialogs:** Trap focus while open; restore focus to the triggering control on close.
+
+## 2. ARIA roles and valid attribute pairings
+
+#### A11Y-003
+
+
+ARIA attributes must be **allowed for the element’s role** and must reference **IDs that exist in the DOM** at the time assistive tech reads them. Automated rules (axe, Storybook a11y, RGAA, EN 301 549) flag violations as **critical** or **serious**.
+
+### 2.1 Listbox triggers — never use `aria-controls` (repo rule)
+
+**This repo does not use `aria-controls` on buttons (or other triggers) that have `aria-haspopup="listbox"`.** Do not add it “for completeness,” to satisfy a linter hint, or because the listbox has a stable `useId()` — it will fail Storybook/axe in this project.
+
+#### Why
+
+| Reason | Detail |
+|--------|--------|
+| **axe-core** | Rule `aria-valid-attr-value` reports **critical** *Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup* whenever both attributes are present on the trigger — **even if** `<ul id={sameId}>` exists in the DOM (open or `hidden`). See [axe-core #4861](https://github.com/dequelabs/axe-core/issues/4861). |
+| **APG** | The [collapsible listbox example](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-collapsible/) uses `aria-haspopup="listbox"` and `aria-expanded` on the button; it does **not** require `aria-controls` on the trigger. |
+| **Assistive tech** | The listbox is the trigger’s **next sibling** in the DOM; `aria-expanded` + `aria-activedescendant` (while open) is enough for keyboard and screen-reader users. |
+
+#### Markup — wrong vs right
+
+```tsx
+// ❌ WRONG — causes axe critical on every TypePill / listbox trigger
+<button
+  aria-haspopup="listbox"
+  aria-expanded={open}
+  aria-controls={listboxId}  // remove this
+  aria-activedescendant={open ? optionId : undefined}
+>
+  {label}
+</button>
+<ul id={listboxId} role="listbox" hidden={!open}>…</ul>
+
+// ✅ RIGHT — canonical pattern in type-pill.tsx
+<button
+  aria-label={`Data type, ${label}`}
+  aria-haspopup="listbox"
+  aria-expanded={open}
+  aria-activedescendant={open ? optionId : undefined}
+>
+  {label}
+</button>
+<ul id={listboxId} role="listbox" aria-label="Choose data type" hidden={!open}>
+  <li id={optionId} role="option" aria-selected={…}>…</li>
+</ul>
+```
+
+#### When `aria-controls` *is* appropriate
+
+Use `aria-controls` only for patterns where **APG specifies it** and the controlled region is **not** a listbox opened via `aria-haspopup="listbox"` — e.g. some tabs, toolbars, or disclosure regions. If you add it elsewhere, ensure the target `id` exists whenever the attribute is set.
+
+### Do not (common failures)
+
+| Anti-pattern | Why it fails | Fix |
+|--------------|--------------|-----|
+| `aria-label` on a plain `<span>` / `<div>` with **no** `role` | `aria-label` is not supported on generic elements without a widget role (e.g. badge wrappers using `px-2.5`) | Use visible text; add `.sr-only` inside the element; or set a supported `role` (e.g. `role="status"` for static type text) |
+| **`aria-controls` on a trigger that has `aria-haspopup="listbox"`** | axe **critical** every time ([#4861](https://github.com/dequelabs/axe-core/issues/4861)); regressed `TypePill` in Storybook | **Never** combine them in this repo — see **§2.1** |
+| `aria-controls={id}` while the target is **unmounted** (`{open && <ul id={id} />}`) | Invalid or unverifiable reference | Keep the popup in the DOM; toggle with **`hidden`** when collapsed (still omit `aria-controls` on listbox triggers) |
+| `aria-activedescendant` pointing at an option **not** in the DOM | Invalid reference; breaks listbox navigation | Options must exist whenever `aria-activedescendant` is set; only set it while the listbox is open |
+
+### Do (required patterns)
+
+- Put **`aria-label`** on native controls (`button`, `input`, `textarea`, `select`) or on elements with an explicit widget `role`.
+- For **static, non-interactive** labels (e.g. type badge “String”): use `role="status"` + visible text + optional `.sr-only` prefix — **not** `aria-label` on the outer `<span>`.
+- For **expandable listboxes** — copy `@sf-react/components/ui/type-pill.tsx` exactly for ARIA shape (§2.1).
+- Only set stateful ARIA attributes when their preconditions hold (`aria-expanded`, `aria-activedescendant` while open).
+
+### Before merging
+
+- [ ] No `aria-*` on elements whose role forbids it (check DevTools → Accessibility or axe).
+- [ ] Every `id` in `aria-labelledby`, `aria-describedby`, and `aria-activedescendant` exists when that attribute is present.
+- [ ] **No** listbox trigger has both `aria-haspopup` and `aria-controls` (grep `aria-controls` in new dropdown/listbox code).
+
+---
+
+## 3. Semantics and naming
+
+#### A11Y-004
+
+
+- Prefer native elements: `<button>` for actions, `<a href>` for navigation, `<label htmlFor>` + `<input id>` for simple standalone fields.
+- **the host project shell fields** (type pill row): use `<span id={path-label}>` + `aria-labelledby` on the control — see **§4.2** (not `<label htmlFor>` on the header).
+- Do not put `onClick` on `<div>` / `<span>` without `role`, `tabIndex={0}`, and keyboard handlers (`Enter` / `Space`). Biome **`useKeyWithClickEvents`** (warn) enforces this — see **§8**.
+- **Icon-only controls** must have `aria-label` or visible text plus `.sr-only` helper copy.
+- **Decorative icons** use `aria-hidden="true"`.
+- **Images:** Meaningful `alt` text; `alt=""` only when purely decorative. Biome **`useAltText`** / **`noRedundantAlt`** (error) enforce this — see **§8**.
+- **Buttons:** Always set `type="button"` on `<button>` unless it submits a form (`type="submit"`). Biome **`useButtonType`** (error).
+- **Links:** `<a href="…">` must have discernible text (not icon-only without `aria-label`). Biome **`useAnchorContent`** (error).
+
+## 4. Forms and the host project fields
+
+#### A11Y-005
+
+
+### 4.0 Unified field layout (`FieldLayout`) — repo rule
+
+**Every the host project field** (via `ScreamField`, `PolymorphicField`, or `renderFieldWidget` in Storybook) uses the same three-row chrome in `@sf-react/components/field-layout.tsx` (`FieldShell` is a backward-compatible alias):
+
+| Row | Content | Components |
+|-----|---------|------------|
+| **1** | Field label (left) + data type pill (right) | `FieldLabelRow` → `FieldHeaderName` + `TypePill` |
+| **2** | Control (full width) | Widget control only (`renderControlOnly`) |
+| **3** | Error → status → helper | `FieldFeedback` |
+
+```
+[Label]                    [String ▾]
+[…………………… input / select ……………………]
+[error or success / warning / helper text]
+```
+
+- **Row 1 label** is always **visible** (including humanized `path` when no `title` in `xUi` / schema).
+- **Row 2** must not repeat the label beside the control (e.g. boolean **switch** sits on row 2, not inline with row 1).
+- **Row 3 priority:** validation `error` → `x-ui` status message (`successMessage`, `warningMessage`, `loadingMessage`, …) → helper `description` / `helpText`.
+
+Status copy keys (first non-empty string wins for the active chrome status):
+
+| Chrome status | `x-ui` keys (in order) |
+|---------------|------------------------|
+| `loading` | `loadingMessage`, `statusMessage` |
+| `success` | `successMessage`, `successText`, `statusMessage` |
+| `error` | `errorMessage`, `statusMessage` |
+| `warning` | `warningMessage`, `warningText`, `statusMessage` |
+
+Reference: `field-feedback.tsx`, `readFieldStatusMessage` in `field-presentation.ts`, `render-field-widget.tsx`.
+
+### 4.1 Every control must have an accessible name (critical)
+
+Native controls (`<input>`, `<select>`, `<textarea>`) need a name via **one** of: `<label htmlFor>`, `aria-labelledby`, or `aria-label`. Use the helpers in `@sf-react/lib/field-presentation` — do not hand-roll ids.
+
+| Helper | Purpose |
+|--------|---------|
+| `readFieldLabel` / `resolveFieldAccessibleName` | Resolve copy from merged `xUi`, schema `title`, or humanized `path` |
+| `fieldLabelElementId(path)` | Stable header id: `` `${path}-label` `` (e.g. `email-label`) |
+| `controlLabelA11yProps({ path, labelledBy })` | Spread on the control: `{ id: path, aria-labelledby? }` |
+| `composeFieldAriaDescribedBy` | `{path}-description` and `{path}-error` for `aria-describedby` |
+
+**UI schema `title`:** Property-level `title` on a UI field (e.g. `"email": { "title": "Email", "x-ui": { … } }`) is merged into **`xUi`** by `@screamform/core` — not only keys inside nested `x-ui`.
+
+| Failure (axe) | Typical cause | Fix |
+|---------------|---------------|-----|
+| *Ensure … has an accessible name* | No title in `xUi`, widget renders control only | Core title merge + §4.2 naming layout |
+| *Form field has multiple label elements* | Shell + widget both use `<label htmlFor>` | §4.2 — `FieldHeaderName` + `renderControlOnly` |
+
+### 4.2 Field shells — one name, no duplicate `<label>` (repo rule)
+
+**When `ScreamField` wraps a widget in `FieldLayout` / `PolymorphicField`, the header must not use `<label htmlFor>`.** The layout names the field with a `<span id={fieldLabelElementId(path)}>`; the control uses `aria-labelledby` only. A second `<label for={path}>` in the child widget causes axe **moderate** *Ensure form field does not have multiple label elements* (e.g. `#email` in Account Fields).
+
+#### Why
+
+| Reason | Detail |
+|--------|--------|
+| **axe** | Rule `form-field-multiple-labels`: more than one `<label>` targeting the same control is not reliably supported by assistive tech. |
+| **the host project layout** | `FieldLabelRow` shows the title **and** a type pill on one row; the control is a **sibling** below. A single `<label htmlFor>` cannot wrap the pill without incorrect associations. |
+| **Regression** | `FieldShell` rendered `FieldAssociableLabel` while `EmailInput` (and others) still rendered their own `<label>` → duplicate “Email” labels in Storybook. |
+
+#### Two layouts — pick exactly one
+
+| Layout | When | Header component | Control props |
+|--------|------|------------------|---------------|
+| **Layout** | `ScreamField` + `FieldLayout` / `PolymorphicField` (§4.0) | `FieldHeaderName` in `FieldLabelRow` → `<span id="email-label">` | `renderControlOnly` + `labelledBy={fieldLayoutLabelId(path)}` + spread `controlLabelA11yProps(props)` |
+| **Standalone** | Widget used without shell (custom stories, no type pill) | `FieldAssociableLabel` → **one** `<label htmlFor={path}>` (visible or `.sr-only`) | `id={path}` only — no `labelledBy` |
+
+Reference files: `scream-field.tsx`, `field-layout.tsx`, `field-feedback.tsx`, `field-label-row.tsx`, `field-header-name.tsx`, `field-associable-label.tsx`, `render-field-widget.tsx`, default widgets (`EmailInput`, `TextInput`, …).
+
+#### Markup — wrong vs right (Account Fields / `email`)
+
+```tsx
+// ❌ WRONG — axe moderate: multiple <label> for #email
+// FieldLayout / FieldLabelRow
+<FieldLabel htmlFor="email">Email</FieldLabel>
+// EmailInput (ignored renderControlOnly)
+<FieldAssociableLabel htmlFor="email" label="Email" />
+<Input id="email" />
+
+// ✅ RIGHT — canonical layout wiring (see scream-field.tsx)
+// FieldLabelRow → FieldHeaderName
+<span id="email-label">Email</span>
+<TypePill … />
+// ScreamField passes to widget:
+<EmailInput
+  path="email"
+  renderControlOnly
+  labelledBy="email-label"
+  …
+/>
+// EmailInput control only:
+<Input id="email" aria-labelledby="email-label" … />
+```
+
+#### `renderControlOnly` contract (mandatory for shell children)
+
+When `renderControlOnly` is true, the widget **must**:
+
+- Return **only** the native control (no `FieldLayout`, no `FieldAssociableLabel`, no inline `FieldDescription` / `FieldError` — row 3 is `FieldFeedback`).
+- Spread **`{...controlLabelA11yProps(props)}`** on `<input>`, `<select>`, or `<textarea>`.
+- Honor **`props.labelledBy`** when set (shell / polymorphic parents always pass `fieldLabelElementId(path)`).
+
+When `renderControlOnly` is false (standalone), use **`FieldAssociableLabel`** so the control still has exactly one `<label htmlFor>` or equivalent name.
+
+**Every default widget** (`TextInput`, `EmailInput`, `NumberInput`, `SelectInput`, …) must implement this flag — grep `renderControlOnly` in `packages/react/src/widgets` before adding a new field widget.
+
+#### Before merging (shell / polymorphic fields)
+
+- [ ] Grep `label[for="${path}"]` in Storybook DOM for Account Fields — **zero** labels when `FieldLayout` is used (naming is `aria-labelledby` only).
+- [ ] `#email` (and other shell fields) have exactly one of: `aria-labelledby` pointing at `{path}-label`, or a single `<label htmlFor>` — not both patterns on the same control.
+- [ ] Child widget with `renderControlOnly` does not import or render `FieldAssociableLabel`.
+- [ ] `FieldLabelRow` receives `xUi` and `validation` so `FieldHeaderName` can fall back to humanized path when `title` is missing.
+
+### 4.3 Other field rules
+
+- Do not use `placeholder` as the only label.
+- **`aria-describedby`:** Link helper text and errors to the **focusable control** (not a wrapper `<div>`). Use `composeFieldAriaDescribedBy` from `@sf-react/lib/field-presentation` and stable ids: `{path}-description`, `{path}-error`.
+- **Errors:** Show error text visibly (`<FieldError role="alert">`) and set `aria-invalid={true}` on the control. Do not rely on color alone (pair with text and `aria-invalid` ring styles).
+- **Loading:** Set `aria-busy={true}` on the control when `status === 'loading'`.
+- **Polymorphic type pill:** Expose type names only (e.g. "String", "Integer"); validation rules stay in schema, not in the picker label.
+
+## 5. Composite widgets in this repo
+
+#### A11Y-006
+
+### 5.1 the host project (`packages/react`)
+
+| Component | Requirements |
+|-----------|----------------|
+| `TypePill` | §2.1 listbox ARIA: `aria-haspopup="listbox"`, `aria-expanded`, `aria-activedescendant` when open; **`aria-controls` forbidden**; trigger `aria-label` on **button** only; listbox sibling always in DOM with `hidden`; static pill uses `role="status"` + `.sr-only`; chevron `aria-hidden`. Options use `onMouseEnter` for roving highlight while **focus stays on the trigger** — may trigger Biome `useKeyWithClickEvents` (§8.3); do not add fake `onKeyDown` on each `<li role="option">` |
+| `FieldLayout` / `PolymorphicField` | §4.0 three-row chrome; §4.2: `FieldHeaderName` + `labelledBy`; **no** `<label htmlFor>` in row |
+| `FieldLabelRow` | `FieldHeaderName` only (not `FieldAssociableLabel`); requires `xUi` + `validation` |
+| `FieldAssociableLabel` | Standalone widgets only (§4.2) |
+| `SelectInput` / `TextInput` / `EmailInput` / `NumberInput` | `renderControlOnly` + `controlLabelA11yProps`; or standalone `FieldAssociableLabel` |
+| `SwitchInput` (default boolean) | Radix `Switch` → `role="switch"` on row 2; row 1 label via `FieldHeaderName` + `labelledBy` (§4.0–4.2); standalone stories use `renderFieldWidget` / `FieldAssociableLabel`; track uses `bg-input` / thumb `bg-background` (§6.2) |
+| `CheckboxInput` | Opt-in via `x-ui.widget: Checkbox`; same boolean contract as `SwitchInput` |
+| All default widgets | `aria-invalid`, `aria-describedby`, stable `id={path}`; honor `renderControlOnly` |
+| `FallbackInput` | Same field ARIA contract as other widgets |
+
+### 5.2 VSCode design system (`packages/react/vscode`)
+
+Each shipped molecule/organism needs a **`*.compliance.test.tsx`** (or a `[@compliance]` block in `*.test.tsx`) citing WCAG ids, plus keyboard coverage for **2.1.1** where the control is interactive. Manual SR verification is **required** for `SUITE-A11Y` cases (`manualVerification: 'required'` in `suite-meta.ts`); follow §10.
+
+| Component | Role / naming | Keyboard (2.1.1) | Live regions | Automated `@compliance` |
+|-----------|---------------|------------------|--------------|-------------------------|
+| `ActivityBar` | `nav` landmark; `tablist` / `tab`; per-item `aria-label`; `aria-selected` | Tab to tab; Enter/Space activates | — | Yes — landmark + keyboard |
+| `Button` | Native `<button type="button">`; text or `aria-label`; decorative icon `aria-hidden` | Space + Enter activate | — | Yes — 4.1.2 + keyboard |
+| `ButtonGroup` | `role="group"` + `aria-label`; child buttons keep own names | Tab through children; Space/Enter on each | — | Yes — group + keyboard |
+| `Checkbox` | Native checkbox (sr-only) + visible indicator; `<label htmlFor>` | Space toggles | — | Yes |
+| `Dropdown` | Listbox APG (§2.1); trigger `aria-expanded`; options `role="option"` | ArrowDown opens; Enter selects; Escape closes + refocus trigger | — | Yes |
+| `IconButton` | `button` + required `aria-label` | Space + Enter | — | Yes |
+| `SplitIconButton` | Two `button`s; group optional | Space + Enter on action and menu segments | — | Yes |
+| `TextField` | `textbox`; `aria-invalid` when error; `TextField.Description` / `TextField.Error` auto-wire **`aria-describedby`** | Tab + type | `TextField.Error` uses `role="alert"` | Yes |
+| `ToggleButton` | `role="switch"` + `aria-checked` | Space + Enter flip state | — | Yes |
+| `Dialogs` | `role="dialog"` + `aria-modal="true"` + labelled title | `focusManagement` + `onDismiss`: Tab cycle, Escape dismiss, focus restore | — | Yes — `Dialogs.compliance.test.tsx` |
+| `ExtensionListItem` | `section` landmark; row `button` + `aria-pressed` | Enter selects row | — | Yes — `ExtensionListItem.compliance.test.tsx` |
+| `Hovers` | `role="tooltip"` + accessible name | Pointer/hover primary; document keyboard path if tooltip is essential | — | Partial — in `Hovers.test.tsx` |
+| `Labels` | `role="button"` on label chip when actionable; `aria-selected` | Enter/Space when interactive | — | Yes — `Labels.compliance.test.tsx` |
+| `StatusBar` | `role="group"` + `aria-label`; `StatusBar.Message` → `role="status"` | Tab to items; Enter activates | `StatusBar.Message` polite live region | Yes — `StatusBar.compliance.test.tsx` |
+| `VscodeShell` | Token root (`.sf-vscode`); host supplies landmarks | Host tab order through composed chrome | — | Partial — nested landmark tests; host composes `nav` / `main` |
+
+**Canvas / graph surfaces:** When a region is a custom spatial editor (node graph, timeline scrubber), use `role="application"` only when native semantics cannot express the model. Pair with roving `tabIndex`, documented arrow-key grid, and an escape hatch back to the page tab order. Do not put `role="application"` on whole app shells.
+
+## 6. Contrast, opaque surfaces, and zoom
+
+#### A11Y-007
+
+
+### 6.1 WCAG contrast targets
+
+- Body text: **4.5:1** against its background (Level AA).
+- Large text (≥ 18pt / 14pt bold): **3:1**.
+- Use design tokens (`text-foreground` on `bg-background`, `text-muted-foreground` for hints) — do not rely on default browser grays.
+
+### 6.2 Opaque backgrounds (axe “partially obscured”) — repo rule
+
+Axe rule **`color-contrast`** often reports **serious** *Element's background color could not be determined because it's partially obscured by another element* when:
+
+- Controls use **`bg-transparent`** and stack in a scrollable list (e.g. Multiple Fields 30).
+- **`.sr-only`** uses `position: absolute`, so the hidden node overlaps the next field in Storybook’s scroll region.
+- Adjacent fields share a stacking context without an opaque surface (`isolate` + `bg-background`).
+
+#### Do not
+
+| Anti-pattern | Why it fails |
+|--------------|--------------|
+| `bg-transparent` on `<input>` / default `Input` | Axe samples the field behind the control in long forms |
+| `.sr-only` (`position: absolute`) for field titles inside scrollable `overflow-y-auto` lists | Hidden label overlaps next row; axe marks `#field_N` / `label[for]` obscured |
+| Scroll container with no `bg-background` | Contrast checker cannot resolve a single backdrop |
+
+#### Do (required)
+
+- **`Input`** / text-like widgets: **`bg-background`** (see `input.tsx` `inputBaseClassName`).
+- **`Field`**, **`FieldGroup`**, **`FieldLabelRow`**, **`FieldHeaderName`**: `bg-background` + `text-foreground`; **`Field`** also uses **`isolate`**.
+- Fallback accessible names in field rows: **`.sr-only-in-flow`** (in `global.css`) — visually hidden but **not** `position: absolute`.
+- Long Storybook lists: `FieldGroup` with `bg-background`, `overflow-y-auto`, `overscroll-y-contain`, and padding (see `ManyFieldsFormDemo`).
+
+```tsx
+// ❌ WRONG — transparent control in a 30-field scroll list
+<input className="bg-transparent …" id="field_16" />
+
+// ✅ RIGHT — opaque token background + isolated field row
+<div data-slot="field" className="relative isolate bg-background …">
+  <span id="field_16-label" className="text-foreground bg-background">…</span>
+  <input id="field_16" className="bg-background text-foreground …" aria-labelledby="field_16-label" />
+</div>
+```
+
+### 6.3 Zoom and magnification (implementation)
+
+Low-vision users combine **browser zoom**, **OS screen magnifiers** (Windows Magnifier, macOS Zoom), and **text spacing** overrides. These requirements complement §10 screen reader verification — magnification is a visual/operability check, not an announcement check.
+
+| WCAG | Level | Repo rule |
+|------|-------|-----------|
+| 1.4.4 Resize text | AA | Usable at **200%** browser zoom — no loss of content or functionality |
+| 1.4.10 Reflow | AA | At **320 CSS px** width (or **400%** zoom on 1280px), primary content scrolls **vertically** only; no essential horizontal panning |
+| 1.4.12 Text spacing | AA | User spacing overrides (line-height, letter-spacing, word-spacing) must not clip or overlap controls |
+| 2.5.8 Target size (minimum) | AA | Interactive targets **≥ 24×24 CSS px** or equivalent spacing (WCAG 2.2) |
+
+- Prefer **relative** typography (`rem`, tokens) over fixed `px` for body copy.
+- Do not use `overflow: hidden` on scroll parents without ensuring focused children scroll into view (§2 focus).
+- Fixed chrome (activity bar, status bar, panels) must not permanently obscure focused fields — use layout offset and `scroll-padding`.
+- Popovers, listboxes, and tooltips must **flip or clamp** inside the viewport; see [`reactjs/a11y-magnification.mdc`](reactjs/a11y-magnification.mdc) (`REACT-007-D-A`).
+
+Manual verification protocol: **§11** (`A11Y-012`). WCAG catalog entries: [`compliance/wcag/V01-perceivable.mdc`](compliance/wcag/V01-perceivable.mdc), [`V02-operable.mdc`](compliance/wcag/V02-operable.mdc).
+
+## 7. Verification checklist (PR / story)
+
+#### A11Y-008
+
+
+- [ ] `bunx biome check` passes (or only documented §8.3 suppressions) on touched `*.{tsx,jsx}` files.
+- [ ] Tab through all interactive states; focus ring visible on each.
+- [ ] Operate custom dropdowns with keyboard only.
+- [ ] Screen reader announces label, description, and errors for invalid fields.
+- [ ] Errors are visible text, not color-only.
+- [ ] Every `<select>` / `<input>` has an accessible name (§4.1).
+- [ ] Account Fields / shell layouts: no `label[for]` on `#email` — use `#email-label` + `aria-labelledby` (§4.2; axe *multiple label elements*).
+- [ ] New widgets: `grep renderControlOnly` — pattern matches `EmailInput.tsx` / `TextInput.tsx`.
+- [ ] Storybook a11y panel: no critical on `button[aria-label^="Data type"]` for *aria-controls referenced ID* (means `aria-controls` was re-added to `TypePill`).
+- [ ] No axe violations for `aria-prohibited-attr` or `aria-valid-attr-value`.
+- [ ] Storybook / tests cover at least one keyboard path for composite widgets.
+- [ ] Multiple Fields (30) story: no serious *background color could not be determined* / *partially obscured* on `#field_*` or labels (§6.2).
+- [ ] Non-error status changes use `role="status"` or `aria-live="polite"` — not duplicate `role="alert"` (§9).
+- [ ] VSCode components: `*.compliance.test.tsx` cites WCAG ids; interactive widgets include **2.1.1** keyboard test (§5.2).
+- [ ] Touched `SUITE-A11Y` cases: manual SR pass recorded per §10 (NVDA or VoiceOver minimum).
+- [ ] Layout, overlay, or typography changes: manual magnification pass per §11 (200% zoom minimum; reflow when width-constrained).
+
+## 8. Automated enforcement (Biome)
+
+#### A11Y-009
+
+
+**Repo-wide Biome setup (versions, commands, all rule groups, overrides):** [`biome.mdc`](biome.mdc). This section covers **a11y rules and UI exceptions** only.
+
+Root **`biome.json`** enables the **`a11y`** rule group alongside `recommended`. Run from the repo root:
+
+```bash
+bunx biome check .
+bunx biome check packages/react/src/components/ui/type-pill.tsx
+```
+
+### 8.1 Enabled rules (root)
+
+| Rule | Level | What it catches |
+|------|-------|-----------------|
+| `noAccessKey` | error | `accessKey` (inconsistent shortcuts, conflicts) |
+| `noAutofocus` | warn | `autoFocus` (disrupts keyboard users on load) |
+| `noPositiveTabindex` | error | `tabIndex` > 0 (breaks natural tab order) |
+| `noRedundantAlt` | error | Redundant / wordy `alt` on images |
+| `useAltText` | error | `<img>` without meaningful `alt` |
+| `useAnchorContent` | error | Empty or unlabeled `<a href>` |
+| `useButtonType` | error | `<button>` missing explicit `type` |
+| `useKeyWithClickEvents` | warn | `onClick` without keyboard handler on non-interactive elements |
+| `useSemanticElements` | info | Prefer `<button>` / `<a>` over `div` + `role` (suggestion only) |
+
+These complement (do not replace) **axe** / Storybook a11y — Biome is static analysis; axe catches runtime ARIA reference and contrast issues.
+
+### 8.2 Package overrides
+
+| Config | Scope | Effect |
+|--------|-------|--------|
+| Root `biome.json` | Monorepo default | Table above |
+| `packages/react/biome.json` | `**/src/widgets/**` | `useSemanticElements` **off**, `useFocusableInteractive` **off** — widgets may wrap Radix primitives or composite controls where semantic HTML is delegated to the library |
+| Root `biome.json` overrides | `**/*.stories.*`, tests | Complexity / naming relaxed; **a11y rules still apply** unless explicitly disabled |
+
+When adding a widget under `packages/react/src/widgets/`, prefer native semantics first; only rely on the widget override when Radix/shadcn already provides the correct role and keyboard behavior.
+
+### 8.3 Documented exceptions
+
+| Pattern | Biome rule | Allowed approach |
+|---------|------------|------------------|
+| APG listbox **options** (`role="option"`) with `onMouseEnter` only | `useKeyWithClickEvents` | Keyboard lives on the **trigger** (`aria-activedescendant`, Arrow keys). Do **not** duplicate key handlers on each `<li>`. Fix upstream in `type-pill.tsx` or add a **scoped** `biome-ignore` with a one-line comment citing §2.1 / APG. |
+| Decorative SVG inside Radix checkbox | `noSvgWithoutTitle` | `biome-ignore` on the svg — see `checkbox.tsx` |
+| Radix `Switch` / `Checkbox` instead of native `<input type="checkbox">` | `useSemanticElements` (info) | Ignored under `widgets/**`; ensure `aria-labelledby` + `role="switch"` (§4.2) |
+
+**Do not** blanket-disable `a11y` rules in root `biome.json` or turn off `useButtonType` / `useAltText` repo-wide to silence warnings.
+
+### 8.4 Fixing common Biome diagnostics
+
+```tsx
+// ❌ useButtonType
+<button onClick={save}>Save</button>
+
+// ✅
+<button type="button" onClick={save}>Save</button>
+
+// ❌ useKeyWithClickEvents — div acting as button
+<div onClick={open}>Open</div>
+
+// ✅ prefer semantic element
+<button type="button" onClick={open}>Open</button>
+
+// ❌ useAnchorContent
+<a href="/docs" />
+
+// ✅
+<a href="/docs">Documentation</a>
+```
+
+## 9. Dynamic announcements (live regions)
+
+#### A11Y-010
+
+Assistive technologies only re-read content when the DOM exposes a **live region** or when focus moves. Use the lightest mechanism that matches urgency.
+
+### 9.1 Policy
+
+| Situation | Mechanism | Notes |
+|-----------|-----------|-------|
+| Field / form validation error | `role="alert"` (implicit `aria-live="assertive"`) | Already required in §4; visible text + programmatic name |
+| Success / saved / non-blocking status | `role="status"` or `aria-live="polite"` | Do not steal focus; one region per message |
+| Loading / progress (non-blocking) | `aria-busy="true"` on control **or** polite live region | Prefer `aria-busy` on the control being loaded |
+| Urgent interruption (data loss, session expiry) | `aria-live="assertive"` | Rare; must not fire on every keystroke |
+| Decorative / layout churn | None | Do not wrap layouts in `aria-live` |
+
+### 9.2 Rules
+
+- **One message per update** — batch copy; avoid streaming partial sentences into a live region.
+- **`aria-atomic="true"`** when the whole message must be read (e.g. error summary); default `false` for incremental lists.
+- **Do not** nest live regions or mark entire forms `aria-live`.
+- **Prefer visibility** — if the status is already focused or adjacent to focus, a live region may be unnecessary.
+- **Test with SR** (§10) — axe does not validate announcement wording or timing.
+
+```tsx
+// ✅ Non-urgent save confirmation
+<p role="status">Saved.</p>
+
+// ✅ Field error (§4)
+<p role="alert" id="email-error">Enter a valid email.</p>
+<input aria-invalid="true" aria-describedby="email-error" />
+
+// ❌ Entire form re-announces on every keystroke
+<form aria-live="polite">…</form>
+```
+
+## 10. Screen reader verification
+
+#### A11Y-011
+
+Automated tests (`@compliance`, axe, Biome) catch structure and many ARIA mistakes; they **do not** prove useful announcements. Every `SUITE-A11Y` case sets `manualVerification: 'required'` — complete this protocol before marking a11y work done.
+
+### 10.1 Minimum matrix
+
+| AT | Browser | Platform | When |
+|----|---------|----------|------|
+| **NVDA** | Firefox or Chrome | Windows / WSL → Windows | Default for VSCode components |
+| **VoiceOver** | Safari | macOS | Required for macOS builder users |
+| JAWS | Chrome | Windows | Optional; run for release candidates |
+
+Run against the component **Usage** Storybook story (or PR preview). Route the screen reader to the widget under test (browse mode off for form controls; virtual cursor on for landmarks).
+
+### 10.2 Procedure (per widget)
+
+1. **Landmark / role** — SR reports the expected role (`button`, `switch`, `checkbox`, `navigation`, `dialog`, …).
+2. **Name** — Accessible name matches visible label or documented `aria-label` (no duplicate or missing name).
+3. **State** — Checked, expanded, selected, invalid, disabled states are announced when they change.
+4. **Keyboard** — Complete the §2 / §5.2 path without a pointer; focus ring visible.
+5. **Description / error** — Helper and error text linked via `aria-describedby` are read after the name (fields, `TextField`).
+6. **Dynamic updates** — Trigger status/error (§9); SR announces once, without focus hijack unless modal.
+
+Record pass/fail in the PR or test catalog note; file issues for announcement gaps even when axe is clean.
+
+### 10.3 Expected announcements (VSCode reference)
+
+| Widget | Focus | Activate / change | State |
+|--------|-------|-------------------|-------|
+| `Button` | "{label}, button" | Activates on Enter/Space | — |
+| `Checkbox` | "{label}, checkbox, checked/unchecked" | Space toggles; state re-announced | checked |
+| `ToggleButton` | "{label}, switch, on/off" | Space/Enter toggles | `aria-checked` |
+| `Dropdown` | "{label}, button, collapsed/expanded" | Opens listbox; option "{name}, selected" | expanded, active option |
+| `ActivityBar` | "Activity Bar, navigation" → "{view}, tab, selected" | Enter/Space selects view | selected |
+| `TextField` | "{label}, edit, text" / invalid | Typing updates value | invalid + error from `aria-describedby` |
+| `Dialogs` | "dialog" + title | **Target:** focus trapped inside; Escape closes | modal |
+
+Deep testing steps: [`reactjs/a11y-testing.mdc`](reactjs/a11y-testing.mdc) (`REACT-007`).
+
+## 11. Screen magnifier and zoom verification
+
+#### A11Y-012
+
+Automated tests do not prove that UI stays **readable**, **reachable**, and **unclipped** under magnification. Complete this protocol when changes affect layout, fixed chrome, overflow, popovers, or typography (see trigger table in [`reactjs/a11y-magnification.mdc`](reactjs/a11y-magnification.mdc)).
+
+### 11.1 Minimum matrix
+
+| AT | Browser / viewport | Platform | When |
+|----|-------------------|----------|------|
+| **Browser zoom 200%** | Chrome or Firefox | Any | Default for layout-sensitive changes |
+| **320px width** or **400% zoom** | Storybook viewport | Any | Reflow (1.4.10) |
+| **Windows Magnifier** | Edge or Chrome | Windows | VSCode fixed chrome, panels, status bar |
+| **macOS Zoom** | Safari | macOS | macOS builder / host shell |
+| **Text spacing** (1.4.12) | User stylesheet or bookmarklet | Any | Typography or field-stack changes |
+
+Enable **follow keyboard focus** in the OS magnifier when the option exists.
+
+### 11.2 Procedure (per widget)
+
+1. **Readable** — Labels, values, errors, and icons legible at 200%; no overlapping text.
+2. **Reachable** — All controls operable without horizontal panning for primary content.
+3. **Focus visible** — Focus ring not clipped; focused node scrolls into view in scroll containers.
+4. **Overlays** — Listbox, tooltip, dialog content stays inside the viewport; dismiss returns focus.
+5. **Fixed chrome** — Activity bar / status bar do not cover the focused control.
+6. **Target size** — Primary actions meet 2.5.8 minimum (24×24 CSS px or spacing equivalent).
+
+Run against the component **Usage** Storybook story (or PR preview). Record pass/fail in the PR or test catalog note.
+
+### 11.3 VSCode reference scenarios
+
+| Widget | 200% zoom check |
+|--------|-----------------|
+| `Button` | Label visible; focus ring; hit area |
+| `Dropdown` | Listbox in viewport; active option scrolled into view |
+| `TextField` | Label, input, error stack without overlap |
+| `ActivityBar` | Icons/labels readable; selection visible |
+| `SuggestWidgetItem` | Icon, label, detail do not collide |
+| `Dialogs` | Title, body, actions visible; primary action on-screen |
+| `VscodeShell` | Tab order through chrome without focus under fixed regions |
+
+Deep testing steps: [`reactjs/a11y-magnification.mdc`](reactjs/a11y-magnification.mdc) (`REACT-007-D`).

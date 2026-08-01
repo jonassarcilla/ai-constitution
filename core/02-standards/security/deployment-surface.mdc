@@ -1,0 +1,67 @@
+---
+id: SECURITY-SURFACE-001
+priority: P1
+reference: "the host project security deployment boundaries"
+description: "Trigger when choosing ASVS/WSTG vs MASVS/MASTG for web, mobile browser, React Native, or WebView integrations"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+# SECURITY-SURFACE-001: Security deployment surface
+
+**Canonical path:** `docs/defaults/core/02-standards/security/deployment-surface.mdc`. **Hub:** [security/README.mdc](./README.mdc) (`SECURITY-INDEX`).
+
+---
+
+## 1. Context and scope
+
+the host project ships **web** packages today (`@screamform/react-primitive`, `@screamform/react-vscode`) and will add **`@screamform/react-native`** later. Security standards differ by **where code runs**, not by viewport size. Responsive Storybook viewports (`mobile1`, etc.) are UX — they do **not** activate MASVS.
+
+**Never pin MASVS/MASTG on web-only packages** (`packages/react/primitive`, `packages/react/vscode`, `packages/core`).
+
+---
+
+## 2. Decision table
+
+#### SURFACE-001
+
+| Deployment surface | Runs in | Pin these rules | Do not pin |
+|--------------------|---------|-----------------|------------|
+| **Desktop / mobile browser** | Safari, Chrome, Firefox (any viewport) | [ASVS](../owasp-asvs/README.mdc) + [WSTG](../owasp-wstg/README.mdc) + [a11y](../a11y.mdc) | MASVS, MASTG |
+| **Web host app** | `apps/*/src/**` (Next.js, etc.) | ASVS + WSTG (add AUTHN/SESS chapters for auth flows) | MASVS unless WebView shell |
+| **React Native library** | `packages/react/native/**` (planned) | [MASVS M01/M04/M08](./owasp-masvs/README.mdc) + ASVS V2 via `@screamform/core` | Full MASVS on web widgets |
+| **Mobile host app** | `apps/mobile/**` (planned) | Full [MASVS](./owasp-masvs/README.mdc) + [MASTG](./owasp-mastg/README.mdc) | — |
+| **WebView in native shell** | Native app embeds web UI | MASVS for **integration** (bridge, WebView config, storage); ASVS/WSTG for **web component** behavior inside WebView | Re-classifying web widgets as native-app controls |
+
+---
+
+## 3. Layering (do not duplicate)
+
+#### SURFACE-002
+
+| Layer | Role | Citation prefix |
+|-------|------|-----------------|
+| **ASVS** | Verification requirements (what must be true) | `v5.0.0-V*` |
+| **WSTG** | Web test procedures (how to verify) | `WSTG-v42-*` |
+| **MASVS** | Mobile verification (native platform) | `MASVS-*` |
+| **MASTG** | Mobile test procedures | `MASTG-TEST-*` |
+
+Shared controls (input validation, sensitive fields) cite **ASVS V2** from `@screamform/core` even on React Native — MASVS adds **platform** requirements on top.
+
+---
+
+## 4. Composer examples
+
+```text
+Review Toggle in mobile Safari — pin @docs/defaults/core/02-standards/security/owasp-asvs/V03-web-frontend-security.mdc (v5.0.0-V3.2.2), NOT MASVS.
+Map form fuzz test — @docs/defaults/core/02-standards/security/owasp-wstg/W07-input-validation.mdc (WSTG-v42-INPV-01).
+React Native TextInput (when package exists) — @docs/03-packages/react-native.mdc + @docs/defaults/core/02-standards/security/owasp-masvs/M04-platform-interaction.mdc.
+```
+
+---
+
+## 5. Related
+
+- [Security standards hub](./README.mdc)
+- [ASVS index](./owasp-asvs/README.mdc) · [WSTG index](./owasp-wstg/README.mdc)
+- [MASVS index](./owasp-masvs/README.mdc) (dormant) · [MASTG index](./owasp-mastg/README.mdc) (dormant)
