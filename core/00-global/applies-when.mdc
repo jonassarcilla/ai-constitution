@@ -1,0 +1,96 @@
+---
+id: APPLY-WHEN-001
+priority: P1
+reference: "ai-constitution | universal path scoping"
+description: "Trigger when wiring adapters, choosing which standards apply to a path/filetype, or translating Cursor globs for other tools"
+globs: ["docs/defaults/**", "docs/overrides/**", "**/.cursor/**", "**/CLAUDE.md", "**/AGENTS.md", "**/.github/**"]
+alwaysApply: false
+---
+
+# APPLY-WHEN-001: Universal path / filetype scoping
+
+**Canonical path:** `docs/defaults/core/00-global/applies-when.mdc`.
+
+This file is the **tool-neutral WHEN** registry. Rule bodies live under `core/02-standards/`. Each AI tool adapter translates these rows into its native attach mechanism. Do **not** treat Cursor `globs:` alone as portable.
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [AW-001](#aw-001) | Model: WHAT vs WHEN vs HOW |
+| [AW-002](#aw-002) | Adapter translation map |
+| [AW-003](#aw-003) | Registry (path / filetype → pin) |
+| [AW-004](#aw-004) | Hard rail guards (all tools) |
+| [AW-005](#aw-005) | Keeping globs in sync |
+
+---
+
+#### AW-001
+
+Separate three layers:
+
+| Layer | Lives in | Role |
+|-------|----------|------|
+| **WHAT** | `core/02-standards/*.mdc` | Requirements and IDs (`TS-011`, …) |
+| **WHEN** | **this file** (+ optional per-file `globs` mirrored for Cursor) | Paths / extensions that should load WHAT |
+| **HOW** | `cursor/`, `claude/`, `copilot/`, `codex/` | Tool-native injection |
+
+Hosts may narrow WHEN further under `docs/overrides/` (product paths win).
+
+#### AW-002
+
+| Tool | HOW (native) | Install from pack |
+|------|----------------|-------------------|
+| **Cursor** | Frontmatter `globs` / `alwaysApply` on `.mdc` or `.cursor/rules` pointers | `cursor/rules/*.mdc` |
+| **Claude Code** | Root `CLAUDE.md` routing table + optional **nested** `CLAUDE.md` per directory | `claude/CLAUDE.md`, `claude/nested/` |
+| **GitHub Copilot** | `.github/copilot-instructions.md` + path-specific `*.instructions.md` (`applyTo`) | `copilot/` |
+| **Codex / AGENTS.md** | Root `AGENTS.md` path → pin table | `codex/AGENTS.md` |
+
+No vendor shares Cursor’s `globs:` engine. Soft routing (tables) is guidance; **AW-004** is enforcement.
+
+#### AW-003
+
+Pin paths are relative to a host that mounts this pack at `docs/defaults`. Prefer the **minimal** bundle (see also [`token-budget.mdc`](./token-budget.mdc)).
+
+| ID | When (paths / extensions) | Pin (minimal) |
+|----|---------------------------|---------------|
+| `AW-BUDGET` | Any vague or over-pinned prompt | `docs/defaults/core/00-global/token-budget.mdc` |
+| `AW-INDEX` | Choosing which standards to load | `docs/defaults/core/00-global/defaults-index.mdc` |
+| `AW-TS` | `**/*.{ts,tsx}`, `packages/**`, `apps/**`, `scripts/**/*.{ts,mjs}` | `…/typescript.mdc` + `…/biome.mdc`; add `biome-deepsource-mapping.mdc` when linting; catalog only for `JS-*` / quality pass |
+| `AW-REACT` | `**/*.{tsx,jsx}`, `packages/**/react/**`, React UI tasks | `…/reactjs.mdc` + `…/a11y.mdc` |
+| `AW-A11Y` | UI components, Storybook a11y, WCAG reviews | `…/a11y.mdc`; WCAG chapters under `…/compliance/wcag/` as needed |
+| `AW-TW` | `**/*.{css,scss}`, Tailwind / `@theme` work | `…/tailwindcss_v4.mdc` |
+| `AW-SB` | `**/*.stories.*`, `.storybook/**` | `…/storybook.mdc` |
+| `AW-TEST` | `**/*.{test,spec}.*`, e2e, testing tasks | `…/testing/testing.mdc` (+ shard for unit/e2e) |
+| `AW-BUNDLE` | Bundle size, tree-shaking, package entrypoints | `…/bundle-size.mdc` |
+| `AW-OBS` | Telemetry, spans, logging | `…/observability.mdc` |
+| `AW-CR` | PR / code review | `…/code-review.mdc` |
+| `AW-SEC-WEB` | Security review (web / API) | `…/security/deployment-surface.mdc` + **one** ASVS or WSTG chapter |
+| `AW-SEC-NATIVE` | `**/native/**`, `apps/mobile/**`, mobile security | MASVS / MASTG chapter under `…/security/` — not web-only ASVS |
+| `AW-SEC-DEPS` | `**/package.json`, lockfiles, dependency PRs | `…/security/dependency-governance.mdc` |
+| `AW-SEC-DEPLOY` | `apps/**`, `infra/**`, `**/.github/workflows/**`, CDK | `…/security/host-deploy-security.mdc` |
+| `AW-12F` | Deployable `apps/**` twelve-factor concerns | `…/twelve-factor.mdc` |
+| `AW-CC` | General craftsmanship / refactor | `…/clean-code.mdc` (summary; chapter only if needed) |
+
+Product packages: also pin matching `docs/overrides/03-packages/*.mdc` when present.
+
+#### AW-004
+
+LLM path routing is **guidance**. For must-hold rules across **every** AI tool:
+
+- Run host `tsc` / lint / tests on touched packages
+- Rely on CI (Biome, DeepSource, required checks)
+- Optional: tool hooks (e.g. Claude `PreToolUse`) — host-owned, not duplicated in `core/`
+
+Do not invent a second standards tree to “enforce” WHAT.
+
+#### AW-005
+
+When adding or changing a standard:
+
+1. Update **WHAT** in `core/02-standards/…`
+2. Add/adjust a row here (**WHEN**)
+3. Mirror Cursor `globs:` on that `.mdc` to match the row (Cursor HOW)
+4. Confirm adapter templates still point at this file (Claude / Copilot / Codex HOW)
+
+Hosts override paths in `docs/overrides/` without forking WHAT.

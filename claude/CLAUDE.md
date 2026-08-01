@@ -4,12 +4,30 @@ Follow the shared playbook in **`AGENTS.md`** (or `AGENT.md` if that is what thi
 
 ## Shared constitution
 
-- Standards: `docs/defaults/core/02-standards/`
+- Standards (WHAT): `docs/defaults/core/02-standards/`
+- Scoping (WHEN): `docs/defaults/core/00-global/applies-when.mdc` (`APPLY-WHEN-001`)
 - Registry: `docs/defaults/core/00-global/defaults-index.mdc`
 - Product overrides: `docs/overrides/` (wins over defaults)
 
 **Precedence:** user chat > `AGENTS.md` / this file > `docs/overrides/` > `docs/defaults/core/`.
 
-When implementing or reviewing, pin the relevant chapter (for example `docs/defaults/core/02-standards/typescript.mdc`, OWASP ASVS chapters under `security/owasp-asvs/`).
+Claude Code does **not** honor Cursor `globs:`. Use this routing table and optional nested `CLAUDE.md` files (see `docs/defaults/claude/nested/`).
 
-Do not maintain a second copy of standards in `.claude/`; add Claude-only skills/hooks there only when needed, and have them reference `docs/defaults/core/…`.
+## Path / filetype routing (from APPLY-WHEN)
+
+Before editing, match the change path to a row and **read** the pinned files (minimal set):
+
+| When you edit / task | Read |
+|----------------------|------|
+| Vague or huge `@docs` pins | `docs/defaults/core/00-global/token-budget.mdc` |
+| `*.{ts,tsx}` under `packages/`, `apps/`, `scripts/` | `typescript.mdc` + `biome.mdc` (+ mapping if linting) |
+| `*.{tsx,jsx}` / React UI | `reactjs.mdc` + `a11y.mdc` |
+| `*.stories.*` / `.storybook/` | `storybook.mdc` |
+| `*.{test,spec}.*` / e2e | `testing/testing.mdc` |
+| Security (web) | `security/deployment-surface.mdc` + one ASVS/WSTG chapter |
+| `package.json` / lockfile | `security/dependency-governance.mdc` |
+| Product package rules | matching `docs/overrides/03-packages/*` |
+
+Full table: [`applies-when.mdc`](../core/00-global/applies-when.mdc) (`AW-003`).
+
+Do not maintain a second copy of standards in `.claude/`; skills/hooks may reference `docs/defaults/core/…` only.

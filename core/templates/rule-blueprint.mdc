@@ -15,6 +15,8 @@ alwaysApply: false
 
 **Canonical path:** `docs/.../this-file.mdc`. Cursor may load via symlink under [`.cursor/rules/`](../../../.cursor/rules/) when listed in the index.
 
+**Universal WHEN:** register path/filetype applicability in [`../00-global/applies-when.mdc`](../00-global/applies-when.mdc) (`AW-003` / `AW-005`). Cursor `globs` above are the Cursor HOW translation — keep them aligned with that registry so Claude/Copilot/Codex adapters stay accurate.
+
 ---
 
 ## 1. Context and scope
