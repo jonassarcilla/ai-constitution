@@ -4,5 +4,6 @@ globs: *
 ---
 # Critical Context Verification
 
-- **Every session:** [`workspace-context.mdc`](./workspace-context.mdc) (`WS-001`, `alwaysApply: true`) loads **WS-004** — read and follow root [`AGENT.md`](../../AGENT.md) before create / fix / implement / review.
+- **Every session:** the host `docs/overrides/00-global/workspace-context.mdc` (`alwaysApply: true`) should load **WS-004** — read and follow root **`AGENT.md`** before create / fix / implement / review.
 - If a rule in a specific `.mdc` file conflicts with `AGENT.md`, **`AGENT.md` takes absolute precedence** unless explicitly overridden by the user in chat.
+- **Precedence for docs packs:** `docs/overrides/` > `docs/defaults/` > none.
