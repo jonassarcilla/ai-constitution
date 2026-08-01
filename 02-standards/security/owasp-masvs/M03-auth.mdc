@@ -1,0 +1,47 @@
+---
+id: MASVS-M03-001
+priority: P2
+reference: "OWASP MASVS v2 | MASVS-AUTH"
+description: "Trigger when mobile host app implements authentication (dormant until apps/mobile exists)"
+globs: ["apps/mobile/**"]
+alwaysApply: false
+---
+
+# MASVS-M03-001: Authentication
+
+**Canonical path:** `docs/defaults/02-standards/security/owasp-masvs/M03-auth.mdc`. **Status:** Dormant — **host app only**, not `@screamform/react-native` library scope.
+
+---
+
+## Requirement index
+
+| ID | Summary |
+|----|---------|
+| [MASVS-AUTH-1](#masvs-auth-1) | Biometric / platform auth in host app |
+| [MASVS-AUTH-2](#masvs-auth-2) | No credentials in form library |
+
+---
+
+## 2. Core constraints
+
+#### MASVS-AUTH-1
+
+**MASVS:** MASVS-AUTH · **Default scope:** host-app
+
+Mobile host apps must implement authentication, session lifecycle, and token storage per [MASVS v2 AUTH controls](https://mas.owasp.org/MASVS/). Pair with [MASTG authentication tests](../owasp-mastg/README.mdc).
+
+**Refs:** ASVS `v5.0.0-V6.*` (web auth equivalent)
+
+---
+
+#### MASVS-AUTH-2
+
+**MASVS:** MASVS-AUTH · **Default scope:** boundary
+
+The form library provides **widgets only** — it must not implement login servers, token refresh, or credential vaults.
+
+---
+
+## 3. Related
+
+- [MASVS index](./README.mdc) · [react-native.mdc](../../../03-packages/react-native.mdc)

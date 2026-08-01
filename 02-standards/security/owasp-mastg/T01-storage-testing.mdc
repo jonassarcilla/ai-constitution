@@ -1,0 +1,56 @@
+---
+id: MASTG-T01-001
+priority: P2
+reference: "OWASP MASTG | Storage testing"
+description: "Trigger when testing React Native storage security (dormant until packages/react/native exists)"
+globs: ["packages/react/native/**", "apps/mobile/**"]
+alwaysApply: false
+---
+
+# MASTG-T01-001: Storage testing
+
+**Canonical path:** `docs/defaults/02-standards/security/owasp-mastg/T01-storage-testing.mdc`. **MASVS:** [M01-storage.mdc](../owasp-masvs/M01-storage.mdc). **Status:** Dormant stub — expand when RN package ships.
+
+---
+
+## Test index
+
+| ID | Summary |
+|----|---------|
+| [MASTG-TEST-0001](#mastg-test-0001) | Verify no secrets in AsyncStorage from library |
+| [MASTG-TEST-0002](#mastg-test-0002) | Verify form drafts not persisted by default |
+| [MASTG-TEST-0003](#mastg-test-0003) | Host Keychain/Keystore for sensitive persistence |
+
+---
+
+## 2. Test scenarios
+
+#### MASTG-TEST-0001
+
+**MASTG:** Storage · **Platform:** Android / iOS · **Default scope:** library
+
+Inspect app data directories after using form widgets — library code must not write tokens or passwords to unencrypted storage.
+
+**Refs:** [MASVS-STORAGE-1](../owasp-masvs/M01-storage.mdc)
+
+---
+
+#### MASTG-TEST-0002
+
+**MASTG:** Storage · **Default scope:** library
+
+Submit a form with sensitive values, background the app, restart — field values must not reappear from library-managed persistence.
+
+---
+
+#### MASTG-TEST-0003
+
+**MASTG:** Storage · **Default scope:** host-app
+
+When host enables save-draft, verify data uses Keychain (iOS) or EncryptedSharedPreferences/Keystore (Android).
+
+---
+
+## 3. Related
+
+- [MASTG index](./README.mdc) · [OWASP MASTG data storage tests](https://mas.owasp.org/MASTG/tests/)

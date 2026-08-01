@@ -1,0 +1,151 @@
+---
+id: REACT-CH08-001
+priority: P1
+reference: "Atomic Design Methodology for Scalable UI Architectures"
+description: "Trigger when defining a new component and deciding whether it is an Atom, Molecule, Organism, Template, or Page"
+globs: ["packages/react/**/*.{tsx,ts}", "apps/**/*.{tsx,ts}"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-008](#react-008) | UI stages (Atoms → Pages) |
+
+---
+
+#### REACT-008
+
+Classify every new UI surface using this stage ladder before writing code:
+
+`Atoms -> Molecules -> Organisms -> Templates -> Pages`
+
+Use this to decide boundaries for API surface, state ownership, styling, and tests.
+
+### Stage rules
+
+| Stage | Purpose | Allowed state | Data/network | Typical outputs |
+|------|---------|---------------|--------------|-----------------|
+| **Atom** | Primitive reusable UI element | None or trivial visual state only | Never | `Button`, `Input`, `Label`, `Badge`, icon wrappers |
+| **Molecule** | Small interactive unit composed from atoms | Local interaction state (focus/open/selected) | Never | `Tabs`, `Dropdown`, `SearchField`, compound roots with hooks/context |
+| **Organism** | Section-level composition of molecules/atoms | Coordinated UI state for one section | Never directly | `Sidebar`, `Navbar`, `DataGrid`, editor zones |
+| **Template** | Layout shell that arranges organisms | Layout-only state (pane collapse, slot visibility) | Never | `DashboardLayout`, split panes, viewport shells |
+| **Page** | Concrete route/view instance | App/server state orchestration | Allowed | Route entries that call loaders/actions/query hooks |
+
+### Hard constraints by stage
+
+1. **Atoms**
+   - Keep API minimal and typed to native element contracts when possible.
+   - Use design tokens only; no domain semantics, no network, no app store coupling.
+2. **Molecules**
+   - Prefer headless compound API + hook/context for local state.
+   - Own keyboard/a11y wiring and ARIA relationships; leave placement/layout to consumers.
+3. **Organisms**
+   - Compose molecules and atoms into meaningful sections with slot-like APIs.
+   - Do not call backend clients directly; receive data/callbacks from parent boundaries.
+4. **Templates**
+   - Define structure, spacing, breakpoints, and scroll regions only.
+   - Accept placeholders/skeletons and injected nodes; avoid business logic branches.
+5. **Pages**
+   - Route edge where data fetching, server actions, and error boundaries are wired.
+   - Hydrate templates/organisms with real state and domain behaviors.
+
+### Good vs Bad by stage
+
+These examples are architectural checks, not copy-paste implementations.
+
+#### 1) Atoms
+
+- **Bad (feature-bloated atom):** atom owns app-specific concerns (`isLoading`, `showSearchIcon`, hardcoded icon placement, multiple conditional branches).
+- **Good (pure composition atom):** atom is a typed primitive shell (`ComponentPropsWithoutRef<'button'>`, optional `forwardRef`) and exposes structure via `children`.
+
+**Rule:** If adding one UI variation requires adding many feature props, the component is no longer an Atom.
+
+#### 2) Molecules
+
+- **Bad (flat-prop monolith):** molecule accepts rigid data/config arrays that lock rendering shape and prevent custom item structures.
+- **Good (headless compound molecule):** molecule owns interaction mechanics (open/close, focus, keyboard, ARIA) via local hook/context and exposes layout through compound slots.
+
+**Rule:** Molecules should own interaction semantics, while consumers own markup composition of content blocks.
+
+#### 3) Organisms
+
+- **Bad (data-locked organism):** organism calls API/query hooks directly and cannot render in isolation.
+- **Good (slot/prop-injected organism):** organism composes atoms+molecules for a section and receives data results/callbacks via props or slots.
+
+**Rule:** Organisms can coordinate section behavior, but must not become runtime data clients.
+
+#### 4) Templates
+
+- **Bad (domain-injected template):** template accepts domain records (`user.profile.displayName`) and leaks business meaning into layout scaffolding.
+- **Good (layout slot scaffold):** template only defines viewport/grid/spacing/scroll structure with injected nodes (`sidebarSlot`, `mainSlot`, etc.).
+
+**Rule:** Templates are content-agnostic shells; if domain schema is required, classification is wrong.
+
+#### 5) Pages
+
+- **Bad (inline layout reinvention):** page duplicates layout grid/chrome and mixes layout CSS with data orchestration.
+- **Good (operational hydration):** page orchestrates queries/actions/state and hydrates existing templates/organisms with runtime data.
+
+**Rule:** Pages are the only stage allowed to orchestrate app/server data flow.
+
+### Mapping to this monorepo
+
+- `packages/react/src/vscode/components/*` should mostly be **Atoms**, **Molecules**, or **Organisms**.
+- `apps/*` route/layout files should carry **Templates** and **Pages** orchestration.
+- Keep editor base components plain React (no Legend state in base exports); wire app stores in host-layer containers.
+
+### Testing expectations by stage
+
+- **Atom:** visual/token contract checks.
+- **Molecule:** keyboard/a11y and interaction state transitions.
+- **Organism:** behavior flow and composition contracts.
+- **Template:** responsive layout and slot placement.
+- **Page:** end-to-end journey and data orchestration behavior.
+
+### Test reachability guardrails
+
+Keep tests reachable and deterministic by enforcing isolation boundaries:
+
+1. **No provider hell in lower stages**
+   - Atoms/Molecules/Organisms/Templates should be testable without app-wide providers (`QueryClientProvider`, router, global store) unless explicitly part of their contract.
+2. **Prefer role/behavior assertions**
+   - Assert via accessible roles and interactions (`getByRole`, keyboard/click flows), not fragile class-name coupling.
+3. **Boundary failure tests for compounds**
+   - For molecules with context-based compounds, include explicit tests that child primitives throw useful errors when rendered outside root.
+4. **Slot contract tests for organisms/templates**
+   - Validate slot placement and behavior with deterministic mock nodes, not real backend wiring.
+5. **Page tests focus on orchestration**
+   - Validate data lifecycle, route states, and error boundaries; avoid retesting atom-level visuals already covered lower in the stack.
+
+### PR review checklist (UI stage-aware)
+
+- Does the component clearly map to one stage?
+- Are responsibilities limited to that stage's allowed state/data boundary?
+- Is composition preferred over prop/config bloat?
+- Can this component be tested in isolation at its stage?
+- If this is a Page, is it hydrating Templates/Organisms instead of rebuilding layout inline?
+
+### 30-second stage decision tree
+
+Use this before creating a new component:
+
+1. **Does it call route/app/server data hooks or actions directly?**
+   - **Yes** -> **Page**
+   - **No** -> continue
+2. **Does it primarily define layout scaffolding/slots for viewport regions?**
+   - **Yes** -> **Template**
+   - **No** -> continue
+3. **Does it compose multiple molecules/atoms into a section-level UI block?**
+   - **Yes** -> **Organism**
+   - **No** -> continue
+4. **Does it manage local interaction mechanics (open/selected/focus) across child parts?**
+   - **Yes** -> **Molecule**
+   - **No** -> continue
+5. **Is it a primitive reusable element with tokenized styling and minimal API?**
+   - **Yes** -> **Atom**
+   - **No** -> split responsibilities and reclassify.
+

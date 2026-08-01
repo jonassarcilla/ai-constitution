@@ -1,0 +1,77 @@
+---
+id: WS-DEFAULTS-INDEX
+priority: P1
+reference: "Shared defaults registry | cursor-docs-defaults"
+description: "Trigger when choosing which default @ standards to load; host overrides may extend or replace entries"
+globs: ["docs/defaults/**"]
+alwaysApply: false
+---
+
+# WS-DEFAULTS-INDEX: Shared defaults registry
+
+This file lists **reusable** engineering standards shipped in the `docs/defaults` pack. Host repositories may mount this tree as a git submodule and keep product rules under `docs/overrides/`.
+
+**Precedence:** `docs/overrides/` > `docs/defaults/` > none.
+
+**Blueprint:** [`../templates/rule-blueprint.mdc`](../templates/rule-blueprint.mdc).
+
+### In-file reference IDs (`####` headings)
+
+Besides YAML `id` (file-level, e.g. `TS-001`), most rules use section IDs under each `##` heading — same pattern as `#### v5.0.0-V1.2.1` in ASVS chapter files.
+
+| Prefix | File | Example cite |
+|--------|------|----------------|
+| `v5.0.0-V` | `security/owasp-asvs/V*.mdc` | `v5.0.0-V1.2.1` |
+| `WSTG-v42-` | `security/owasp-wstg/W*.mdc` | `WSTG-v42-INPV-01` |
+| `MASVS-` | `security/owasp-masvs/M*.mdc` | `MASVS-PLATFORM-1` |
+| `MASTG-TEST-` | `security/owasp-mastg/T*.mdc` | `MASTG-TEST-0101` |
+| `WCAG-` / `ISO-` / `SOC2-` | `compliance/{wcag,iso,soc2}/*.mdc` | `WCAG-2.1-1.3.1` |
+| `TS-` | `typescript.mdc` + `typescript/*.mdc` | `TS-011` |
+| `BIOME-` | `biome.mdc` | `BIOME-005` |
+| `CC-` | `clean-code.mdc` | `CC-007` |
+| `CR-` | `code-review.mdc` | `CR-004` |
+| `A11Y-` | `a11y.mdc` | `A11Y-004` |
+| `REACT-` | `reactjs.mdc`, `reactjs/*.mdc` | `REACT-003` |
+| `OBS-` | `observability.mdc` | `OBS-005` |
+| `BUNDLE-` | `bundle-size.mdc` | `BUNDLE-010` |
+| `GSF-ARCH-` | `sustainability/*.mdc` | `GSF-ARCH-acyclic-components` |
+
+---
+
+## Standards (`docs/defaults/02-standards/`)
+
+Pin via `@docs/defaults/02-standards/…` from the host repository.
+
+| ID | Priority | File | When to `@` |
+|----|----------|------|-------------|
+| `TS-001` | P1 | [`typescript.mdc`](../02-standards/typescript.mdc) | TS router |
+| `TS-INDEX` | P1 | [`typescript/README.mdc`](../02-standards/typescript/README.mdc) | Pick a TS shard |
+| `TS-DS-CATALOG` | P3 | [`typescript-deepsource-catalog.mdc`](../02-standards/typescript-deepsource-catalog.mdc) | DeepSource `JS-*` lookup (optional unless host requires) |
+| `BIOME-001` | P1 | [`biome.mdc`](../02-standards/biome.mdc) | Lint/format |
+| `BIOME-DS-MAP` | P2 | [`biome-deepsource-mapping.mdc`](../02-standards/biome-deepsource-mapping.mdc) | Map `JS-*` → Biome |
+| `CC-001` | P2 | [`clean-code.mdc`](../02-standards/clean-code.mdc) | Clean Code summary |
+| `CR-001` | P1 | [`code-review.mdc`](../02-standards/code-review.mdc) | PR review rubric |
+| `ASVS-ROOT` | P1 | [`owasp-asvs.mdc`](../02-standards/owasp-asvs.mdc) | ASVS router |
+| `ASVS-INDEX` | P1 | [`security/owasp-asvs/README.mdc`](../02-standards/security/owasp-asvs/README.mdc) | ASVS chapters |
+| `WSTG-ROOT` | P1 | [`owasp-wstg.mdc`](../02-standards/owasp-wstg.mdc) | WSTG router |
+| `WSTG-INDEX` | P1 | [`security/owasp-wstg/README.mdc`](../02-standards/security/owasp-wstg/README.mdc) | WSTG categories |
+| `SECURITY-SURFACE-001` | P1 | [`security/deployment-surface.mdc`](../02-standards/security/deployment-surface.mdc) | Web vs native surface |
+| `SECURITY-HOST-DEPLOY-001` | P1 | [`security/host-deploy-security.mdc`](../02-standards/security/host-deploy-security.mdc) | Host deploy hub |
+| `COMPLIANCE-ROOT` | P1 | [`compliance.mdc`](../02-standards/compliance.mdc) | Compliance router |
+| `A11Y-001` | P1 | [`a11y.mdc`](../02-standards/a11y.mdc) | Accessibility |
+| `REACT-001` | P1 | [`reactjs.mdc`](../02-standards/reactjs.mdc) | React router |
+| `OBS-001` | P2 | [`observability.mdc`](../02-standards/observability.mdc) | Telemetry / spans |
+| `BUNDLE-001` | P2 | [`bundle-size.mdc`](../02-standards/bundle-size.mdc) | Bundle / tree-shaking |
+| `TW-001` | P2 | [`tailwindcss_v4.mdc`](../02-standards/tailwindcss_v4.mdc) | Tailwind v4 |
+| `SB-001` | P2 | [`storybook.mdc`](../02-standards/storybook.mdc) | Storybook |
+| `TEST-ROOT` | P1 | [`testing/testing.mdc`](../02-standards/testing/testing.mdc) | Testing hub |
+| `12F-001` | P3 | [`twelve-factor.mdc`](../02-standards/twelve-factor.mdc) | Twelve-factor for apps |
+
+**Sync:** from a host that mounts this pack at `docs/defaults`, run `bun run sync:asvs-mdc` / `sync:wstg-mdc` (or `node docs/defaults/scripts/sync-*.mjs`).
+
+## Composer examples
+
+```text
+Map XSS handling to @docs/defaults/02-standards/security/owasp-asvs/V01-encoding-and-sanitization.mdc (v5.0.0-V1.2.1).
+Review this PR with @docs/defaults/02-standards/code-review.mdc (CR-001).
+```

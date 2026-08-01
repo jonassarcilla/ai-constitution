@@ -1,0 +1,42 @@
+---
+id: REACT-CH06-001
+priority: P1
+reference: "React 19"
+description: "Trigger when debugging mutations, useEffect loops, or incorrect component invocation"
+globs: ["packages/**/**/*.{tsx,ts}", "apps/**/**/*.{tsx,ts}"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-006](#react-006) | Common pitfalls |
+
+---
+
+#### REACT-006
+
+* Never mutate props or state in place — use new objects/arrays.
+* Never call components as functions — use JSX.
+* Always clean up subscriptions/timers in `useEffect`.
+* Keep `useEffect` dependency arrays correct.
+
+### ❌ BAD
+
+```tsx
+items.push('new');
+data.value = 2;
+setData(data);
+return MyOtherComponent();
+```
+
+### ✅ GOOD
+
+```tsx
+const updatedItems = [...items, 'new'];
+setData((prev) => ({ ...prev, value: 2 }));
+return <MyOtherComponent />;
+```

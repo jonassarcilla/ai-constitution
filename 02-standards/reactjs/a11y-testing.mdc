@@ -1,0 +1,147 @@
+---
+id: REACT-CH07-001
+priority: P1
+reference: "RTL | WAI-ARIA | WCAG 2.2"
+description: "Trigger when testing React components or basic a11y in UI (deeper patterns in a11y.mdc)"
+globs: ["packages/react/**/*.{tsx,ts}", "apps/**/*.{tsx,ts}"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc). **Deep a11y:** [`../a11y.mdc`](../a11y.mdc) (`A11Y-001`).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-007](#react-007) | A11y and testing |
+| [REACT-007-A](#react-007-a) | Automated tests (`@compliance`, RTL, axe) |
+| [REACT-007-B](#react-007-b) | Manual screen reader protocol |
+| [REACT-007-C](#react-007-c) | Live region checks |
+| [REACT-007-D](#react-007-d) | Screen magnifier and zoom — see [`a11y-magnification.mdc`](./a11y-magnification.mdc) |
+
+---
+
+#### REACT-007
+
+* Semantic HTML first; ARIA when semantics are insufficient ([`A11Y-004`](../a11y.mdc#a11y-004)).
+* Keyboard access and focus management for interactive UI ([`A11Y-002`](../a11y.mdc#a11y-002)).
+* **React Testing Library** — query by role/name; test behavior, not implementation.
+* **Screen reader verification is mandatory** for `SUITE-A11Y` cases (`manualVerification: 'required'`).
+* **Magnification verification** is mandatory for layout, overlay, and typography changes per [`A11Y-012`](../a11y.mdc#a11y-012) and [`a11y-magnification.mdc`](./a11y-magnification.mdc) (`REACT-007-D`).
+
+---
+
+#### REACT-007-A
+
+### Automated layers
+
+| Layer | Tool | Scope |
+|-------|------|-------|
+| Static | Biome `a11y` rules | JSX patterns, button types, semantic hints |
+| Unit / integration | Vitest + RTL | Role, name, state, keyboard paths in `*.compliance.test.tsx` |
+| Runtime | axe / Storybook a11y addon | Contrast, ARIA references, prohibited attrs |
+| Browser | Playwright `*.spec.tsx` | Real layout/CSS in Chrome (+ optional Firefox/WebKit) |
+
+### `@compliance` test shape (VSCode package)
+
+Place compliance tests beside the component as `{Component}.compliance.test.tsx` (or a `describe('… [@compliance]', …)` block in `{Component}.test.tsx`).
+
+Every interactive VSCode component must cite at minimum:
+
+- **WCAG-2.1-4.1.2** — name, role, value (or landmark equivalent)
+- **WCAG-2.1-2.1.1** — keyboard operability (Tab, Space, Enter, or APG keys for listbox)
+
+Wrap cases with `withCaseMeta(SUITE_A11Y, { objective, expected })` from `@sf-vscode/test/test-case-meta`.
+
+### ✅ GOOD — keyboard + role
+
+```tsx
+it(
+  'WCAG-2.1-2.1.1: Button is operable with the keyboard',
+  withCaseMeta(SUITE_A11Y, {
+    objective: 'Keyboard users can activate the button',
+    expected: 'Space invokes click while focused',
+  }),
+  async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    render(<Button onClick={onClick}>Save</Button>);
+    const button = screen.getByRole('button', { name: 'Save' });
+    button.focus();
+    await user.keyboard(' ');
+    expect(onClick).toHaveBeenCalled();
+  },
+);
+```
+
+### ✅ GOOD — behavior, not internals
+
+```tsx
+test('submits on click', async () => {
+  render(<MyButton />);
+  await userEvent.click(screen.getByRole('button', { name: /submit/i }));
+  expect(screen.getByRole('status')).toHaveTextContent('Saved');
+});
+```
+
+### ❌ BAD
+
+- Asserting `container.querySelector('.btn-primary')` instead of `getByRole('button')`.
+- Skipping keyboard tests for custom widgets that only have click handlers.
+- Treating axe green as proof of screen reader quality.
+
+---
+
+#### REACT-007-B
+
+Manual protocol aligned with [`A11Y-011`](../a11y.mdc#a11y-011). Run on the component **Usage** story before merge when touching a11y-sensitive UI.
+
+### Setup
+
+1. Open Storybook Usage story for the component.
+2. Start **NVDA** (Windows) or **VoiceOver** (macOS Safari).
+3. For form controls: use focus mode / forms mode so keystrokes reach the widget.
+
+### Per-widget checklist
+
+| Step | Pass criteria |
+|------|----------------|
+| Role | SR reports expected role (`button`, `checkbox`, `switch`, `navigation`, …) |
+| Name | Matches visible label or documented `aria-label`; no duplicate labels |
+| State | checked / expanded / selected / invalid / disabled announced on change |
+| Keyboard | Full path from §5.2 without pointer; focus visible |
+| Description | Helper/error read via `aria-describedby` when present |
+| Live update | Status/error from §9 announced once; no focus steal (except modal) |
+
+### VSCode expected announcements (quick reference)
+
+| Component | On focus | On interaction |
+|-----------|----------|----------------|
+| `Button` | "{label}, button" | Enter/Space activates |
+| `Checkbox` | "{label}, checkbox, checked/unchecked" | Space toggles; state re-announced |
+| `ToggleButton` | "{label}, switch, on/off" | Space/Enter toggles |
+| `Dropdown` | "{label}, button, collapsed" | Opens listbox; options navigable |
+| `ActivityBar` | "Activity Bar, navigation" | "{view}, tab, selected" |
+| `TextField` | "{label}, edit" (+ invalid if set) | Error text from description |
+
+Record result in PR description or test catalog note (`manualVerification`).
+
+---
+
+#### REACT-007-C
+
+When adding or changing dynamic feedback ([`A11Y-010`](../a11y.mdc#a11y-010)):
+
+1. **Errors** — `role="alert"`; verify SR reads error when field becomes invalid.
+2. **Success / passive status** — `role="status"` or `aria-live="polite"`; verify SR reads once after action completes.
+3. **Loading** — prefer `aria-busy="true"` on the control; avoid polite live region spam per keystroke.
+
+Manual check: trigger the update, confirm announcement timing and wording, confirm focus was not moved unless intentional (dialog).
+
+---
+
+#### REACT-007-D
+
+Screen magnifier and zoom protocol — full rules, implementation do/don't, and manual checklist live in **[`a11y-magnification.mdc`](./a11y-magnification.mdc)** (`REACT-CH07-002`). Canonical requirement: [`A11Y-012`](../a11y.mdc#a11y-012).
+
+Quick pointer: run **200% browser zoom** on the Usage story; add **320px viewport** for reflow; use **Windows Magnifier** or **macOS Zoom** when changing fixed VSCode chrome.

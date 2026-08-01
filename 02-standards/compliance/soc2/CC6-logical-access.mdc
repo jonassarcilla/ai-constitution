@@ -1,0 +1,51 @@
+---
+id: COMPLIANCE-SOC2-CC6-001
+priority: P1
+reference: "SOC 2 TSC | CC6 Logical and Physical Access"
+description: "Trigger when citing SOC 2 CC6 logical access controls (org/infra scope)"
+globs: ["apps/**", "packages/**"]
+alwaysApply: false
+---
+
+# COMPLIANCE-SOC2-CC6-001: Logical access (CC6)
+
+**Canonical path:** `docs/defaults/02-standards/compliance/soc2/CC6-logical-access.mdc`. **Index:** [README.mdc](./README.mdc).
+
+---
+
+## 1. Context and scope
+
+**CC6** — logical and physical access controls. Primarily **org/infra** (IAM, MFA, revocation) — see [compliance/policies/access-control.md](../../../../compliance/policies/access-control.md) and [soc2-mapping.md](../../../../compliance/mappings/soc2-mapping.md).
+
+## Requirement index
+
+| ID | Criteria | Summary |
+|----|----------|---------|
+| [SOC2-CC6.1](#soc2-cc6-1) | CC6.1 | Logical access security — authorized users only |
+| [SOC2-CC6.3](#soc2-cc6-3) | CC6.3 | Access revocation on offboarding |
+
+---
+
+## 2. Core constraints
+
+#### SOC2-CC6.1
+
+**SOC 2 TSC:** **CC6.1** — Logical access security software, infrastructure, and architectures are protected.
+
+**Implementation:** MFA for administrative access (AWS IAM Identity Center). Evidence in `compliance/evidence/snapshots/`.
+
+**ISO mapping:** [ISO-A.5.15](../iso/27001-annex-a.mdc).
+
+---
+
+#### SOC2-CC6.3
+
+**SOC 2 TSC:** **CC6.3** — Access credentials are removed when no longer required.
+
+**Implementation:** Offboarding requires immediate IAM deletion per access-control policy.
+
+---
+
+## 3. Related
+
+- [compliance/SOA.md](../../../../compliance/SOA.md)

@@ -1,0 +1,107 @@
+---
+id: TS-AUTHORING-001
+priority: P1
+reference: typescript-eslint | Biome | @sf-* paths
+description: Trigger when authoring TS APIs: import type, enums, @sf-* aliases, public package boundaries
+alwaysApply: false
+---
+
+**Shard:** [`README.mdc`](./README.mdc). **Result:** [`result.mdc`](./result.mdc). **Router:** [`../typescript.mdc`](../typescript.mdc).
+
+
+## Authoring rules (human)
+
+#### TS-010
+
+
+- Prefer **`unknown`** over **`any`**; use **`any`** only with a comment and a plan to remove it.
+- Use **`import type`** / **`export type`** where `verbatimModuleSyntax` requires it.
+- Prefer **top-level** **`import type { Foo } from './module'`** for symbols used in signatures and bodies; avoid **`import('./module').Foo`** inline in parameter or return types unless a maintainer documents an exception (readability and consistency with the rest of the file).
+- Public APIs in **`@screamform/core`** and **`@screamform/react`** must be typed; no leaking untyped surfaces.
+- Run **Biome** locally before push; fix **DeepSource / ESLint** findings on PRs even when Biome passes.
+- Fix **lint and type errors** in CI; do not merge with disabled rules unless tracked and time-bounded.
+
+### Enums and closed sets (enforce)
+
+**Do not add standard TypeScript `enum` in new code.** Standard enums emit runtime JavaScript (reverse-mapped objects), are hard for bundlers (Vite, esbuild) to tree-shake, and numeric enums allow assigning arbitrary numbers without a compile error. Prefer patterns with **zero or minimal runtime cost** and **strong string-literal safety**.
+
+| Approach | When to use | Runtime | Tree-shake | Type safety |
+|----------|-------------|---------|------------|-------------|
+| **String literal union** | Parameters, properties, return tags for a fixed set | None (erased) | N/A | Strong |
+| **`as const` object + derived type** | Need a runtime object to iterate, map, or share values | Small plain object | Yes | Strong |
+| **`const enum`** | Rare: must inline numeric/string constants; no cross-package export issues | Inlined (no object) | Yes | Strong (avoid numeric footguns) |
+| **Standard `enum`** | Legacy only—do not introduce | Large reverse map | Poor | Weak for numeric enums |
+
+**Default — string literal union:**
+
+```ts
+type Status = 'pending' | 'active' | 'rejected';
+
+let currentStatus: Status = 'pending';
+currentStatus = 'expired'; // compile error
+```
+
+No import boilerplate; compiles to plain strings; domain is explicit at every call site.
+
+**When you need a runtime collection — `as const`:**
+
+```ts
+const STATUS = {
+	PENDING: 'pending',
+	ACTIVE: 'active',
+	REJECTED: 'rejected',
+} as const;
+
+type Status = (typeof STATUS)[keyof typeof STATUS];
+```
+
+Use **`STATUS.PENDING`** where you need a single shared constant; derive the union from the object so types and values stay in sync.
+
+**Why standard `enum` is discouraged:**
+
+```ts
+// Emits a reverse-mapped object; entire enum often stays in the bundle
+enum Status {
+	Pending,
+	Active,
+	Rejected,
+}
+```
+
+```ts
+// Numeric enum: any number assigns without error
+enum Role {
+	Admin,
+	User,
+}
+let role: Role = Role.Admin;
+role = 99; // compiles — avoid
+```
+
+**`const enum` (exceptional):** Compiler inlines members (no `Status` object at runtime). Can break with **`isolatedModules`**, some Next/Vite setups, or when **exporting across published packages**—prefer literal unions or `as const` in **`@screamform/*`** public APIs.
+
+**Published libraries:** Do not export standard enums from **`@screamform/core`** / **`@screamform/react`**; consumers cannot tree-shake them reliably. Export **`as const` objects** and **`type`** aliases instead.
+
+**Reviews:** New `enum` declarations are **`major`** unless migrating legacy code with a documented reason (**`code-review.mdc`**).
+
+**Enforcement:** root **`biome.json`** sets **`style/noEnum`** to **error** (covers `enum` and `const enum`).
+
+### Monorepo-internal import aliases (`@sf-*`)
+
+These prefixes are **workspace-only** (`tsconfig` **`paths`**); they are **not** npm package names—do **not** rename **`package.json`** **`name`** fields to match.
+
+| Prefix | Package | Example |
+|--------|---------|---------|
+| **`@sf-core/*`** | **`@screamform/core`** | `import type { Result } from '@sf-core/types/result'` |
+| **`@sf-telemetry/*`** | **`@screamform/telemetry-ts`** | `import { withSpan } from '@sf-telemetry/use-cases/with-span'` |
+| **`@sf-react/*`** | **`@screamform/react`** | `import { usethe host project } from '@sf-react/use-scream-form'` |
+
+**Cross-package boundaries** stay on published names (**`@screamform/core`**, **`@screamform/telemetry-ts`**, **`@screamform/react`**)—use **`@sf-*`** only **inside** the matching package’s **`src/`** (and local tests).
+
+**`tsc`-emit libraries (`core`, `telemetry-ts`):** TypeScript does not rewrite **`paths`** in emitted **`.js`** / **`.d.ts`**. After **`tsc`**, run **`tsc-alias`** (see each package’s **`build`** script) so **`dist/`** contains real relative or package specifiers, not raw **`@sf-core`** / **`@sf-telemetry`** strings.
+
+**`@screamform/react` (Vite / Vitest / Storybook):** Align **`resolve.alias`** with **`tsconfig`** **`paths`**. For **library builds**, prefer an alias that maps **`@sf-react/<subpath>`** to an **absolute path under **`src/`** (for example a **`/^@sf-react\\/(.+)$/`** → **`…/src/$1`** rule); bare **`@sf-react`** → **`src`** can be treated like an external scoped package and leak unresolved specifiers into **`dist/`**.
+
+**Resolving workspace packages from source:** When Vitest or Vite points **`@screamform/core`** at **`packages/core/src`**, also map **`@sf-core`** with explicit **`/<subpath>`** resolution (same regex style as **`@sf-react`** above). When **`@screamform/telemetry-ts`** resolves to **`packages/telemetry-ts/src`**, map **`@sf-telemetry`** the same way so **`@sf-*`** imports inside pulled-through sources resolve.
+
+---

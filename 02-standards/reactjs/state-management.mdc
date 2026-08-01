@@ -1,0 +1,41 @@
+---
+id: REACT-CH04-001
+priority: P1
+reference: "React 19 state | Context"
+description: "Trigger when choosing local vs lifted vs context state; general app state (not the host project field store)"
+globs: ["apps/**/*.{tsx,ts}", "packages/react/**"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc).
+
+**the host project field store (Legend, per-path):** [`granular-rendering.mdc`](./granular-rendering.mdc) (`REACT-GR-002`).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-004](#react-004) | State management |
+
+---
+
+#### REACT-004
+
+Prefer **local state** (`useState`, `useReducer`). Lift when needed. **Context** for rarely changing global UI (theme, locale). Avoid prop drilling.
+
+For **high-churn, many-key** state (forms, builder selection, live field values), use **narrow subscriptions** — in this monorepo that is **`@legendapp/state`** for `usethe host project` / app chrome, not a single React context holding all values.
+
+### ❌ BAD — fat context for hot values
+
+```tsx
+const FormContext = createContext({ values: Record<string, unknown> });
+// Provider passes entire `values` — every consumer re-renders on any keystroke
+```
+
+### ✅ GOOD — local or rare global context
+
+```tsx
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+```
+
+Zustand/Jotai/Redux are acceptable in **apps** if selectors stay narrow; do not duplicate the same slice in two libraries. See **REACT-GR-004** in [`granular-rendering.mdc`](./granular-rendering.mdc).

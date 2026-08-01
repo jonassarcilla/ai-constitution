@@ -1,0 +1,154 @@
+---
+id: BIOME-DS-MAP
+priority: P2
+reference: "Biome 2.4.15 | DeepSource JS-* catalog | biome.json"
+description: "Trigger when mapping DeepSource JS-xxxx findings to Biome rules, enabling parity in biome.json, or triaging Biome vs ESLint gaps"
+globs: ["biome.json", "packages/**/biome.json", "**/*.{ts,tsx,js,mjs}"]
+alwaysApply: false
+---
+
+# BIOME-DS-MAP: DeepSource catalog → Biome
+
+**Catalog (659 codes):** [`typescript-deepsource-catalog.mdc`](./typescript-deepsource-catalog.mdc) (`TS-DS-CATALOG`). **Biome config:** root [`biome.json`](../../biome.json) + [`biome.mdc`](./biome.mdc) (`BIOME-001`). **TypeScript policy:** [`typescript.mdc`](./typescript.mdc).
+
+## Requirement index (reference IDs)
+
+| ID | Section |
+|----|---------|
+| [BIOME-DS-001](#biome-ds-001) | What Biome can and cannot cover |
+| [BIOME-DS-002](#biome-ds-002) | Enabled in `biome.json` (DeepSource-aligned) |
+| [BIOME-DS-003](#biome-ds-003) | ESLint / DeepSource only (not Biome) |
+| [BIOME-DS-004](#biome-ds-004) | Overrides and exceptions |
+
+---
+
+## What Biome can and cannot cover
+
+#### BIOME-DS-001
+
+* **659 DeepSource codes** span Vue, Angular, Ember, Next.js, security audits, and ESLint-only typed rules. Biome does **not** implement the full catalog.
+* **Local enforcement** uses **`biome check`** (`bun run lint`). **DeepSource CI** still runs **ESLint** — see [`typescript.mdc`](./typescript.mdc) § DeepSource alignment.
+* When a PR shows **`JS-xxxx`** with an **`@typescript-eslint/...`** rule, fix with **ESLint** or **`tsc`**, not by expecting a Biome rule with the same name.
+
+---
+
+## Enabled in `biome.json` (DeepSource-aligned)
+
+#### BIOME-DS-002
+
+Rules below are **explicitly set** in root [`biome.json`](../../biome.json) (in addition to **`recommended: true`**). Severity is the committed value.
+
+| DeepSource | Summary | Biome rule | Level |
+|------------|---------|------------|-------|
+| [JS-0001](https://deepsource.com/directory/javascript/issues/JS-0001) | Assignment in condition | `suspicious/noAssignInExpressions` | error |
+| [JS-0005](https://deepsource.com/directory/javascript/issues/JS-0005) | `debugger` | `suspicious/noDebugger` | error |
+| [JS-0006](https://deepsource.com/directory/javascript/issues/JS-0006) | Duplicate parameters | `suspicious/noDuplicateParameters` | error |
+| [JS-0008](https://deepsource.com/directory/javascript/issues/JS-0008) | Duplicate `case` | `suspicious/noDuplicateCase` | error |
+| [JS-0009](https://deepsource.com/directory/javascript/issues/JS-0009) | Empty blocks | `suspicious/noEmptyBlockStatements` | error |
+| [JS-0011](https://deepsource.com/directory/javascript/issues/JS-0011) | Catch assign | `suspicious/noCatchAssign` | error |
+| [JS-0015](https://deepsource.com/directory/javascript/issues/JS-0015) | Reassign function | `suspicious/noFunctionAssign` | error |
+| [JS-0021](https://deepsource.com/directory/javascript/issues/JS-0021) | `Object.prototype` builtins | `suspicious/noPrototypeBuiltins` | error |
+| [JS-0023](https://deepsource.com/directory/javascript/issues/JS-0023) | Sparse arrays | `suspicious/noSparseArray` | warn |
+| [JS-0025](https://deepsource.com/directory/javascript/issues/JS-0025) | Unreachable code | `correctness/noUnreachable` | error |
+| [JS-0031](https://deepsource.com/directory/javascript/issues/JS-0031) | Async promise executor | `suspicious/noAsyncPromiseExecutor` | error |
+| [JS-0050](https://deepsource.com/directory/javascript/issues/JS-0050) | `==` / `!=` | `suspicious/noDoubleEquals` | recommended |
+| [JS-0051](https://deepsource.com/directory/javascript/issues/JS-0051) | `for-in` without `if` | `suspicious/useGuardForIn` | warn |
+| [JS-0052](https://deepsource.com/directory/javascript/issues/JS-0052) | `alert` / `confirm` | `suspicious/noAlert` | warn |
+| [JS-0054](https://deepsource.com/directory/javascript/issues/JS-0054) | Lexical decl in `case` | `correctness/noSwitchDeclarations` | error |
+| [JS-0060](https://deepsource.com/directory/javascript/issues/JS-0060) | `eval` | `security/noGlobalEval` | recommended |
+| [JS-0064](https://deepsource.com/directory/javascript/issues/JS-0064) | Switch fallthrough | `suspicious/noFallthroughSwitchClause` | error |
+| [JS-0068](https://deepsource.com/directory/javascript/issues/JS-0068) | Implied `eval` | `nursery/noImpliedEval` | error |
+| [JS-0077](https://deepsource.com/directory/javascript/issues/JS-0077) | Assign to globals | `suspicious/noGlobalAssign` | error |
+| [JS-0085](https://deepsource.com/directory/javascript/issues/JS-0085) | Redeclare | `suspicious/noRedeclare` | error |
+| [JS-0089](https://deepsource.com/directory/javascript/issues/JS-0089) | Self comparison | `suspicious/noSelfCompare` | error |
+| [JS-0100](https://deepsource.com/directory/javascript/issues/JS-0100) | `with` | `suspicious/noWith` | error |
+| [JS-0129](https://deepsource.com/directory/javascript/issues/JS-0129) | Use before define | `correctness/noInvalidUseBeforeDeclaration` | error |
+| [JS-0228](https://deepsource.com/directory/javascript/issues/JS-0228) | Reassign class member | `suspicious/noClassAssign` | error |
+| [JS-0231](https://deepsource.com/directory/javascript/issues/JS-0231) | Duplicate class members | `suspicious/noDuplicateClassMembers` | error |
+| [JS-0239](https://deepsource.com/directory/javascript/issues/JS-0239) | `var` | `suspicious/noVar` | error |
+| [JS-0242](https://deepsource.com/directory/javascript/issues/JS-0242) | `const` | `style/useConst` | warn |
+| [JS-0246](https://deepsource.com/directory/javascript/issues/JS-0246) | Template literals | `style/useTemplate` | error |
+| [JS-0295](https://deepsource.com/directory/javascript/issues/JS-0295) | `@ts-ignore` | `suspicious/noTsIgnore` | error |
+| [JS-0322](https://deepsource.com/directory/javascript/issues/JS-0322) | Empty interface | `suspicious/noEmptyInterface` | error |
+| [JS-0323](https://deepsource.com/directory/javascript/issues/JS-0323) | `any` | `suspicious/noExplicitAny` | error |
+| [JS-0324](https://deepsource.com/directory/javascript/issues/JS-0324) | Extra non-null assert | `suspicious/noExtraNonNullAssertion` | error |
+| [JS-0338](https://deepsource.com/directory/javascript/issues/JS-0338) | Non-null after `?.` | `suspicious/noNonNullAssertedOptionalChain` | error |
+| [JS-0356](https://deepsource.com/directory/javascript/issues/JS-0356) | Unused vars | `correctness/noUnusedVariables` | error |
+| — | Unused imports | `correctness/noUnusedImports` | error |
+| [JS-0116](https://deepsource.com/directory/javascript/issues/JS-0116) | `async` without `await` | `suspicious/useAwait` | warn |
+| [JS-C1002](https://deepsource.com/directory/javascript/issues/JS-C1002) | Short names | `style/useNamingConvention` | warn |
+| [JS-C1003](https://deepsource.com/directory/javascript/issues/JS-C1003) | Wildcard / namespace import | `performance/noNamespaceImport` | error |
+| [JS-R1000](https://deepsource.com/directory/javascript/issues/JS-R1000) | Duplicate imports | `assist.organizeImports` | on |
+| [JS-R1005](https://deepsource.com/directory/javascript/issues/JS-R1005) | Complexity | `complexity/noExcessiveCognitiveComplexity` | warn |
+| [JS-0419](https://deepsource.com/directory/javascript/issues/JS-0419) | Duplicate JSX props | `suspicious/noDuplicateJsxProps` | error |
+| [JS-0422](https://deepsource.com/directory/javascript/issues/JS-0422) | `target=_blank` | `security/noBlankTarget` | error |
+| [JS-0424](https://deepsource.com/directory/javascript/issues/JS-0424) | Useless fragments | `complexity/noUselessFragments` | warn |
+| [JS-0437](https://deepsource.com/directory/javascript/issues/JS-0437) | Index as `key` | `suspicious/noArrayIndexKey` | error (`packages/react`) |
+| [JS-0440](https://deepsource.com/directory/javascript/issues/JS-0440) | `dangerouslySetInnerHTML` | `security/noDangerouslySetInnerHtml` | off in `widgets/**` |
+
+**the host project policy (root `biome.json`, no separate DeepSource row):**
+
+| Biome rule | Level | Notes |
+|------------|-------|-------|
+| `style/noEnum` | error | Standard `enum` / `const enum` — see [`typescript/authoring.mdc`](./typescript/authoring.mdc) |
+| `suspicious/noConstEnum` | error | Complements `noEnum` |
+| `style/useImportType` | error | `verbatimModuleSyntax` |
+| `style/noParameterAssign` | error | |
+| `style/useForOf` | warn | |
+| `style/useBlockStatements` | warn | Braces on `if`/`else`/`for`; unsafe fix: `biome check --write --unsafe` |
+| `suspicious/noConsole` | warn | `allow`: `log`, `warn`, `error` |
+| `complexity/noExcessiveLinesPerFunction` | warn | max 70 lines |
+| `complexity/useMaxParams` | warn | max 5 |
+| `nursery/noExcessiveLinesPerFile` | warn | max 600 lines |
+| Full **`a11y`** group | error/warn/info | See **`biome.mdc`** (`BIOME-001`) |
+
+**`packages/react/biome.json` only (extends root):**
+
+| Biome rule | Level | Notes |
+|------------|-------|-------|
+| `correctness/useExhaustiveDependencies` | error | React hooks |
+| `nursery/useSortedClasses` | warn | `clsx`, `cva`, `tw` |
+| `suspicious/noArrayIndexKey` | error | [JS-0437](https://deepsource.com/directory/javascript/issues/JS-0437) |
+
+---
+
+## ESLint / DeepSource only (not Biome)
+
+#### BIOME-DS-003
+
+| DeepSource | Summary | Use instead |
+|------------|---------|-------------|
+| [JS-0328](https://deepsource.com/directory/javascript/issues/JS-0328) | Unhandled promise | ESLint `@typescript-eslint/no-floating-promises` + **`tsc`** (Biome `noFloatingPromises` **disabled** — worker stack overflow) |
+| [JS-0346](https://deepsource.com/directory/javascript/issues/JS-0346) | Unnecessary condition | ESLint `@typescript-eslint/no-unnecessary-condition` (typed) |
+| [JS-0349](https://deepsource.com/directory/javascript/issues/JS-0349) | Unnecessary assertion | ESLint `@typescript-eslint/no-unnecessary-type-assertion` |
+| [JS-0372](https://deepsource.com/directory/javascript/issues/JS-0372) | `@ts-expect-error` preference | ESLint `@typescript-eslint/prefer-ts-expect-error` |
+| [JS-0383](https://deepsource.com/directory/javascript/issues/JS-0383) | Exhaustive `switch` | ESLint + `assertNever` in [`typescript/type-performance.mdc`](./typescript/type-performance.mdc) |
+| [JS-S1021](https://deepsource.com/directory/javascript/issues/JS-S1021) | Hardcoded secrets | DeepSource / review (no Biome equivalent enabled) |
+| **Vue / Angular / Ember / `JS-V*` / `JS-E*` / most `JS-S*` / `JS-A*`** | Framework or audit-specific | ESLint plugins or DeepSource analyzers only |
+
+---
+
+## Overrides and exceptions
+
+#### BIOME-DS-004
+
+**Root [`biome.json`](../../biome.json)**
+
+| `includes` | Rules relaxed / adjusted | Reason |
+|------------|--------------------------|--------|
+| `**/*.test.*`, `**/__tests__/**`, `**/tests/**`, `**/*.spec.*`, `**/*.stories.*` | `noEmptyBlockStatements`, `noAlert`, `noThenProperty` off; complexity limits + `useNamingConvention` off | Story/test no-op handlers and demos |
+| `**/schema-graph/dereference.ts` | `noExcessiveCognitiveComplexity` warn, max **28** | `$ref` walk complexity |
+| `**/default-widget-id.ts` | `useNamingConvention` off | Widget id token table |
+| `scripts/bundle-size/**` | `useNamingConvention` off | Generated / analysis scripts |
+| `**/evaluate-json-schema.ts` | `noExcessiveLinesPerFunction` max **120**; cognitive complexity + per-file line limits off | Large evaluator |
+
+**[`packages/react/biome.json`](../../packages/react/biome.json)**
+
+| `includes` | Rules relaxed / adjusted | Reason |
+|------------|--------------------------|--------|
+| `**/tests/**`, `**/__tests__/**`, `**/*.test.*`, `**/*.spec.*` | `noExplicitAny` off | Test doubles |
+| `**/components/ui/**` | `noNamespaceImport` off | Radix namespace imports |
+| `**/components/ui/type-pill.tsx` | Several `a11y` rules + `noExcessiveLinesPerFunction` off | APG listbox — **`a11y.mdc`** |
+| `**/src/widgets/**` | `noDangerouslySetInnerHtml`, `useSemanticElements`, `useFocusableInteractive` off | Documented widget HTML paths |
+
+**Maintenance:** when changing **`biome.json`** or **`packages/*/biome.json`**, update **BIOME-DS-002** and this section, then run **`bun run lint`**. Auto-fix for `useBlockStatements` needs **`bunx biome check --write --unsafe`** (not in `lint:fix` alone).

@@ -1,0 +1,48 @@
+---
+id: REACT-INDEX
+priority: P1
+reference: "React policy shards | REACT-001"
+description: "Trigger when choosing which React rule shard to @; maps REACT-001–014 and REACT-GR-* to files"
+globs: ["docs/defaults/02-standards/reactjs/**"]
+alwaysApply: false
+---
+
+# REACT-INDEX: React standards (shards)
+
+**Default router (auto on `packages/react` / `apps` TSX):** [`../reactjs.mdc`](../reactjs.mdc) (`REACT-001`) — index table and `@` bundles.
+
+**Deep a11y:** [`../a11y.mdc`](../a11y.mdc) (`A11Y-001`). **Package API:** [`../../03-packages/react.mdc`](../../03-packages/react.mdc) (`REACT-PKG-001`).
+
+## Section index
+
+| ID | Topic | File | When to `@` |
+|----|-------|------|-------------|
+| REACT-001 | Purity & Rules of Hooks | [`purity-and-hooks.mdc`](./purity-and-hooks.mdc) | Impure render, conditional hooks |
+| REACT-002 | Organization & naming | [`organization.mdc`](./organization.mdc) | Feature folders, naming |
+| REACT-003 | Component patterns | [`component-patterns.mdc`](./component-patterns.mdc) | Smart/dumb split, containers, image `src` + frame slot (`REACT-015`) |
+| REACT-004 | State management | [`state-management.mdc`](./state-management.mdc) | Context vs local state (general) |
+| REACT-005 | memo / useMemo / useCallback | [`performance.mdc`](./performance.mdc) | After profiling; secondary to GR |
+| REACT-006 | Pitfalls | [`pitfalls.mdc`](./pitfalls.mdc) | Mutations, useEffect loops |
+| REACT-007 | A11y & RTL | [`a11y-testing.mdc`](./a11y-testing.mdc) | `@compliance` tests, keyboard, manual SR protocol |
+| REACT-007-D | Magnification & zoom | [`a11y-magnification.mdc`](./a11y-magnification.mdc) | 200% zoom, reflow, OS magnifier, fixed chrome |
+| REACT-008 | UI stages (Atomic Design) | [`ui-stages.mdc`](./ui-stages.mdc) | Decide Atom/Molecule/Organism/Template/Page boundaries |
+| REACT-009 | Design token governance | [`design-token-governance.mdc`](./design-token-governance.mdc) | Token versioning, themes, contrast contracts |
+| REACT-010 | A11y governance | [`a11y-governance.mdc`](./a11y-governance.mdc) | WCAG CI gates, exceptions, release criteria |
+| REACT-011 | Performance budgets | [`performance-budgets.mdc`](./performance-budgets.mdc) | Bundle/render/interaction budgets and measurement |
+| REACT-012 | API stability policy | [`api-stability.mdc`](./api-stability.mdc) | Semver, deprecations, migration policy |
+| REACT-013 | Testing pyramid | [`testing-pyramid.mdc`](./testing-pyramid.mdc) | Unit/interaction/visual/E2E strategy |
+| REACT-014 | Docs adoption workflow | [`adoption-workflow.mdc`](./adoption-workflow.mdc) | Playbooks, anti-pattern catalog, review gates |
+| REACT-015 | Image `src` + custom slot | [`component-patterns.mdc`](./component-patterns.mdc) | `next/image` via frame slot; never import in kit |
+| REACT-GR-001–006 | Granular rendering | [`granular-rendering.mdc`](./granular-rendering.mdc) | Legend form store, builder chrome, parent fan-out |
+| — | Bundle / editor imports | [`../bundle-size.mdc`](../bundle-size.mdc), [`../../03-packages/editor-figma-mcp.mdc`](../../03-packages/editor-figma-mcp.mdc) | Tree-shaking, Figma → editor |
+| — | Green coding / sustainability | [`../sustainability/README.mdc`](../sustainability/README.mdc) | `@sustainability` tests, lean entries, Green Readiness |
+
+## Composer examples
+
+```text
+@docs/defaults/02-standards/reactjs/granular-rendering.mdc (REACT-GR-002) — ScreamField must not read store.values in a layout parent.
+```
+
+```text
+@docs/defaults/02-standards/reactjs/README.mdc — which shard covers compound components vs form store?
+```

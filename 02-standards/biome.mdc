@@ -1,0 +1,321 @@
+---
+id: BIOME-001
+priority: P1
+reference: "Biome 2.4 | biome.json"
+description: "Trigger when fixing Biome lint/format diagnostics, editing biome.json overrides, or running bun run lint"
+globs: ["biome.json", "packages/**/biome.json", "packages/**/*.{ts,tsx,js,mjs}", "apps/**/*.{ts,tsx,js,mjs}", "scripts/**/*.{ts,mjs,js}"]
+alwaysApply: false
+---
+
+**Canonical path:** `docs/defaults/02-standards/biome.mdc` (`BIOME-001`). Cursor may load the same file via symlink **[`.cursor/rules/biome.mdc`](../../../.cursor/rules/biome.mdc)**—edit either path; content should stay identical. **Before changing Biome behavior, read the committed JSON files listed below — do not guess rule names, severities, or schema versions.**
+
+## Negative constraints (enforce)
+
+#### BIOME-001
+
+
+* NEVER enable `noFloatingPromises` at the root (worker stack overflow in this monorepo).
+* NEVER invent rule names or schema versions — read committed `biome.json` files first.
+* DO NOT add `biome-ignore` on `widgets/**` or `type-pill.tsx` without reading **`a11y.mdc`** (`A11Y-001`).
+
+Related docs (different scope):
+
+| Doc | Scope |
+|-----|--------|
+| **`typescript.mdc`** | TypeScript policy, ESLint / DeepSource parity, `tsc` |
+| **`a11y.mdc` §8** | Accessibility *behavior*; Biome `a11y` rule rationale for UI |
+| **`reactjs.mdc`** | React router; shards in **`reactjs/`** |
+
+---
+
+## Versions and schema (do not hallucinate)
+
+#### BIOME-002
+
+
+| Fact | Value |
+|------|--------|
+| Package | `@biomejs/biome` **`^2.4.15`** in root `package.json` |
+| Root `$schema` | **`https://biomejs.dev/schemas/2.4.15/schema.json`** |
+| **Not** used | Biome 1.x schema URLs, ESLint as the local primary linter |
+
+---
+
+## Config file map (monorepo)
+
+#### BIOME-003
+
+
+| File | `root` | Role |
+|------|--------|------|
+| **`/biome.json`** | default (`true`) | Formatter, linter, global overrides |
+| **`packages/core/biome.json`** | `false` | `extends: "//"` only |
+| **`packages/telemetry-ts/biome.json`** | `false` | `extends: "//"` + `noConsole` off for `scripts/console-telemetry-demo.ts` |
+| **`packages/react/biome.json`** | `false` | `extends: "//"` + React-specific rules and overrides |
+
+Package configs use **`"extends": "//"`** ([Biome big projects](https://biomejs.dev/guides/big-projects/)) to merge with the repository root.
+
+**There is no** `biome.json` per app beyond the three packages above unless you add one — do not assume `apps/*` has its own config.
+
+---
+
+## Commands (from root `package.json`)
+
+#### BIOME-004
+
+
+| Script | Command | When to use |
+|--------|---------|-------------|
+| **`bun run lint`** | `biome check packages/core packages/telemetry-ts packages/react scripts` | **CI / default** — scoped to linted packages |
+| **`bun run lint:workspace`** | `biome check .` | Whole repo (includes paths `lint` skips) |
+| **`bun run lint:fix`** | `biome check --write packages/core packages/telemetry-ts packages/react scripts` | Safe write fixes (format + safe assists) |
+
+Ad-hoc:
+
+```bash
+bunx biome check path/to/file.tsx
+bunx biome check --write path/to/file.tsx
+bunx biome check --write --unsafe path/to/file.tsx   # applies unsafe fixes (e.g. remove unused imports)
+```
+
+**JSX in `.ts` files fails** — files with JSX must use **`.tsx`** (e.g. `render-field-widget.tsx`, not `.ts`).
+
+---
+
+## Formatter (root)
+
+#### BIOME-005
+
+
+| Setting | Value |
+|---------|--------|
+| `formatter.enabled` | `true` |
+| `formatter.indentStyle` | **`tab`** |
+| `javascript.formatter.quoteStyle` | **`single`** |
+| `javascript.formatter.jsxQuoteStyle` | **`double`** |
+| `css.parser.tailwindDirectives` | `true` |
+
+---
+
+## Files included / excluded (root `files.includes`)
+
+#### BIOME-006
+
+
+- Include: `**`
+- Exclude: `!**/dist`, `!**/node_modules`, `!**/coverage`, `!**/.backup`, `!**/storybook-static`
+
+---
+
+## Assist (root)
+
+#### BIOME-007
+
+
+- **`assist.actions.source.organizeImports`**: **`"on"`** — import order on `biome check --write`
+
+---
+
+## Linter baseline (root)
+
+#### BIOME-008
+
+
+- **`linter.enabled`**: `true`
+- **`linter.rules.recommended`**: **`true`**
+- Additional groups below **add or tighten** rules on top of `recommended`.
+
+### Root rules explicitly set (copy severities from `biome.json` when editing)
+
+#### `complexity`
+
+| Rule | Level | Options |
+|------|-------|---------|
+| `noExcessiveCognitiveComplexity` | warn | `maxAllowedComplexity: 22` |
+| `noExcessiveLinesPerFunction` | warn | `maxLines: 70`, `skipBlankLines: true`, `skipIifes: true` |
+| `useMaxParams` | warn | `max: 5` |
+
+#### `nursery`
+
+| Rule | Level | Options |
+|------|-------|---------|
+| `noExcessiveLinesPerFile` | warn | `maxLines: 600`, `skipBlankLines: true` |
+| `noImpliedEval` | **error** | — |
+
+**Not enabled:** `noFloatingPromises` — the type-aware nursery rule triggers a **Biome worker stack overflow** on this monorepo (`biome check` aborts). Use **`tsc`** and DeepSource / ESLint [JS-0328](https://deepsource.com/directory/javascript/issues/JS-0328) (`@typescript-eslint/no-floating-promises`) for the same intent.
+
+#### `correctness`
+
+| Rule | Level |
+|------|-------|
+| `noUnusedVariables` | **error** |
+| `noUnusedImports` | **error** |
+
+#### `suspicious`
+
+| Rule | Level | Options |
+|------|-------|---------|
+| `noExplicitAny` | **error** | — |
+| `noConsole` | warn | `allow: ["log", "warn", "error"]` |
+| `noImportCycles` | **error** (`packages/react/vscode`) | `ignoreTypes` default **true**; full graph (no `maxDepth`). See [`circular-deps.mdc`](./sustainability/circular-deps.mdc). |
+
+#### `a11y`
+
+| Rule | Level |
+|------|-------|
+| `noAccessKey` | **error** |
+| `noAutofocus` | warn |
+| `noPositiveTabindex` | **error** |
+| `noRedundantAlt` | **error** |
+| `useAltText` | **error** |
+| `useAnchorContent` | **error** |
+| `useButtonType` | **error** |
+| `useKeyWithClickEvents` | warn |
+| `useSemanticElements` | **info** |
+
+UI accessibility *patterns* (APG listbox, `FieldLayout`, axe) are in **`a11y.mdc`**, not duplicated here.
+
+#### DeepSource catalog parity
+
+See **[`biome-deepsource-mapping.mdc`](./biome-deepsource-mapping.mdc)** (`BIOME-DS-MAP`) for **`JS-*` → Biome rule** mapping. Root [`biome.json`](../../biome.json) enables the **TypeScript-relevant** subset (e.g. `JS-0323` → `noExplicitAny`, `JS-C1003` → `performance/noNamespaceImport`).
+
+#### `style`
+
+| Rule | Level | Notes |
+|------|-------|-------|
+| `noEnum` | **error** | No TypeScript `enum` / `const enum` — see **`typescript.mdc`** § Enums and closed sets |
+| `useNamingConvention` | warn | Identifiers must match `/.{2,}/` for: `const`, `let`, `var`, `functionParameter`, `catchParameter`, `function`, `classMethod`, `classGetter`, `classSetter`, `objectLiteralMethod`, `objectLiteralGetter`, `objectLiteralSetter`, `typeMethod`, `typeGetter`, `typeSetter` — **single-letter names fail** (e.g. `(t) =>` → use `typeMember`) |
+| `useImportType` | **error** | |
+| `useTemplate` | **error** | |
+| `noParameterAssign` | **error** | |
+| `useForOf` | warn | |
+
+---
+
+## Root `overrides` (exact `includes`)
+
+#### BIOME-009
+
+
+### 1. Tests and Storybook
+
+**Includes:** `**/*.test.*`, `**/__tests__/**`, `**/tests/**`, `**/*.spec.*`, `**/*.stories.*`
+
+**Relaxed:**
+
+| Group | Rules off |
+|-------|-----------|
+| `complexity` | `noExcessiveCognitiveComplexity`, `noExcessiveLinesPerFunction`, `useMaxParams` |
+| `nursery` | `noExcessiveLinesPerFile` |
+| `suspicious` | `noThenProperty` |
+| `style` | `useNamingConvention` |
+
+**Still on:** `a11y` rules (unless a package override targets the file).
+
+### 2. `**/schema-graph/dereference.ts`
+
+- `noExcessiveCognitiveComplexity`: warn, `maxAllowedComplexity: **28**`
+
+### 3. `**/default-widget-id.ts`
+
+- `useNamingConvention`: **off**
+
+### 4. `scripts/bundle-size/**`
+
+- `useNamingConvention`: **off** (fixture shims mirror **`DEFAULT_WIDGET_ID`** PascalCase keys)
+
+### 5. `**/evaluate-json-schema.ts`
+
+- `noExcessiveLinesPerFunction`: warn, `maxLines: **120**`
+- `noExcessiveCognitiveComplexity`: **off**
+- `noExcessiveLinesPerFile`: **off**
+
+---
+
+## `packages/react/biome.json` (extends root)
+
+#### BIOME-010
+
+
+### Extra rules (not in root)
+
+| Rule | Level | Options |
+|------|-------|---------|
+| `correctness/useExhaustiveDependencies` | **error** | React hooks |
+| `nursery/useSortedClasses` | warn | `functions: ["clsx", "cva", "tw"]` |
+
+### Package overrides
+
+| `includes` | Effect |
+|------------|--------|
+| `**/tests/**`, `**/__tests__/**`, `**/*.test.*`, `**/*.spec.*` | `suspicious/noExplicitAny`: **off** |
+| **`**/components/ui/type-pill.tsx`** | `a11y`: `useKeyWithClickEvents`, `useAriaPropsSupportedByRole`, `noNoninteractiveElementToInteractiveRole`, `useFocusableInteractive` **off**; `complexity/noExcessiveLinesPerFunction` **off** (APG listbox; see `a11y.mdc` §8.3) |
+| **`**/src/widgets/**`** | `a11y/useSemanticElements`, `useFocusableInteractive` **off**; `security/noDangerouslySetInnerHtml` **off** |
+
+---
+
+## `packages/telemetry-ts/biome.json`
+
+#### BIOME-011
+
+
+| `includes` | Effect |
+|------------|--------|
+| `**/scripts/console-telemetry-demo.ts` | `suspicious/noConsole`: **off** |
+
+---
+
+## Agent workflow (fixing lint)
+
+#### BIOME-012
+
+
+1. Run **`bun run lint`** (or `bun run lint:fix` for safe auto-fixes).
+2. If **`organizeImports`** / format only: `bun run lint:fix` or `biome check --write <paths>`.
+3. If **`noUnusedImports`**: may need **`--unsafe`** to remove imports.
+4. For **`useNamingConvention`**: rename parameters/locals to **≥2 characters** — do not disable unless the file matches a documented override path above.
+5. For **a11y** on `type-pill.tsx` or `widgets/**`: read **`a11y.mdc`** before adding `biome-ignore` or new overrides.
+6. **Do not** add rules to `biome.json` from memory — verify on [biomejs.dev/linter/rules](https://biomejs.dev/linter/rules/) and the committed config.
+
+### Common fixes
+
+```tsx
+// useButtonType — always type on <button>
+<button type="button" onClick={…}>…</button>
+
+// useNamingConvention — no single-letter params
+items.filter((entry) => …)   // not (t) =>
+
+// JSX — use .tsx extension
+// lib/render-field-widget.tsx  ✅
+// lib/render-field-widget.ts   ❌ (esbuild: Expected ">" but found "props")
+```
+
+---
+
+## What Biome is not
+
+#### BIOME-013
+
+
+| Tool | Role in this repo |
+|------|-------------------|
+| **Biome** | Primary **local** lint + format (`bun run lint`) |
+| **ESLint** + **typescript-eslint** | **DeepSource** parity — see `typescript.mdc` |
+| **axe / Storybook a11y** | Runtime / visual a11y — see `a11y.mdc` |
+
+Fixing Biome does **not** guarantee a clean DeepSource ESLint report, and vice versa.
+
+---
+
+## Maintenance
+
+#### BIOME-014
+
+
+When changing Biome:
+
+1. Edit the JSON file(s) under version control.
+2. Update **this file** if rules, overrides, or commands change.
+3. Run **`bun run lint`** before merge.
+4. Cross-reference: [`typescript.mdc`](./typescript.mdc) (`TS-001`) points here for Biome details.

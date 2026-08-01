@@ -1,0 +1,58 @@
+---
+id: MASVS-M07-001
+priority: P1
+reference: "OWASP MASVS v2 | MASVS-CODE"
+description: "Trigger when React Native library code quality affects security (dormant until packages/react/native exists)"
+globs: ["packages/react/native/**"]
+alwaysApply: false
+---
+
+# MASVS-M07-001: Code quality
+
+**Canonical path:** `docs/defaults/02-standards/security/owasp-masvs/M07-code-quality.mdc`. **Status:** Dormant.
+
+---
+
+## Requirement index
+
+| ID | Summary |
+|----|---------|
+| [MASVS-CODE-1](#masvs-code-1) | No eval or dynamic code execution |
+| [MASVS-CODE-2](#masvs-code-2) | No WebView unless explicitly documented |
+| [MASVS-CODE-3](#masvs-code-3) | Import `@screamform/core` for validation only |
+
+---
+
+## 2. Core constraints
+
+#### MASVS-CODE-1
+
+**MASVS:** MASVS-CODE · **Default scope:** library
+
+Never use `eval`, `new Function`, or equivalent dynamic execution in published native widget paths.
+
+**Refs:** `v5.0.0-V1.5.1` · DeepSource `JS-0060`
+
+---
+
+#### MASVS-CODE-2
+
+**MASVS:** MASVS-CODE · **Default scope:** library
+
+Do not embed WebViews in form widgets unless documented; WebView hardening is host + MASVS integration scope per [deployment-surface.mdc](../deployment-surface.mdc).
+
+---
+
+#### MASVS-CODE-3
+
+**MASVS:** MASVS-CODE · **Default scope:** library
+
+Validation and schema semantics come from `@screamform/core` — no duplicate or weakened validators in the RN adapter.
+
+**Refs:** `v5.0.0-V2.*` · [core.mdc](../../../03-packages/core.mdc)
+
+---
+
+## 3. Related
+
+- [MASVS index](./README.mdc)

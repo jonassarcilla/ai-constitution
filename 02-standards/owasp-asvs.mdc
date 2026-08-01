@@ -1,0 +1,40 @@
+---
+id: ASVS-ROOT
+priority: P1
+reference: "OWASP ASVS v5.0.0"
+description: "Pointer to OWASP ASVS v5 chapter rules; use security/owasp-asvs/README.mdc or section files V01–V17"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+# OWASP ASVS v5.0.0 (index)
+
+This file is a **router stub**. ASVS content lives under [`security/owasp-asvs/`](./security/owasp-asvs/README.mdc).
+
+**Start here:** [`security/owasp-asvs/README.mdc`](./security/owasp-asvs/README.mdc) (`ASVS-INDEX`).
+
+**Requirement IDs:** `v5.0.0-V{chapter}.{section}.{requirement}` (e.g. `v5.0.0-V1.2.1`).
+
+**Regenerate chapters:** `node scripts/sync-asvs-mdc.mjs` (or `bun run sync:asvs-mdc`).
+
+## Chapters (ASVS v5.0.0)
+
+| ID | File |
+|----|------|
+| `ASVS-V01-ENC-001` | [`V01-encoding-and-sanitization.mdc`](./security/owasp-asvs/V01-encoding-and-sanitization.mdc) |
+| `ASVS-V02-VAL-001` | [`V02-validation-and-business-logic.mdc`](./security/owasp-asvs/V02-validation-and-business-logic.mdc) |
+| `ASVS-V03-WEB-001` | [`V03-web-frontend-security.mdc`](./security/owasp-asvs/V03-web-frontend-security.mdc) |
+| `ASVS-V04-API-001` | [`V04-api-and-web-service.mdc`](./security/owasp-asvs/V04-api-and-web-service.mdc) |
+| `ASVS-V05-FILE-001` | [`V05-file-handling.mdc`](./security/owasp-asvs/V05-file-handling.mdc) |
+| `ASVS-V06-AUTH-001` | [`V06-authentication.mdc`](./security/owasp-asvs/V06-authentication.mdc) |
+| `ASVS-V07-SESS-001` | [`V07-session-management.mdc`](./security/owasp-asvs/V07-session-management.mdc) |
+| `ASVS-V08-AUTHZ-001` | [`V08-authorization.mdc`](./security/owasp-asvs/V08-authorization.mdc) |
+| `ASVS-V09-TOKEN-001` | [`V09-self-contained-tokens.mdc`](./security/owasp-asvs/V09-self-contained-tokens.mdc) |
+| `ASVS-V10-OAUTH-001` | [`V10-oauth-and-oidc.mdc`](./security/owasp-asvs/V10-oauth-and-oidc.mdc) |
+| `ASVS-V11-CRYPTO-001` | [`V11-cryptography.mdc`](./security/owasp-asvs/V11-cryptography.mdc) |
+| `ASVS-V12-COMM-001` | [`V12-secure-communication.mdc`](./security/owasp-asvs/V12-secure-communication.mdc) |
+| `ASVS-V13-CFG-001` | [`V13-configuration.mdc`](./security/owasp-asvs/V13-configuration.mdc) |
+| `ASVS-V14-DATA-001` | [`V14-data-protection.mdc`](./security/owasp-asvs/V14-data-protection.mdc) |
+| `ASVS-V15-ARCH-001` | [`V15-secure-coding-and-architecture.mdc`](./security/owasp-asvs/V15-secure-coding-and-architecture.mdc) |
+| `ASVS-V16-LOG-001` | [`V16-security-logging-and-error-handling.mdc`](./security/owasp-asvs/V16-security-logging-and-error-handling.mdc) |
+| `ASVS-V17-WEBRTC-001` | [`V17-webrtc.mdc`](./security/owasp-asvs/V17-webrtc.mdc) |

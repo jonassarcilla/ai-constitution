@@ -1,0 +1,53 @@
+---
+id: REACT-CH14-001
+priority: P2
+reference: "UI standards adoption workflow"
+description: "Trigger when rolling out new UI standards, component APIs, or governance rules across teams"
+globs: ["docs/**", "packages/react/**", "apps/**"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-014](#react-014) | Docs and adoption workflow |
+
+---
+
+#### REACT-014
+
+Enterprise quality depends on repeatable adoption, not one-time documentation.
+
+### Required adoption artifacts
+
+1. **Usage playbook**
+   - “When to use / when not to use” guidance for each shared component pattern.
+2. **Reference examples**
+   - Minimal, idiomatic examples for common scenarios and edge cases.
+3. **Anti-pattern catalog**
+   - Concrete “do not do this” examples linked to recommended alternatives.
+4. **Review gates**
+   - PR checklist items that enforce rule adoption consistently.
+5. **Ownership model**
+   - Named maintainers for each standards area and a review cadence.
+
+### Rollout workflow
+
+- Introduce standards -> publish examples -> enforce via review checklist -> add CI/lint gates where possible -> monitor regressions -> refine.
+
+### Good vs bad
+
+- **Bad:** publish standards once and assume teams will apply them consistently.
+- **Good:** standards are operationalized via playbooks, templates, review gates, and periodic audits.
+
+### Adoption checklist
+
+- [ ] Is there a concise “how to apply” guide, not only policy text?
+- [ ] Are examples runnable and current?
+- [ ] Are anti-patterns documented with preferred replacements?
+- [ ] Are review templates/checklists updated?
+- [ ] Is there an owner and review cadence for this standard?
+

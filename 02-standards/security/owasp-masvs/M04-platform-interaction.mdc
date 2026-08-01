@@ -1,0 +1,67 @@
+---
+id: MASVS-M04-001
+priority: P1
+reference: "OWASP MASVS v2 | MASVS-PLATFORM"
+description: "Trigger when React Native inputs handle sensitive data, clipboard, or autofill (dormant until packages/react/native exists)"
+globs: ["packages/react/native/**"]
+alwaysApply: false
+---
+
+# MASVS-M04-001: Platform interaction
+
+**Canonical path:** `docs/defaults/02-standards/security/owasp-masvs/M04-platform-interaction.mdc`. **Status:** Dormant.
+
+---
+
+## Requirement index
+
+| ID | Summary |
+|----|---------|
+| [MASVS-PLATFORM-1](#masvs-platform-1) | `secureTextEntry` for password/sensitive fields |
+| [MASVS-PLATFORM-2](#masvs-platform-2) | Restrict clipboard on sensitive fields |
+| [MASVS-PLATFORM-3](#masvs-platform-3) | Correct autofill / textContentType hints |
+| [MASVS-PLATFORM-4](#masvs-platform-4) | Safe `Linking.openURL` from form actions |
+
+---
+
+## 2. Core constraints
+
+#### MASVS-PLATFORM-1
+
+**MASVS:** MASVS-PLATFORM · **Default scope:** library
+
+Password, PIN, and OTP widgets must use `secureTextEntry` (or platform equivalent). Mask sensitive values in UI.
+
+**Refs:** `v5.0.0-V2.2.1` · web equivalent: ASVS V3 autocomplete on mobile browser.
+
+---
+
+#### MASVS-PLATFORM-2
+
+**MASVS:** MASVS-PLATFORM · **Default scope:** library
+
+Disable or restrict clipboard copy on password and one-time-code fields where the platform API allows.
+
+---
+
+#### MASVS-PLATFORM-3
+
+**MASVS:** MASVS-PLATFORM · **Default scope:** library
+
+Set iOS `textContentType` and Android autofill hints so password managers integrate correctly without leaking field purpose to the wrong autofill bucket.
+
+---
+
+#### MASVS-PLATFORM-4
+
+**MASVS:** MASVS-PLATFORM · **Default scope:** library
+
+Validate URLs before opening via `Linking.openURL` from form-driven actions. Reject `javascript:` and unexpected schemes; document host override hooks.
+
+**Refs:** `v5.0.0-V3.7.2` (safe redirects)
+
+---
+
+## 3. Related
+
+- [MASVS index](./README.mdc) · [MASTG platform tests](../owasp-mastg/T04-platform-testing.mdc)

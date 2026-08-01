@@ -1,0 +1,51 @@
+---
+id: REACT-CH09-001
+priority: P1
+reference: "Design tokens governance | enterprise UI consistency"
+description: "Trigger when adding/changing colors, spacing, typography, semantic aliases, theme variants, or token contracts in React UI"
+globs: ["packages/react/**/*.{tsx,ts,css}", "apps/**/*.{tsx,ts,css}"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc). **Deep a11y contrast rules:** [`../a11y.mdc`](../a11y.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-009](#react-009) | Design token governance |
+
+---
+
+#### REACT-009
+
+Use tokens as a governed contract, not ad-hoc styling literals.
+
+### Baseline policy
+
+1. **Semantic first**
+   - Prefer semantic tokens (`--vscode-foreground`, `--vscode-border`) over raw palette names in component APIs.
+   - Keep primitive palette tokens internal; expose semantic aliases to consumers.
+2. **Version token contracts**
+   - Treat token names as API surface.
+   - Breaking token removals/renames require migration notes and version bump policy.
+3. **No unmanaged literals**
+   - Avoid introducing new hardcoded hex/rgb values in component logic when an existing token can represent intent.
+4. **Theme parity**
+   - New semantic tokens must define both dark/light values (or document why not applicable).
+5. **Contrast guarantees**
+   - Token combinations used by text/interactive states must satisfy WCAG targets from `a11y.mdc`.
+
+### Good vs bad
+
+- **Bad:** component-specific hex values spread across TSX and CSS modules.
+- **Good:** component styles map to stable semantic vars; theme files provide concrete values.
+
+### PR checklist
+
+- [ ] Does this change introduce a new token? If yes, is naming semantic and future-proof?
+- [ ] Are dark/light values provided and validated?
+- [ ] Are old tokens deprecated with migration guidance instead of silently removed?
+- [ ] Are contrast-sensitive token pairs validated (text, borders, focus states)?
+- [ ] Are stories/tests updated for both themes where applicable?
+

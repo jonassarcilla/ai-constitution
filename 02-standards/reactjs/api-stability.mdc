@@ -1,0 +1,52 @@
+---
+id: REACT-CH12-001
+priority: P1
+reference: "Public API stability | semver and deprecation policy"
+description: "Trigger when changing exported component props, hooks, tokens, or public subpath APIs in React packages"
+globs: ["packages/react/**", "docs/**"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc). **Package-level context:** [`../../03-packages/react.mdc`](../../03-packages/react.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-012](#react-012) | API stability and semver policy |
+
+---
+
+#### REACT-012
+
+Treat public UI APIs as long-lived contracts.
+
+### What is public API
+
+- Exported components, hooks, utility functions, token names, and documented subpath imports.
+- Behavior contracts relied on by consumers (prop semantics, event timing, accessibility shape).
+
+### Stability policy
+
+1. **No silent breaks**
+   - Breaking changes require semver-major intent and migration notes.
+2. **Deprecate before remove**
+   - Keep compatibility shims when possible; mark deprecated APIs clearly in docs/types.
+3. **Contract tests**
+   - Preserve behavior and accessibility contracts for widely used components.
+4. **Explicit migration path**
+   - Include “from -> to” mapping, examples, and timeline.
+
+### Good vs bad
+
+- **Bad:** rename/remove props or exports in minor releases with no migration guidance.
+- **Good:** staged deprecation with docs, warnings, and clear replacement path.
+
+### Change checklist
+
+- [ ] Does this alter any exported API or documented behavior?
+- [ ] Is this additive, compatible, or breaking?
+- [ ] If breaking, is migration guidance included?
+- [ ] Are downstream docs/examples updated?
+- [ ] Are compatibility tests still passing?
+

@@ -1,0 +1,18 @@
+---
+id: WSG-WEB
+priority: P2
+reference: "W3C Web Sustainability Guidelines"
+description: "Deferred WSG subset for future adoption"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+# W3C Web Sustainability Guidelines (deferred)
+
+Future adoption targets (not automated in Phase 1–3):
+
+- Media weight and lazy loading in host apps
+- Idle work reduction
+- Transfer-size budgets per Storybook usage story
+
+Track manually or via WSG tooling when mature. Do not fold into `@compliance`.

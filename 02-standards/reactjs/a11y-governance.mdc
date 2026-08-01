@@ -1,0 +1,54 @@
+---
+id: REACT-CH10-001
+priority: P1
+reference: "WCAG 2.2 AA governance | CI accessibility gates"
+description: "Trigger when defining accessibility quality gates, CI checks, or release criteria for React UI"
+globs: ["packages/react/**/*.{tsx,ts}", "apps/**/*.{tsx,ts}", ".github/workflows/**"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc). **Detailed implementation rules:** [`../a11y.mdc`](../a11y.mdc), [`a11y-testing.mdc`](./a11y-testing.mdc), [`a11y-magnification.mdc`](./a11y-magnification.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-010](#react-010) | A11y governance and CI gates |
+
+---
+
+#### REACT-010
+
+Accessibility must be enforced as a release gate, not treated as best-effort.
+
+### Required governance controls
+
+1. **Definition of done**
+   - Components are not production-ready without keyboard access, semantic naming, and focus visibility.
+2. **Automated checks in CI**
+   - Run static a11y lint checks (Biome) and runtime checks (axe/Storybook a11y where applicable).
+3. **Severity policy**
+   - Critical/serious a11y violations block merge.
+   - Moderate warnings require explicit triage and owner.
+4. **Manual verification paths**
+   - Critical flows need keyboard-only checks before release.
+   - **`SUITE-A11Y`** cases require screen reader verification per [`A11Y-011`](../a11y.mdc#a11y-011) and [`a11y-testing.mdc`](./a11y-testing.mdc) (`REACT-007-B`) — NVDA or VoiceOver minimum.
+   - Layout, overlay, fixed chrome, or typography changes require magnification verification per [`A11Y-012`](../a11y.mdc#a11y-012) and [`a11y-magnification.mdc`](./a11y-magnification.mdc) (`REACT-007-D`) — 200% browser zoom minimum.
+5. **Exception management**
+   - Any temporary a11y exception needs: scope, rationale, owner, expiry date, and tracking issue.
+
+### Good vs bad
+
+- **Bad:** a11y checks only run locally and are optional.
+- **Good:** CI enforces non-negotiable a11y gates with clear pass/fail criteria and tracked exceptions.
+
+### Release checklist
+
+- [ ] CI includes a11y lint + runtime checks.
+- [ ] Blocking threshold is documented and enforced.
+- [ ] Keyboard navigation tested for touched composite widgets.
+- [ ] Screen reader pass recorded for touched `SUITE-A11Y` cases (§10 / REACT-007-B).
+- [ ] Magnification pass recorded for layout, overlay, or typography changes (§11 / REACT-007-D).
+- [ ] Focus-visible styling verified for all interactive additions.
+- [ ] Any exceptions have owners and expiration date.
+

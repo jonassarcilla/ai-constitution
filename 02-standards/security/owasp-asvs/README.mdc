@@ -1,0 +1,42 @@
+---
+id: ASVS-INDEX
+priority: P1
+reference: "OWASP ASVS v5.0.0"
+description: "Trigger when citing OWASP ASVS v5 requirements by chapter (V1–V17)"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+# ASVS-INDEX: OWASP Application Security Verification Standard
+
+**Source:** [OWASP ASVS v5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0) (May 2025). **Regenerate:** `node scripts/sync-asvs-mdc.mjs`.
+
+**Requirement IDs:** `v5.0.0-V{chapter}.{section}.{requirement}` (e.g. `v5.0.0-V1.2.5`) — see [referencing guidance](https://github.com/OWASP/ASVS/tree/v5.0.0#how-to-reference-asvs-requirements).
+
+## Chapter index (ASVS v5.0.0)
+
+| ID | Chapter | Requirements | File |
+|----|---------|--------------|------|
+| ASVS-V01-ENC-001 | V1 Encoding and Sanitization | 30 | [`V01-encoding-and-sanitization.mdc`](./V01-encoding-and-sanitization.mdc) |
+| ASVS-V02-VAL-001 | V2 Validation and Business Logic | 13 | [`V02-validation-and-business-logic.mdc`](./V02-validation-and-business-logic.mdc) |
+| ASVS-V03-WEB-001 | V3 Web Frontend Security | 31 | [`V03-web-frontend-security.mdc`](./V03-web-frontend-security.mdc) |
+| ASVS-V04-API-001 | V4 API and Web Service | 16 | [`V04-api-and-web-service.mdc`](./V04-api-and-web-service.mdc) |
+| ASVS-V05-FILE-001 | V5 File Handling | 13 | [`V05-file-handling.mdc`](./V05-file-handling.mdc) |
+| ASVS-V06-AUTH-001 | V6 Authentication | 47 | [`V06-authentication.mdc`](./V06-authentication.mdc) |
+| ASVS-V07-SESS-001 | V7 Session Management | 19 | [`V07-session-management.mdc`](./V07-session-management.mdc) |
+| ASVS-V08-AUTHZ-001 | V8 Authorization | 13 | [`V08-authorization.mdc`](./V08-authorization.mdc) |
+| ASVS-V09-TOKEN-001 | V9 Self-contained Tokens | 7 | [`V09-self-contained-tokens.mdc`](./V09-self-contained-tokens.mdc) |
+| ASVS-V10-OAUTH-001 | V10 OAuth and OIDC | 36 | [`V10-oauth-and-oidc.mdc`](./V10-oauth-and-oidc.mdc) |
+| ASVS-V11-CRYPTO-001 | V11 Cryptography | 24 | [`V11-cryptography.mdc`](./V11-cryptography.mdc) |
+| ASVS-V12-COMM-001 | V12 Secure Communication | 12 | [`V12-secure-communication.mdc`](./V12-secure-communication.mdc) |
+| ASVS-V13-CFG-001 | V13 Configuration | 21 | [`V13-configuration.mdc`](./V13-configuration.mdc) |
+| ASVS-V14-DATA-001 | V14 Data Protection | 13 | [`V14-data-protection.mdc`](./V14-data-protection.mdc) |
+| ASVS-V15-ARCH-001 | V15 Secure Coding and Architecture | 21 | [`V15-secure-coding-and-architecture.mdc`](./V15-secure-coding-and-architecture.mdc) |
+| ASVS-V16-LOG-001 | V16 Security Logging and Error Handling | 17 | [`V16-security-logging-and-error-handling.mdc`](./V16-security-logging-and-error-handling.mdc) |
+| ASVS-V17-WEBRTC-001 | V17 WebRTC | 12 | [`V17-webrtc.mdc`](./V17-webrtc.mdc) |
+
+## Composer usage
+
+```text
+Map XSS test to @docs/defaults/02-standards/security/owasp-asvs/V01-encoding-and-sanitization.mdc (v5.0.0-V1.2.1).
+```

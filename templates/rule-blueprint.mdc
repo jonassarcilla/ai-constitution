@@ -1,0 +1,53 @@
+---
+id: DOMAIN-SUBDOMAIN-001
+priority: P1
+reference: "OWASP-ASVS-X.X.X | Doc-Ref"
+description: "Trigger when designing, modifying, or refactoring [specific mechanisms: e.g. validating schemas, parsing tokens, wiring telemetry spans]"
+globs: ["packages/example/src/**/*.ts"]
+alwaysApply: false
+---
+
+# DOMAIN-SUBDOMAIN-001: Clear, Imperative Rule Title
+
+* **Priority:** `P1: Critical (Blocker)` | `P2: High (Required)` | `P3: Medium (Guidance)`
+* **Reference:** Industry standard or internal spec
+* **Target stack:** this repository — TypeScript, React 19, Bun, Vitest
+
+**Canonical path:** `docs/.../this-file.mdc`. Cursor may load via symlink under [`.cursor/rules/`](../../../.cursor/rules/) when listed in the index.
+
+---
+
+## 1. Context and scope
+
+One sentence: when this rule applies and which execution boundary it covers.
+
+## 2. Core constraints
+
+Use **`#### DOMAIN-NNN`** headings for each enforceable block (same pattern as **`#### v5.0.0-V1.2.1`** in ASVS chapters). Add a **Requirement index** table at the top listing every `####` ID.
+
+#### DOMAIN-001
+
+* **Instruction 1:** Use explicit verbs (*Enforce…*, *Prioritize…*, *Isolate…*).
+* **Instruction 2:** State exact structural boundaries.
+* **Instruction 3:** Align with project types and tooling (Biome, `tsc`, package boundaries).
+
+## 3. Negative constraints (anti-patterns)
+
+* NEVER [forbidden pattern] in this domain.
+* DO NOT [fallback or shortcut] under any circumstances.
+
+---
+
+## 4. Concrete code examples
+
+### Incorrect (violates DOMAIN-SUBDOMAIN-001)
+
+```ts
+// Show the violating pattern
+```
+
+### Correct (compliant with DOMAIN-SUBDOMAIN-001)
+
+```ts
+// Show the compliant pattern for this repo
+```

@@ -1,0 +1,150 @@
+---
+id: ASVS-V08-AUTHZ-001
+priority: P1
+reference: "OWASP ASVS v5.0.0 | V8 Authorization"
+description: "Trigger when enforcing access control or object-level authorization"
+globs: ["apps/**/src/**","packages/**/src/**"]
+alwaysApply: false
+---
+
+# ASVS-V08-AUTHZ-001: Authorization
+
+**Canonical path:** `docs/defaults/02-standards/security/owasp-asvs/V08-authorization.mdc`. **Index:** [README.mdc](./README.mdc). Requirement IDs use `v5.0.0-{chapter}.{section}.{requirement}` per [OWASP ASVS v5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0).
+
+---
+
+## 1. Context and scope
+
+Applies to **ASVS V8** (Authorization) when mapping automated checks or audits to the upstream standard.
+
+## Requirement index
+
+Cite in prompts: `@docs/defaults/02-standards/security/owasp-asvs/V08-authorization.mdc` + `v5.0.0-V1.1.1` (version-prefixed ID), or the file-level YAML `id`.
+
+| ID | Level | Summary |
+|----|-------|---------|
+| [v5.0.0-V8.1.1](#v8-1-1) | L1 | Verify that authorization documentation defines rules for restricting function-… |
+| [v5.0.0-V8.1.2](#v8-1-2) | L2 | Verify that authorization documentation defines rules for field-level access re… |
+| [v5.0.0-V8.1.3](#v8-1-3) | L3 | Verify that the application's documentation defines the environmental and conte… |
+| [v5.0.0-V8.1.4](#v8-1-4) | L3 | Verify that authentication and authorization documentation defines how environm… |
+| [v5.0.0-V8.2.1](#v8-2-1) | L1 | Verify that the application ensures that function-level access is restricted to… |
+| [v5.0.0-V8.2.2](#v8-2-2) | L1 | Verify that the application ensures that data-specific access is restricted to … |
+| [v5.0.0-V8.2.3](#v8-2-3) | L2 | Verify that the application ensures that field-level access is restricted to co… |
+| [v5.0.0-V8.2.4](#v8-2-4) | L3 | Verify that adaptive security controls based on a consumer's environmental and … |
+| [v5.0.0-V8.3.1](#v8-3-1) | L1 | Verify that the application enforces authorization rules at a trusted service l… |
+| [v5.0.0-V8.3.2](#v8-3-2) | L3 | Verify that changes to values on which authorization decisions are made are app… |
+| [v5.0.0-V8.3.3](#v8-3-3) | L3 | Verify that access to an object is based on the originating subject's (e.g. con… |
+| [v5.0.0-V8.4.1](#v8-4-1) | L2 | Verify that multi-tenant applications use cross-tenant controls to ensure consu… |
+| [v5.0.0-V8.4.2](#v8-4-2) | L3 | Verify that access to administrative interfaces incorporates multiple layers of… |
+
+---
+## 2. Core constraints
+
+#### v5.0.0-V8.1.1
+
+**ASVS:** `V8.1.1` (level **L1**) · **Section:** Authorization Documentation
+
+**Verify that:** Verify that authorization documentation defines rules for restricting function-level and data-specific access based on consumer permissions and resource attributes.
+
+---
+
+#### v5.0.0-V8.1.2
+
+**ASVS:** `V8.1.2` (level **L2**) · **Section:** Authorization Documentation
+
+**Verify that:** Verify that authorization documentation defines rules for field-level access restrictions (both read and write) based on consumer permissions and resource attributes. Note that these rules might depend on other attribute values of the relevant data object, such as state or status.
+
+---
+
+#### v5.0.0-V8.1.3
+
+**ASVS:** `V8.1.3` (level **L3**) · **Section:** Authorization Documentation
+
+**Verify that:** Verify that the application's documentation defines the environmental and contextual attributes (including but not limited to, time of day, user location, IP address, or device) that are used in the application to make security decisions, including those pertaining to authentication and authorization.
+
+---
+
+#### v5.0.0-V8.1.4
+
+**ASVS:** `V8.1.4` (level **L3**) · **Section:** Authorization Documentation
+
+**Verify that:** Verify that authentication and authorization documentation defines how environmental and contextual factors are used in decision-making, in addition to function-level, data-specific, and field-level authorization. This should include the attributes evaluated, thresholds for risk, and actions taken (e.g., allow, challenge, deny, step-up authentication).
+
+---
+
+#### v5.0.0-V8.2.1
+
+**ASVS:** `V8.2.1` (level **L1**) · **Section:** General Authorization Design
+
+**Verify that:** Verify that the application ensures that function-level access is restricted to consumers with explicit permissions.
+
+---
+
+#### v5.0.0-V8.2.2
+
+**ASVS:** `V8.2.2` (level **L1**) · **Section:** General Authorization Design
+
+**Verify that:** Verify that the application ensures that data-specific access is restricted to consumers with explicit permissions to specific data items to mitigate insecure direct object reference (IDOR) and broken object level authorization (BOLA).
+
+---
+
+#### v5.0.0-V8.2.3
+
+**ASVS:** `V8.2.3` (level **L2**) · **Section:** General Authorization Design
+
+**Verify that:** Verify that the application ensures that field-level access is restricted to consumers with explicit permissions to specific fields to mitigate broken object property level authorization (BOPLA).
+
+---
+
+#### v5.0.0-V8.2.4
+
+**ASVS:** `V8.2.4` (level **L3**) · **Section:** General Authorization Design
+
+**Verify that:** Verify that adaptive security controls based on a consumer's environmental and contextual attributes (such as time of day, location, IP address, or device) are implemented for authentication and authorization decisions, as defined in the application's documentation. These controls must be applied when the consumer tries to start a new session and also during an existing session.
+
+---
+
+#### v5.0.0-V8.3.1
+
+**ASVS:** `V8.3.1` (level **L1**) · **Section:** Operation Level Authorization
+
+**Verify that:** Verify that the application enforces authorization rules at a trusted service layer and doesn't rely on controls that an untrusted consumer could manipulate, such as client-side JavaScript.
+
+---
+
+#### v5.0.0-V8.3.2
+
+**ASVS:** `V8.3.2` (level **L3**) · **Section:** Operation Level Authorization
+
+**Verify that:** Verify that changes to values on which authorization decisions are made are applied immediately. Where changes cannot be applied immediately, (such as when relying on data in self-contained tokens), there must be mitigating controls to alert when a consumer performs an action when they are no longer authorized to do so and revert the change. Note that this alternative would not mitigate information leakage.
+
+---
+
+#### v5.0.0-V8.3.3
+
+**ASVS:** `V8.3.3` (level **L3**) · **Section:** Operation Level Authorization
+
+**Verify that:** Verify that access to an object is based on the originating subject's (e.g. consumer's) permissions, not on the permissions of any intermediary or service acting on their behalf. For example, if a consumer calls a web service using a self-contained token for authentication, and the service then requests data from a different service, the second service will use the consumer's token, rather than a machine-to-machine token from the first service, to make permission decisions.
+
+---
+
+#### v5.0.0-V8.4.1
+
+**ASVS:** `V8.4.1` (level **L2**) · **Section:** Other Authorization Considerations
+
+**Verify that:** Verify that multi-tenant applications use cross-tenant controls to ensure consumer operations will never affect tenants with which they do not have permissions to interact.
+
+---
+
+#### v5.0.0-V8.4.2
+
+**ASVS:** `V8.4.2` (level **L3**) · **Section:** Other Authorization Considerations
+
+**Verify that:** Verify that access to administrative interfaces incorporates multiple layers of security, including continuous consumer identity verification, device security posture assessment, and contextual risk analysis, ensuring that network location or trusted endpoints are not the sole factors for authorization even though they may reduce the likelihood of unauthorized access.
+
+---
+
+## 3. Related
+
+- [ASVS index](./README.mdc)
+- [OWASP ASVS v5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0)

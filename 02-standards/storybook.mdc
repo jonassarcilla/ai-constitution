@@ -1,0 +1,434 @@
+---
+id: SB-001
+priority: P2
+reference: "Storybook 8"
+description: "Trigger when authoring or fixing stories, Storybook config, or visual/a11y story tests"
+globs: ["packages/react/**/*.stories.*", "apps/**/*.stories.*", "**/.storybook/**"]
+alwaysApply: false
+---
+
+**Canonical path:** `docs/defaults/02-standards/storybook.mdc`. Cursor may load the same file via symlink **[`.cursor/rules/storybook.mdc`](../../../.cursor/rules/storybook.mdc)**—edit either path; content should stay identical.
+
+# Storybook Standards
+
+When creating or updating stories, adhere to these rules:
+
+- **Use CSF3**: Prefer the Component Story Format 3 (CSF3) over CSF2.
+- **Auto-Title**: Use `title` in default export to define structure, or rely on automatic file-system based titles.
+- **Component Meta**: Define `component`, `tags: ['autodocs']`, and `argTypes` in default export.
+- **Args Management**: Use `args` for interactive controls.
+- **Predefined props**: Union / token-backed props get **select** dropdowns in Controls; never expose `theme` there — use the **Mode** toolbar instead ([SB-010](#sb-010)).
+- **Story Structure**: Define stories as objects (CSF3), not functions, where possible.
+- **Interaction Tests**: Use `play` functions for user interactions and `expect` for assertions (built into Storybook 9 essentials — see [SB-003](#sb-003)).
+- **Accessibility**: Use `@storybook/addon-a11y` for panel checks and violation highlights in Storybook (see [SB-002](#sb-002)).
+- **Mocking**: Use `msw` for API mocking within stories.
+
+## Requirement index (reference IDs)
+
+Cite sections in prompts with `@file` plus an ID (e.g. `SB-003`).
+
+| ID | Section |
+|----|---------|
+| [SB-001](#sb-001) | CSF3 example |
+| [SB-002](#sb-002) | Interaction testing |
+| [SB-003](#sb-003) | Preview config (`packages/react/.storybook`) |
+| [SB-004](#sb-004) | Theme and mode toolbars |
+| [SB-005](#sb-005) | Viewport toolbar |
+| [SB-006](#sb-006) | Editor story decorators |
+| [SB-007](#sb-007) | VS Code kit: Design, Test Results, Security, Compliance panels |
+| [SB-008](#sb-008) | VS Code kit: `@security` (OWASP ASVS) vs `@compliance` (org frameworks) |
+| [SB-009](#sb-009) | VS Code kit: Playwright browser compatibility (`*.spec.ts`) |
+| [SB-010](#sb-010) | VS Code kit: Controls for predefined props (`selectArgType`, hide `theme`) |
+
+---
+
+## CSF3 example
+
+#### SB-001
+
+```tsx
+import type { Meta, StoryObj } from '@storybook/react';
+import { expect, userEvent, within } from 'storybook/test';
+
+import { Button } from './Button';
+
+const meta: Meta<typeof Button> = {
+  component: Button,
+  tags: ['autodocs'],
+};
+export default meta;
+
+type Story = StoryObj<typeof Button>;
+
+export const Primary: Story = {
+  args: { primary: true, label: 'Button' },
+};
+
+export const Interaction: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button'));
+    await expect(canvas.getByRole('button')).toBeInTheDocument();
+  },
+};
+```
+
+---
+
+## Interaction testing
+
+#### SB-002
+
+- Storybook **9+** includes interactions in [essentials](https://storybook.js.org/docs/essentials); `play` functions receive `canvas` and `userEvent` from the play context. For assertions, import from **`storybook/test`** (not `@storybook/test`).
+- Requires **`@storybook/addon-a11y`** in `main.ts` — enables the [Accessibility panel](https://storybook.js.org/docs/writing-tests/accessibility-testing), toolbar checks, and in-canvas violation highlights.
+- Use `@storybook/test` for interactions and assertions (`userEvent`, `within`, `expect`).
+- Always use `within(canvasElement)` for scoping selectors to the story canvas.
+- Keep tests focused on visual state changes; use the a11y panel for rule-based audits rather than duplicating axe in every `play` unless regression-testing a specific violation fix.
+
+```tsx
+export const FormSubmit: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.type(canvas.getByLabelText('Name'), 'John Doe');
+    await userEvent.click(canvas.getByRole('button'));
+    await expect(canvas.getByText('Success')).toBeInTheDocument();
+  },
+};
+```
+
+---
+
+## Preview config (`packages/react/primitive` + `packages/react/vscode`)
+
+#### SB-003
+
+Two Storybook apps (Storybook **9.1.x**), pinned together:
+
+| Package | Port | Root script |
+|---------|------|-------------|
+| `@screamform/react-primitive` | 6006 | `bun run storybook:react-primitive` |
+| `@screamform/react-vscode` | 6007 | `bun run storybook:react-vscode` |
+
+| File | Role |
+|------|------|
+| `main.ts` | Stories glob, Vite aliases, addons |
+| `preview.tsx` | Globals, `initialGlobals`, decorators, story sort |
+| `storybook-theme.ts` | Brand theme registry + toolbar items |
+| `storybook-theme-decorator.tsx` | Applies Theme + Mode to `<html>` |
+| `editor-decorators.tsx` | `VscodeShell` helpers for `VSCode/*` stories (vscode only) |
+
+Brand theme tokens: primitive widgets in `primitive/src/styles/themes/*`; editor chrome in `vscode/src/styles/themes/*` (shared `primitives.css` ramps). Storybook inherits them via `global.css` (primitive) or `preview.css` + `base.css` (vscode).
+
+**Storybook 9 package layout**
+
+- **Essentials** (controls, toolbars, viewport, interactions, actions) ship in core — zero-config; do **not** install separate `@storybook/addon-controls`, `addon-toolbars`, `addon-viewport`, or `addon-interactions`.
+- **Register in `main.ts` (primitive):** `@storybook/addon-docs`, `@storybook/addon-a11y` only.
+- **Register in `main.ts` (vscode):** `@storybook/addon-docs`, `@storybook/addon-a11y`, `@storybook/addon-designs@^10`, local `./addon-test-results` — see [SB-007](#sb-007).
+- **Viewport presets:** `import { INITIAL_VIEWPORTS } from 'storybook/viewport'` in `preview.tsx` (not `@storybook/addon-viewport`).
+- **Play assertions:** `import { expect, userEvent, within } from 'storybook/test'` when needed.
+- Pin `storybook`, `@storybook/react-vite`, and addons to the **same** minor (e.g. `^9.1.20`).
+
+Primitive story sort: `Widgets` → `the host project`. Vscode: inline plain-JS `storySort` in `packages/react/vscode/.storybook/preview.tsx` (`Docs` → `Security` → others); typed mirror in `story-sort-helpers.ts` — top level `Introduction` → `Usage` → `Coverage` → `Security` (index) → `Compound components` → atomic stages; **per component** `Docs` → `Security` → other stories (Usage, matrices, `UntrustedContent`, …). Global guides: `packages/react/vscode/src/docs/*.mdx`. Per-component usage: `{Component}.docs.mdx` + `parameters.docs.page` (no `autodocs`). **Tables:** use HTML `<table className="sf-docs-table">` in MDX (`*.docs.mdx`, `*.security.mdx`, `src/docs/*.mdx`) — GFM pipe tables often render as raw text in Storybook 9; styles in `src/docs/docs-table.css` (imported from `.storybook/preview.tsx`). Per-component security: `{Component}.security.mdx` with `<Meta title="{storyTitle}/Security" />` only. Optional `UntrustedContent` + `<Canvas of={…} />` in security MDX.
+
+---
+
+## Theme and mode toolbars
+
+#### SB-004
+
+Two **separate** toolbar controls in the preview iframe toolbar:
+
+| Global | Toolbar title | Purpose |
+|--------|---------------|---------|
+| `theme` | **Theme** | Brand / design-token class on `<html>` (`default`, `theme-neon`, `theme-luxury`, …) |
+| `mode` | **Mode** | Light or dark color mode (`light` \| `dark`) |
+
+Defaults (`initialGlobals` in `preview.tsx`): `theme: 'default'`, `mode: 'light'`.
+
+**How it works**
+
+1. `globalTypes` in `preview.tsx` define toolbar menus (see [Toolbars & globals](https://storybook.js.org/docs/essentials/toolbars-and-globals)).
+2. `withStorybookDocumentTheme` reads `context.globals.theme` and `context.globals.mode`, then sets classes on `document.documentElement` (`applyStorybookDocumentTheme` in `storybook-theme.ts`).
+3. Widget stories inherit Tailwind `.dark` and brand vars from `<html>`. Editor stories that use `VscodeShell` should use `isStorybookDarkMode(context)` or `@sf-storybook/editor-decorators` so `.sf-vscode.dark` matches Mode.
+
+**Adding a brand theme**
+
+1. Add the class name to `STORYBOOK_CUSTOM_THEME_CLASSES` in `storybook-theme.ts`.
+2. Add `{ value: 'theme-…', title: '…' }` to `STORYBOOK_THEME_TOOLBAR_ITEMS`.
+3. Add the brand's semantic token blocks in `src/styles/themes/<name>.css` (widgets, `.theme-…` / `.theme-….dark`) and `src/vscode/styles/themes/<name>.css` (editor, `.sf-vscode.theme-…` / `.sf-vscode.theme-….dark`), then register them in the respective `themes/index.css`.
+
+**Consuming globals in a story or decorator**
+
+```tsx
+import { isStorybookDarkMode } from '@sf-storybook/storybook-theme';
+
+decorators: [
+  (Story, context) => (
+    <div className={isStorybookDarkMode(context) ? 'dark' : undefined}>
+      <Story />
+    </div>
+  ),
+],
+```
+
+Pin a global on a story or meta with `globals: { mode: 'dark' }` — this overrides the toolbar for that story and disables the control (Storybook 8.3+).
+
+---
+
+## VS Code kit: Controls for predefined props
+
+#### SB-010
+
+**Scope:** `packages/react/vscode` component stories (`*.stories.tsx`).
+
+When a component prop is backed by a **fixed set of values** (union type, `as const` token list, or `{ id, label }[]` variant spec in `{Component}.tokens.ts`), expose it in the **Controls** panel as a **dropdown** (`control: 'select'`), not a free-text field.
+
+**Do not** add a Controls entry for the component **`theme`** prop. Light/dark comes from the preview toolbar **Mode** global (`globals.mode`). The document **Theme** toolbar (`globals.theme`) selects brand classes on `<html>` — also not a per-story Control.
+
+| Prop kind | Controls | Source of truth |
+|-----------|----------|-----------------|
+| Variant, size, state, enum union, token id | `select` dropdown | `{Component}.tokens.ts` (`as const` arrays + label maps) |
+| `theme` (`'light' \| 'dark'` on component) | **Hidden** | **Mode** toolbar → `storybookComponentTheme(context)` |
+| `children`, `className` | **Hidden** | `hiddenCompositionArgTypes` |
+
+**Helpers** (`packages/react/vscode/src/docs/story-arg-types.ts`):
+
+| Export | Use |
+|--------|-----|
+| `selectArgType(options, labels?)` | `argTypes` entry with `control: 'select'` and token options |
+| `labelsFromIdSpecs(specs)` | Build label map from `{ id, label }[]` variant specs |
+| `hiddenThemeArgType` | Hide component `theme` from Controls table |
+| `hiddenCompositionArgTypes` | Hide `children` / `className` |
+| `storybookComponentTheme(context)` | Map `globals.mode` → `'light' \| 'dark'` in `render` |
+| `WithStoryArgs<TProps, TStoryOnly>` | Type story-only demo args (e.g. `labelVariant`) |
+
+**Global default:** `preview.tsx` sets `parameters.controls.exclude: ['theme']` so `theme` never appears in Controls even if omitted from `argTypes`.
+
+**Meta pattern**
+
+```tsx
+import {
+  hiddenCompositionArgTypes,
+  hiddenThemeArgType,
+  selectArgType,
+  storybookComponentTheme,
+} from '@sf-vscode/docs/story-arg-types';
+import {
+  CONNVEY_BUTTON_VARIANTS,
+  CONNVEY_BUTTON_VARIANT_LABELS,
+} from './Button.tokens';
+
+const meta: Meta<typeof Button> = {
+  component: Button,
+  argTypes: {
+    ...hiddenCompositionArgTypes,
+    theme: hiddenThemeArgType,
+    variant: selectArgType(
+      CONNVEY_BUTTON_VARIANTS,
+      CONNVEY_BUTTON_VARIANT_LABELS,
+    ),
+  },
+  args: { variant: 'primary' },
+};
+
+export const Usage: Story = {
+  render: (args, context) => (
+    <Button
+      {...args}
+      theme={storybookComponentTheme(context)}
+    />
+  ),
+};
+```
+
+**Rules**
+
+1. **Every** token-backed prop in `argTypes` must use `selectArgType` (or equivalent `control: 'select'` with the same `options` as the tokens file).
+2. **Never** wire component `theme` to Controls — always `hiddenThemeArgType` on meta and `theme={storybookComponentTheme(context)}` in `render` (or pass through a preview helper that does).
+3. Prefer **reusing** exported token arrays from `*.tokens.ts`; do not duplicate option lists in stories.
+4. Story-only demo knobs (not component props) are allowed — extend meta with `WithStoryArgs` / an intersection type and add `selectArgType` for those fields too.
+5. Matrix / snapshot stories that should not be tweaked interactively may use `disableStoryControls` on the story `parameters`.
+
+---
+
+#### SB-005
+
+The [viewport addon](https://storybook.js.org/docs/essentials/viewport) resizes the story iframe for responsive checks.
+
+**Project defaults** (`preview.tsx`):
+
+- `parameters.viewport.options`: `INITIAL_VIEWPORTS` (full device list from `@storybook/addon-viewport`).
+- `initialGlobals.viewport`: `{ value: 'responsive', isRotated: false }` (full width until a device is chosen).
+
+Use the **viewport** control in the toolbar to pick iPhone, iPad, desktop, etc. Keyboard shortcuts: Alt+V (next), Alt+Shift+V (previous), Alt+Control+V (reset) — see Storybook docs.
+
+**Per-story viewport**
+
+```tsx
+const meta: Meta<typeof MyWidget> = {
+  component: MyWidget,
+  globals: {
+    viewport: { value: 'mobile1', isRotated: false },
+  },
+};
+```
+
+**Editor / fullscreen stories**
+
+Stories with `parameters.layout: 'fullscreen'` and `editorProvidesShell: true` still benefit from viewport; prefer `tablet` or `desktop` when testing Connvey chrome. Widget stories use the default centered wrapper (`~420px` wide) unless viewport forces a smaller iframe.
+
+**Custom devices**
+
+Extend `parameters.viewport.options` in `preview.tsx` or story meta (merge with `MINIMAL_VIEWPORTS` / `INITIAL_VIEWPORTS`). Each entry needs `name`, `styles: { width, height }` (units required, e.g. `'390px'`), and optional `type`.
+
+---
+
+## Editor story decorators
+
+#### SB-006
+
+| Parameter | Effect |
+|-----------|--------|
+| `editorProvidesShell: true` | Preview skips wrapping with `.sf-vscode`; story supplies `VscodeShell` |
+| Title prefix `VSCode/` | Sidebar hierarchy for `@screamform/react-vscode` (stage per [`packages/react/vscode/src/README.md`](../../packages/react/vscode/src/README.md) + REACT-008) |
+
+Use shared decorators from `@sf-storybook/editor-decorators`:
+
+- `withVscodeShellFullscreen()` — full-viewport shell; respects **Mode** toolbar.
+- `withVscodeShellAndCanvas` — ActivityBar-style layout with mock canvas aside.
+
+Import path alias: `@sf-storybook` → `packages/react/vscode/.storybook` (or `primitive/.storybook` for widget stories).
+
+```tsx
+import { withVscodeShellAndCanvas } from '@sf-storybook/editor-decorators';
+
+const meta: Meta<typeof ActivityBar> = {
+  title: 'VSCode/Organisms/ActivityBar',
+  parameters: { layout: 'fullscreen', editorProvidesShell: true },
+  decorators: [withVscodeShellAndCanvas],
+};
+```
+
+Do not hardcode `className="dark"` on `VscodeShell` in stories — use the **Mode** toolbar so light/dark is testable in Storybook.
+
+---
+
+## VS Code kit: Design, Test Results, Browser Compatibility, Security, Compliance panels
+
+#### SB-007
+
+**Scope:** `packages/react/vscode` only.
+
+**Tab order (bottom addon):** Test Results → **Browser Compatibility** → Security → Compliance.
+
+| Panel | Source | Story parameter |
+|-------|--------|-----------------|
+| **Design** | `@storybook/addon-designs@^10` (Storybook 9; not v11) | `parameters.design: { type: 'figma', url }` |
+| **Test Results** | Local `.storybook/addon-test-results` | `parameters.coverage: { componentDir: 'src/components/…' }` → folder `index.html` |
+| **Browser Compatibility** | Same addon | `parameters.coverage.componentDir` → `/browser-reports/{Component}.browser.test.results.html` |
+| **Security** | Same addon | `parameters.coverage.componentDir` → `/audit-reports/{Component}.security.test.results.html` |
+| **Compliance** | Same addon | `parameters.coverage.componentDir` → `/audit-reports/{Component}.compliance.test.results.html` |
+
+**Registry:** `vscodeStoryChrome(title)` from `src/docs/story-chrome/` (Connvey Figma nodes + per-component coverage folders). Spread into each `meta.parameters` alongside existing `layout` / `docs` keys. In `main.ts` `viteFinal`, ignore `**/coverage/**`, `**/public/audit-reports/**`, `**/public/browser-reports/**`, and `**/storybook-static/**` from file watching so Vitest HTML, audit reports, browser reports, and prior static builds do not trigger full-page reload loops.
+
+**Coverage in Storybook**
+
+1. Run `bun run test:coverage` in `packages/react/vscode` (generates `coverage/`).
+2. `main.ts` `staticDirs` maps `../coverage` → `/coverage` so the Test Results panel can iframe `/coverage/src/components/…/index.html` (component folder summary, not `file://`).
+3. Convenience: `bun run storybook:with-coverage` (coverage then dev server).
+
+**Audit reports in Storybook**
+
+1. Run `bun run test:audit` in `packages/react/vscode` (generates `public/audit-reports/{Component}.{security|compliance}.test.results.html` from `@security` / `@compliance` Vitest tags).
+2. `main.ts` `staticDirs` maps `../public/audit-reports` → `/audit-reports` for Security and Compliance panels.
+
+**Browser compatibility reports in Storybook**
+
+1. Run `bun run test:browser` in `packages/react/vscode` (Playwright `*.spec.{ts,tsx}` across Chrome, Edge, Firefox, Safari/WebKit; custom reporter writes `public/browser-reports/{Component}.browser.test.results.html` + per-browser screenshots).
+2. `main.ts` `staticDirs` maps `../public/browser-reports` → `/browser-reports` for the Browser Compatibility panel.
+3. Convenience: `bun run storybook:with-browser` (browser tests then dev server).
+
+Published artifacts live under `public/browser-reports/` only — not `playwright-report/` or `test-results/` (those remain optional Playwright debug output). Do not gitignore `public/browser-reports/` (same as `public/audit-reports/`).
+
+If `coverage/`, audit reports, or browser reports are missing, Storybook still starts; panels show instructions. Static `build-storybook` does not require these artifacts.
+
+**Figma:** Connvey file may require Figma login; Design panel degrades gracefully without blocking stories.
+
+**VscodeShell:** coverage only — no `parameters.design` (no Connvey node in README).
+
+---
+
+## VS Code kit: `@security` vs `@compliance`
+
+#### SB-008
+
+**Canonical taxonomy:** [`packages/react/vscode/src/docs/audit-taxonomy.ts`](../../packages/react/vscode/src/docs/audit-taxonomy.ts). **Test catalog IDs:** [`test-catalog-taxonomy.ts`](../../packages/react/vscode/src/docs/test-catalog-taxonomy.ts). **Testing rules:** [`testing/testing.mdc`](./testing/testing.mdc). Storybook indexes: [Browser Compatibility](?path=/docs/vscode-browser-compatibility--docs), [Security](?path=/docs/vscode-security--docs), [Compliance](?path=/docs/vscode-compliance--docs).
+
+**Colocated test files (per component):**
+
+| File | Runner | Purpose |
+|------|--------|---------|
+| `{Component}.test.tsx` | Vitest | Unit (`@ut`) + integration (`@it`) |
+| `{Component}.security.test.tsx` | Vitest | `@security` |
+| `{Component}.compliance.test.tsx` | Vitest | `@compliance` |
+| `{Component}.spec.tsx` | Playwright | Browser matrix (`BT-*`) |
+| `{Component}.e2e.tsx` | Playwright | App-level E2E only |
+
+| Tag | Storybook panel | Framework scope | Test name prefix |
+|-----|-----------------|-----------------|------------------|
+| `@security` | **Security** | **OWASP ASVS** only | `OWASP-ASVS-V{chapter}.{req}:` |
+| `@compliance` | **Compliance** | **Defaults:** WCAG 2.x + ISO/IEC 40500 + ISO 27001:2022 + SOC 2; extend with HIPAA, GDPR, … | `WCAG-…`, `ISO-IEC-40500-…`, `ISO-A.…`, `SOC2-…`, `GDPR-…`, `HIPAA-…` |
+
+**Rules**
+
+1. Do not put ASVS assertions under `@compliance` — they belong in `@security`.
+2. Compliance tests map to controls in [`compliance/SOA.md`](../../compliance/SOA.md) (or future crosswalks under `compliance/mappings/`).
+3. `describe('… [@security]', …)` in `*.security.test.tsx` / `describe('… [@compliance]', …)` in `*.compliance.test.tsx` drive Vitest `-t` filters and HTML reporter grouping.
+4. Per-component **Security** MDX pages remain implementer narratives (trust boundaries, ASVS chapter links); **Compliance** MDX pages map default controls (WCAG, ISO/IEC 40500, ISO 27001:2022, SOC 2) and extensible org frameworks to `@compliance` tests. Automated evidence is the bottom panels + `public/audit-reports/`.
+5. Colocate `{Component}.compliance.mdx` beside `{Component}.security.mdx`; attach both with `<Meta of={Stories} name="Security" />` / `name="Compliance"`. Sidebar order under each component: **Docs** → **Security** → **Compliance** → canvas variants (`storySort` `leafRank` in `preview.tsx`).
+
+---
+
+## VS Code kit: Playwright browser compatibility
+
+#### SB-009
+
+**Do not** use `storybook-addon-baseline` — it bundles Node-only parsers (`postcss`, `@babel/types`) into the preview iframe and breaks Vite dev.
+
+**Instead:** real-browser checks with **Playwright** colocated as `{Component}.spec.ts` / `{Component}.spec.tsx` beside `{Component}.test.tsx`. App-level journeys use `{Component}.e2e.tsx`. Vitest includes `*.test.*`, `*.security.test.*`, `*.compliance.test.*`; Playwright matches `*.spec.*` and `*.e2e.*` — no runner collision.
+
+| Runner | Glob | Environment |
+|--------|------|-------------|
+| Vitest | `**/*.test.{ts,tsx}`, `**/*.security.test.{ts,tsx}`, `**/*.compliance.test.{ts,tsx}` | `happy-dom` |
+| Playwright (BT) | `**/*.spec.{ts,tsx}` | Chrome, Edge, Firefox, WebKit |
+| Playwright (E2E) | `**/*.e2e.{ts,tsx}` | App-level Chrome project |
+
+**Config:** [`packages/react/vscode/playwright.config.ts`](../../packages/react/vscode/playwright.config.ts). Helpers: [`src/test/playwright-storybook.ts`](../../packages/react/vscode/src/test/playwright-storybook.ts) (`gotoStory`, `trackPageErrors`).
+
+| Playwright project | What runs |
+|--------------------|-----------|
+| **Google Chrome** | Stable Chrome (`channel: 'chrome'`) |
+| **Microsoft Edge** | Stable Edge (`channel: 'msedge'`) |
+| **Firefox** | Playwright Firefox (recent Stable build) |
+| **Safari** | Playwright WebKit (Safari engine; not Safari.app) |
+
+Playwright does not automate Mozilla Firefox.app or Apple Safari.app directly — it uses patched Firefox and WebKit builds that track those engines.
+
+```bash
+cd packages/react/vscode
+bun run test:browser:install          # chrome, msedge, firefox, webkit + system deps (sudo on Linux)
+bun run test:browser:install:browsers # browsers only — no --with-deps (WSL when sudo unavailable)
+bun run test:browser                  # all four projects; publishes public/browser-reports/
+bun run test:browser:chrome           # single browser (also :edge, :firefox, :safari)
+bun run storybook:with-browser        # test:browser then storybook
+```
+
+**Reporter:** [`scripts/browser-html-reporter.mjs`](../../packages/react/vscode/scripts/browser-html-reporter.mjs) (registered in `playwright.config.ts`). `screenshot: 'on'` captures every test in every browser; PNGs copy to `public/browser-reports/{Component}/screenshots/{browser}/{test-slug}.png`. HTML filename: `{Component}.browser.test.results.html`. Override publish dir with `SF_BROWSER_REPORT_DIR` (must stay under `public/`). Atomic writes (temp → rename) avoid Storybook iframe races.
+
+**Storybook panel:** Browser Compatibility tab (after Test Results) iframes `/browser-reports/{Component}.browser.test.results.html` via `parameters.coverage.componentDir` — same mapping as Test Results / Security / Compliance.
+
+**Storybook index:** [Browser Compatibility](?path=/docs/vscode-browser-compatibility--docs) (`src/docs/BrowserCompatibility.mdx`) — strategy, runners, publish layout, sample iframe.
+
+**Spec pattern:** open the component’s Storybook canvas (`iframe.html?id=…`), assert visible UI, zero `pageerror`s, and CSS/layout signals (flex, custom properties, `CSS.supports` when needed). Example: [`ActivityBar.spec.tsx`](../../packages/react/vscode/src/components/ActivityBar/ActivityBar.spec.tsx).
+
+**Responsive viewports:** `describeAtViewports` in [`playwright-viewports.ts`](../../packages/react/vscode/src/test/playwright-viewports.ts) runs suites at **Mobile** (390×844), **Tablet** (768×1024), **Laptop** (1366×768), and **Desktop** (1920×1080) in every browser project. Reports filter by viewport; baseline specs without `describeAtViewports` appear as **Default**.

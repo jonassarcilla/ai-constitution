@@ -1,0 +1,86 @@
+---
+id: SECURITY-INTEGRITY-001
+priority: P1
+reference: "the host project lockfile vs browser SRI integrity"
+description: "Trigger when adding CDN scripts, SRI, asset hashing, webhooks HMAC, or definition.json audit digests"
+globs: ["apps/**", "packages/**", "**/.github/workflows/**"]
+alwaysApply: false
+---
+
+# SECURITY-INTEGRITY-001: Integrity checking
+
+**Canonical path:** `docs/defaults/02-standards/security/integrity-checking.mdc`. **Hub:** [host-deploy-security.mdc](./host-deploy-security.mdc) (`SECURITY-HOST-DEPLOY-001`).
+
+---
+
+## 1. Context and scope
+
+Two different integrity checks for full-stack TypeScript hosts. Do not mix them. Out of scope: runtime hashing inside `@screamform/core` / React widget hot paths; password KDFs; filename contenthash-as-security.
+
+For install audit / overrides / scripts, pin [dependency-governance.mdc](./dependency-governance.mdc).
+
+---
+
+## 2. Backend — supply chain (install)
+
+#### INTEGRITY-001
+
+- Prove package bytes via `bun.lock` **sha512** entries (see [dependency-governance.mdc](./dependency-governance.mdc) DEPS-001).
+- This guards what enters the build machine — not what the browser downloads at runtime.
+
+---
+
+## 3. Frontend — Subresource Integrity (browser)
+
+#### INTEGRITY-002
+
+- Production host builds must emit SRI (`integrity=` on scripts/styles) before public UAT/prod.
+- Prefer **same-origin** hashed bundles over CDN scripts.
+- External CDN assets only if **static, versioned, and SRI** (ASVS `v5.0.0-V3.6.1` in [V03-web-frontend-security.mdc](./owasp-asvs/V03-web-frontend-security.mdc)). Otherwise document a security exception.
+- Prefer **sha384** for SRI tokens.
+- **Enabled in-repo:** [`apps/demo-next/next.config.ts`](../../../apps/demo-next/next.config.ts) and [`apps/screamdrive-hybrid/next.config.ts`](../../../apps/screamdrive-hybrid/next.config.ts) set `experimental.sri.algorithm: 'sha384'`. New `apps/*` Next hosts must do the same. SRI applies on **production** `next build` output (not a substitute for `next dev` hardening).
+
+#### INTEGRITY-003 — Ordering with Jscrambler
+
+- If [jscrambler-apps.mdc](./jscrambler-apps.mdc) is enabled, compute SRI **after** protection so hashes match final bytes.
+- Filename `[contenthash]` helps caching — it is **not** authenticity.
+
+---
+
+## 4. DX and performance
+
+#### INTEGRITY-004
+
+| Do | Do not |
+|----|--------|
+| Automate SRI at `next build` / Vite build | Manually paste hashes every deploy |
+| Keep hashing off library happy paths | Hash every form field or import at runtime in `@screamform/*` |
+
+---
+
+## 5. Processing integrity and webhooks
+
+#### INTEGRITY-005
+
+- Hosts that need SOC 2–style **processing integrity** may attach a digest of canonical `definition.json` (and validation outcome) as audit evidence — see [project-definition.md](../../00-global/project-definition.md). Not required on every runtime call.
+
+#### INTEGRITY-006
+
+- Inbound webhooks / signed callbacks: **HMAC** (e.g. HMAC-SHA256) with a secret + `crypto.timingSafeEqual`. Do not use bare SHA of JSON as authenticity.
+
+---
+
+## 6. Composer examples
+
+```text
+CDN lodash / external script — pin integrity-checking.mdc + V03 (v5.0.0-V3.6.1); require SRI or exception.
+Webhook signature — INTEGRITY-006 (HMAC), not lodash + SHA-256 of body alone.
+```
+
+---
+
+## 7. Related
+
+- [host-deploy-security.mdc](./host-deploy-security.mdc) · [dependency-governance.mdc](./dependency-governance.mdc)
+- [jscrambler-apps.mdc](./jscrambler-apps.mdc) · [csp-edge-cdk.mdc](./csp-edge-cdk.mdc)
+- [V03-web-frontend-security.mdc](./owasp-asvs/V03-web-frontend-security.mdc)

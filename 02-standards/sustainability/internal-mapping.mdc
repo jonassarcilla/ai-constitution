@@ -1,0 +1,25 @@
+---
+id: SUSTAINABILITY-MAPPING
+priority: P2
+reference: "GSF to internal rule crosswalk"
+description: "Maps GSF test IDs to BUNDLE and REACT-GR rules"
+globs: ["packages/react/**"]
+alwaysApply: false
+---
+
+# Internal rule crosswalk
+
+| GSF / sustainability ID | Internal rule | Document |
+|-------------------------|---------------|----------|
+| `GSF-ARCH-lean-entry` | Subpath exports, lean entries | [`bundle-size.mdc`](../bundle-size.mdc) `BUNDLE-008` |
+| `GSF-ARCH-subpath-exports` | Publish surface contract | [`bundle-size.mdc`](../bundle-size.mdc) `BUNDLE-009` |
+| `GSF-ARCH-acyclic-components` | Acyclic component folders | [`circular-deps.mdc`](./circular-deps.mdc) · [`bundle-size.mdc`](../bundle-size.mdc) `BUNDLE-003` |
+| `GSF-ARCH-one-way-composition` | Template → molecule only | [`circular-deps.mdc`](./circular-deps.mdc) |
+| `GSF-ARCH-lean-helper-imports` | Tokens/entry/glyphs imports | [`circular-deps.mdc`](./circular-deps.mdc) |
+| `GSF-ARCH-no-internal-root-barrel` | No package-root from components | [`circular-deps.mdc`](./circular-deps.mdc) · `BUNDLE-003` |
+| `GSF-DEV-no-heavy-deps` | Module graph hygiene | [`bundle-size.mdc`](../bundle-size.mdc) `BUNDLE-002` |
+| `BUNDLE-008-sideEffects` | `sideEffects` field | [`bundle-size.mdc`](../bundle-size.mdc) `BUNDLE-008` |
+| `GSF-ARCH-narrow-subscriptions` | Narrow subscriptions | [`reactjs/granular-rendering.mdc`](../reactjs/granular-rendering.mdc) `REACT-GR-003` |
+| Budget policy | Performance budgets | [`reactjs/performance-budgets.mdc`](../reactjs/performance-budgets.mdc) `REACT-011` |
+
+**Source of truth:** internal `BUNDLE-*` and `REACT-GR-*` remain authoritative; GSF labels are external framing for audits and Storybook.

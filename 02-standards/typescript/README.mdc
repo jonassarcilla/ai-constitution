@@ -1,0 +1,40 @@
+---
+id: TS-INDEX
+priority: P1
+reference: "TypeScript policy shards | TS-001"
+description: "Trigger when choosing which TypeScript rule shard to @; maps TS-001–TS-015 to files"
+globs: ["docs/defaults/02-standards/typescript/**"]
+alwaysApply: false
+---
+
+# TS-INDEX: TypeScript standards (shards)
+
+**Default router (auto on `packages/**` / `apps/**` TS edits):** [`../typescript.mdc`](../typescript.mdc) (`TS-001`) — toolchain, negative constraints, `@` bundles.
+
+**DeepSource 659-code catalog:** [`../typescript-deepsource-catalog.mdc`](../typescript-deepsource-catalog.mdc) (`TS-DS-CATALOG`).
+
+## Section index
+
+| ID | Topic | File | When to `@` |
+|----|-------|------|-------------|
+| TS-001 | Toolchain | [`../typescript.mdc`](../typescript.mdc) | Default — always loaded on TS paths via glob |
+| TS-002 | Biome | [`../biome.mdc`](../biome.mdc) | Lint/format, `biome.json` |
+| TS-003 | Vitest coverage | [`vitest-coverage.mdc`](./vitest-coverage.mdc) | `vitest.config.ts` excludes |
+| TS-004–TS-005, TS-009, TS-012 | ESLint / DeepSource | [`eslint-deepsource.mdc`](./eslint-deepsource.mdc) | PR `JS-*` triage, `eslint.config` |
+| TS-006 | Compiler baseline | [`compiler.mdc`](./compiler.mdc) | New package / `tsconfig` |
+| TS-007 | Type perf & DX | [`type-performance.mdc`](./type-performance.mdc) | Heavy generics, slow `tsc` |
+| TS-008 | Community checklist | [`community-alignment.mdc`](./community-alignment.mdc) | Design review beyond linters |
+| TS-010 | Authoring | [`authoring.mdc`](./authoring.mdc) | `import type`, enums, `@sf-*` |
+| TS-011 | Result pattern | [`result.mdc`](./result.mdc) | `Result` vs throw, validation |
+| TS-013 | Negative constraints | [`../typescript.mdc`](../typescript.mdc) | Quick NEVER rules |
+| — | Biome ↔ DeepSource | [`../biome-deepsource-mapping.mdc`](../biome-deepsource-mapping.mdc) | Map `JS-*` to Biome rules |
+
+## Composer examples
+
+```text
+Use @docs/defaults/02-standards/typescript/result.mdc (TS-011) and @docs/defaults/02-standards/typescript/authoring.mdc for core API boundaries.
+```
+
+```text
+@docs/defaults/02-standards/typescript/README.mdc — which shard covers vitest coverage excludes?
+```

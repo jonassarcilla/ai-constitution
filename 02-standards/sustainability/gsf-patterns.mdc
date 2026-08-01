@@ -1,0 +1,30 @@
+---
+id: GSF-PATTERNS
+priority: P2
+reference: "GSF Green Software Patterns"
+description: "Curated GSF Development and Architecture patterns mapped to @sustainability tests"
+globs: ["packages/react/**"]
+alwaysApply: false
+---
+
+# GSF Green Software Patterns (active subset)
+
+Mapped to [Green Software Foundation](https://patterns.greensoftware.foundation/) themes. Internal enforcement uses `@sustainability` Vitest IDs below.
+
+## Development patterns
+
+| Test ID | GSF theme | What we verify |
+|---------|-----------|----------------|
+| `GSF-DEV-no-heavy-deps` | Minimize dependencies | Atom modules avoid Radix, Legend, gallery barrels |
+| `GSF-DEV-tree-shakeable-imports` | Import discipline | `import type` / entry subpaths; no accidental value imports of large maps |
+
+## Architecture patterns
+
+| Test ID | GSF theme | What we verify |
+|---------|-----------|----------------|
+| `GSF-ARCH-lean-entry` | Efficient hardware use | `.entry.ts` publish paths exclude gallery / full glyph maps |
+| `GSF-ARCH-subpath-exports` | Modular boundaries | Shell/template entries export only documented surface |
+| `GSF-ARCH-acyclic-components` | Acyclic module graph | Component folders form a DAG — see [`circular-deps.mdc`](./circular-deps.mdc) |
+| `GSF-ARCH-narrow-subscriptions` | CPU efficiency | Render boundaries (future — Extensions, StatusBar) |
+
+Crosswalk to internal IDs: [`internal-mapping.mdc`](./internal-mapping.mdc).

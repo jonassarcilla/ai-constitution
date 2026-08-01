@@ -1,0 +1,9 @@
+{
+  "name": "cursor-docs-defaults",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync:asvs-mdc": "node scripts/sync-asvs-mdc.mjs",
+    "sync:wstg-mdc": "node scripts/sync-wstg-mdc.mjs"
+  }
+}

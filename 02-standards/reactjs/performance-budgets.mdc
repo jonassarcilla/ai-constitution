@@ -1,0 +1,51 @@
+---
+id: REACT-CH11-001
+priority: P1
+reference: "Performance budgets | render and bundle governance"
+description: "Trigger when setting/adjusting performance budgets for React UI, including bundle size, rendering cost, and interaction latency"
+globs: ["packages/react/**", "apps/**", "scripts/**"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc). **Bundle deep dive:** [`../bundle-size.mdc`](../bundle-size.mdc). **Render boundaries:** [`granular-rendering.mdc`](./granular-rendering.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-011](#react-011) | Performance budgets and measurement |
+
+---
+
+#### REACT-011
+
+Adopt explicit budgets and measure them continuously.
+
+### Budget categories
+
+1. **Bundle budgets**
+   - Use advisory/target thresholds aligned with `bundle-size.mdc` and enforce review on regressions.
+2. **Render budgets**
+   - Large surfaces should define expected re-render boundaries (field-level, row-level, zone-level).
+3. **Interaction latency budgets**
+   - User actions (typing/selecting/toggling) should remain responsive under realistic data volume.
+
+### Measurement policy
+
+- Measure before/after for impactful UI changes.
+- Prefer production-like measurements (build output and realistic fixtures), not only dev mode behavior.
+- Record deltas in PRs when touching high-impact surfaces.
+
+### Good vs bad
+
+- **Bad:** “We optimized it” with no baseline, no numbers, no regression tracking.
+- **Good:** baseline metrics + post-change metrics + budget verdict (pass/regression).
+
+### PR checklist
+
+- [ ] Which budget(s) does this change affect (bundle/render/interaction)?
+- [ ] Is there a baseline and post-change measurement?
+- [ ] If budget regressed, is there mitigation or explicit approval?
+- [ ] Were subscription boundaries preserved (no new parent fan-out)?
+- [ ] Is heavy work deferred/split where appropriate?
+

@@ -1,0 +1,98 @@
+---
+id: TEST-ROOT
+priority: P1
+reference: "packages/react/vscode QA testing strategy"
+description: "Trigger when adding, splitting, or organizing Vitest/Playwright tests, catalog IDs, or test metadata in packages/react/vscode"
+globs: ["packages/react/vscode/**/*.{test,security.test,compliance.test,spec,e2e}.{ts,tsx}", "packages/react/vscode/scripts/*reporter*.mjs", "packages/react/vscode/scripts/*catalog*.mjs"]
+alwaysApply: false
+---
+
+**Index:** [`README.mdc`](./README.mdc). **Pyramid (general):** [`../reactjs/testing-pyramid.mdc`](../reactjs/testing-pyramid.mdc). **Storybook panels:** [`../storybook.mdc`](../storybook.mdc) SB-008/SB-009.
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [TEST-ROOT-001](#test-root-001) | Per-component file layout |
+| [TEST-ROOT-002](#test-root-002) | Maturity tiers |
+| [TEST-ROOT-003](#test-root-003) | Catalog ID format |
+| [TEST-ROOT-004](#test-root-004) | Governance vs pyramid layers |
+| [TEST-ROOT-005](#test-root-005) | PR checklist |
+
+---
+
+#### TEST-ROOT-001
+
+Colocate tests beside each component under `packages/react/vscode/src/components/{Component}/`:
+
+| File | Runner | Purpose |
+|------|--------|---------|
+| `{Component}.test.tsx` | Vitest | Unit (`@ut`) and integration (`@it`) |
+| `{Component}.security.test.tsx` | Vitest | `@security` — OWASP ASVS |
+| `{Component}.compliance.test.tsx` | Vitest | `@compliance` — WCAG, ISO, SOC 2, … |
+| `{Component}.spec.tsx` | Playwright | Browser compatibility (`BT-*`, `@bt`) |
+| `{Component}.e2e.tsx` | Playwright | App-level journeys only (`E2E-*`) — not for atoms/molecules |
+
+Vitest **excludes** `*.spec.*` and `*.e2e.*`. Playwright **excludes** `*.test.*`.
+
+---
+
+#### TEST-ROOT-002
+
+Implement capabilities in tiers; `.mdc` shards document the full target.
+
+| Tier | Trigger | Deliver |
+|------|---------|---------|
+| **0** | Strategy start | Rules, taxonomy stub, vitest include patterns, pilot file split + IDs |
+| **1** | 5+ components; filtered CI | `test-case-meta.ts`, suite constants, `@ut`/`@it`/`@pt` scripts, metadata on Critical/Smoke |
+| **2** | Manual QA cross-check | Catalog JSON, CSV/XLSX/PDF, reporter metadata + export buttons |
+| **3** | Scale + app journeys | CI catalog artifacts, `step.ts`, full metadata rollout |
+
+---
+
+#### TEST-ROOT-003
+
+Catalog IDs follow OWASP-style segmentation:
+
+`[Type]-[Domain]-[Category]-[Sequence]`
+
+- **Type:** `UT`, `IT`, `PT`, `BT`, `E2E` (see [`test-catalog-taxonomy.ts`](../../../packages/react/vscode/src/docs/test-catalog-taxonomy.ts))
+- **Domain:** component code (`AB` ActivityBar, `VS` VscodeShell, …)
+- **Category:** chapter-style sub-topic (`1.1`, `2.1`, …)
+- **Sequence:** two-digit counter (`01`, `02`, …)
+
+Example: `UT-AB-1.3-02` — unit test, ActivityBar, interaction category, case 02.
+
+`@security` / `@compliance` tests may retain framework prefixes in titles (`OWASP-ASVS-V5.3.1:`, `WCAG-2.1-1.3.1:`) per [`audit-taxonomy.ts`](../../../packages/react/vscode/src/docs/audit-taxonomy.ts).
+
+Filter tags:
+
+- **Vitest (`UT`/`IT`/`PT`):** append in titles — `[@ut]`, `[@it]`, `[@pt]`.
+- **Playwright (`BT`/`E2E`):** use the native `{ tag }` option (suite- or test-level), **not** a title suffix. `tag` takes a single `@tag` or an array for multiple — `{ tag: '@bt' }`, `{ tag: ['@bt', '@smoke'] }`. An `[@bt]` title makes Playwright's reporter render a broken `bt]` chip.
+
+---
+
+#### TEST-ROOT-004
+
+Pyramid layers (UT/IT/PT/BT/E2E) are **orthogonal** to governance tags (`@security`, `@compliance`):
+
+- Security/compliance live in dedicated `*.security.test.tsx` / `*.compliance.test.tsx` files.
+- Do not put ASVS assertions under `@compliance` (see SB-008).
+
+Steps/checkpoints: **required** for `*.e2e.tsx`; **optional** elsewhere — use `test.step()` / `step()` only when manual QA replay benefits. Never duplicate `steps[]` in metadata; extract from code at runtime (Tier 2+).
+
+**Manual counter-check:** set `manualVerification` in Vitest `meta` (via [`withCaseMeta`](../../../packages/react/vscode/src/test/test-case-meta.ts)) or Playwright `annotation`. Values: `required` | `optional` | `not-required`. QA sign-off (`Passed` / `Failed` / `Not Yet Run`) lives in [`manual-verification.json`](../../../packages/react/vscode/public/test-catalog/manual-verification.json) — not in test code. Catalog exports include **Automated** + **Manual** columns.
+
+---
+
+#### TEST-ROOT-005
+
+PR checklist:
+
+- [ ] Correct file type for the layer (`.test` vs `.security.test` vs `.spec` vs `.e2e`)?
+- [ ] Catalog ID or framework-prefixed audit title present?
+- [ ] Filter tag (`@ut`, `@security`, …) in title or `describe`?
+- [ ] Metadata on Critical/Smoke cases when Tier 1+ active?
+- [ ] `manualVerification` set when case needs QA counter-check (`required` / `optional` / `not-required`)?
+- [ ] Steps only where multi-phase / E2E warrants them?
+- [ ] Storybook MDX evidence paths updated if files split?

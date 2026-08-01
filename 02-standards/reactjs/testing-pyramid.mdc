@@ -1,0 +1,55 @@
+---
+id: REACT-CH13-001
+priority: P1
+reference: "Testing pyramid for UI systems"
+description: "Trigger when planning test coverage for React components and UI flows across unit, interaction, visual regression, and E2E levels"
+globs: ["packages/react/**/*.{tsx,ts}", "apps/**/*.{tsx,ts}", "**/*.{test,spec}.{tsx,ts}"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc). **A11y test specifics:** [`a11y-testing.mdc`](./a11y-testing.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-013](#react-013) | Testing pyramid and coverage intent |
+
+---
+
+#### REACT-013
+
+Use layered testing to balance speed, confidence, and maintainability.
+
+### Pyramid expectations
+
+1. **Unit tests (broad base)**
+   - Validate component logic, rendering contracts, and state transitions in isolation.
+2. **Interaction/component tests**
+   - Verify realistic user behavior (keyboard/mouse/focus/ARIA announcements).
+3. **Visual regression**
+   - Protect key UI surfaces against accidental styling/layout drift.
+4. **E2E critical journeys**
+   - Cover business-critical paths and route-level orchestration in real runtime conditions.
+
+### Coverage strategy by stage (aligns with `REACT-008`)
+
+- **Atom:** token/visual and prop contract checks.
+- **Molecule:** interaction flows + keyboard/a11y behavior.
+- **Organism:** composition and slot contracts.
+- **Template:** responsive and layout invariants.
+- **Page:** orchestration + critical user journeys.
+
+### Good vs bad
+
+- **Bad:** only E2E tests (slow/flaky) or only unit tests (insufficient integration confidence).
+- **Good:** fast unit/interaction base + targeted visual + minimal critical E2E.
+
+### PR checklist
+
+- [ ] Which pyramid layers were touched by this change?
+- [ ] Are interaction tests present for new keyboard/focus behavior?
+- [ ] Are visual snapshots/stories updated for key UI states?
+- [ ] Are critical user journeys protected when orchestration changed?
+- [ ] Is redundant testing minimized (no excessive overlap)?
+

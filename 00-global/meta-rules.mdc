@@ -1,0 +1,8 @@
+---
+description: Global meta-rules to enforce core project boundaries
+globs: *
+---
+# Critical Context Verification
+
+- **Every session:** [`workspace-context.mdc`](./workspace-context.mdc) (`WS-001`, `alwaysApply: true`) loads **WS-004** — read and follow root [`AGENT.md`](../../AGENT.md) before create / fix / implement / review.
+- If a rule in a specific `.mdc` file conflicts with `AGENT.md`, **`AGENT.md` takes absolute precedence** unless explicitly overridden by the user in chat.

@@ -1,0 +1,99 @@
+---
+id: REACT-001
+priority: P1
+reference: "React 19 docs"
+description: "Trigger when writing hooks, field components, providers, or client/server boundaries in the host project React surfaces"
+globs: ["packages/react/**/*.{tsx,ts}", "apps/**/*.{tsx,ts}"]
+alwaysApply: false
+---
+
+# React standards (router)
+
+**Canonical path:** `docs/defaults/02-standards/reactjs.mdc`. **Section index:** [`reactjs/README.mdc`](./reactjs/README.mdc) (`REACT-INDEX`). Cursor symlink: [`.cursor/rules/reactjs.mdc`](../../../.cursor/rules/reactjs.mdc).
+
+Non-negotiable React standards for predictable behavior, simpler debugging, and safe optimization. **Full prose and examples live in shards** — `@` only what you need.
+
+---
+
+## Requirement index (reference IDs)
+
+Cite sections in prompts with `@file` plus an ID (e.g. `REACT-003`, `REACT-GR-002`).
+
+| ID | Topic | Load |
+|----|-------|------|
+| [REACT-001](#react-001) | Purity & Rules of Hooks | [`reactjs/purity-and-hooks.mdc`](./reactjs/purity-and-hooks.mdc) |
+| [REACT-002](#react-002) | Organization & naming | [`reactjs/organization.mdc`](./reactjs/organization.mdc) |
+| [REACT-003](#react-003) | Component design | [`reactjs/component-patterns.mdc`](./reactjs/component-patterns.mdc) (`REACT-003`, `REACT-015`) |
+| [REACT-004](#react-004) | State management | [`reactjs/state-management.mdc`](./reactjs/state-management.mdc) |
+| [REACT-005](#react-005) | Performance (memo, hooks) | [`reactjs/performance.mdc`](./reactjs/performance.mdc) |
+| [REACT-006](#react-006) | Common pitfalls | [`reactjs/pitfalls.mdc`](./reactjs/pitfalls.mdc) |
+| [REACT-007](#react-007) | A11y & testing | [`reactjs/a11y-testing.mdc`](./reactjs/a11y-testing.mdc) |
+| REACT-007-D | Magnification & zoom | [`reactjs/a11y-magnification.mdc`](./reactjs/a11y-magnification.mdc) |
+| [REACT-008](#react-008) | UI stages (Atomic Design) | [`reactjs/ui-stages.mdc`](./reactjs/ui-stages.mdc) |
+| [REACT-009](#react-009) | Design token governance | [`reactjs/design-token-governance.mdc`](./reactjs/design-token-governance.mdc) |
+| [REACT-010](#react-010) | A11y governance and CI gates | [`reactjs/a11y-governance.mdc`](./reactjs/a11y-governance.mdc) |
+| [REACT-011](#react-011) | Performance budgets and measurement | [`reactjs/performance-budgets.mdc`](./reactjs/performance-budgets.mdc) |
+| [REACT-012](#react-012) | API stability policy | [`reactjs/api-stability.mdc`](./reactjs/api-stability.mdc) |
+| [REACT-013](#react-013) | Testing pyramid | [`reactjs/testing-pyramid.mdc`](./reactjs/testing-pyramid.mdc) |
+| [REACT-014](#react-014) | Docs and adoption workflow | [`reactjs/adoption-workflow.mdc`](./reactjs/adoption-workflow.mdc) |
+| [REACT-015](#react-015) | Image `src` + custom slot (`next/image`) | [`reactjs/component-patterns.mdc`](./reactjs/component-patterns.mdc) |
+| [REACT-GR-001](#react-gr-001)–[REACT-GR-006](#react-gr-006) | Granular rendering | [`reactjs/granular-rendering.mdc`](./reactjs/granular-rendering.mdc) |
+| [REACT-RTR-001](#react-rtr-001) | Default `@` bundles | This file |
+| [REACT-RTR-002](#react-rtr-002) | Negative constraints | This file |
+
+---
+
+## Default `@` bundles
+
+#### REACT-RTR-001
+
+| Task | Pin |
+|------|-----|
+| General React UI | This router + [`a11y.mdc`](./a11y.mdc) + [`03-packages/react.mdc`](../03-packages/react.mdc) |
+| New component architecture | [`reactjs/ui-stages.mdc`](./reactjs/ui-stages.mdc) (`REACT-008`) + [`reactjs/component-patterns.mdc`](./reactjs/component-patterns.mdc) (`REACT-003`, `REACT-015`) |
+| Enterprise-ready UI governance | `reactjs/design-token-governance.mdc` (`REACT-009`) + `reactjs/a11y-governance.mdc` (`REACT-010`) + `reactjs/performance-budgets.mdc` (`REACT-011`) |
+| API and release safety | `reactjs/api-stability.mdc` (`REACT-012`) + `reactjs/testing-pyramid.mdc` (`REACT-013`) + `reactjs/adoption-workflow.mdc` (`REACT-014`) |
+| Form / `ScreamField` / store subscriptions | [`reactjs/granular-rendering.mdc`](./reactjs/granular-rendering.mdc) (`REACT-GR-002`) |
+| Builder chrome / `apps/*` wiring | [`reactjs/granular-rendering.mdc`](./reactjs/granular-rendering.mdc) (`REACT-GR-004`) + [`editor-figma-mcp.mdc`](../03-packages/editor-figma-mcp.mdc) (editor imports) |
+| Export / bundle regression | [`bundle-size.mdc`](./bundle-size.mdc) |
+
+---
+
+## UI stage classifier (quick pointer)
+
+#### REACT-RTR-004
+
+Before creating a new component, run the **30-second stage decision tree** in [`reactjs/ui-stages.mdc`](./reactjs/ui-stages.mdc) (`REACT-008`) to classify it as Atom/Molecule/Organism/Template/Page.
+
+---
+
+## Granular rendering (pointer)
+
+#### REACT-RTR-003
+
+**Policy:** minimize re-renders by **subscription boundaries** — not blanket `React.memo`.
+
+| Layer | State |
+|-------|--------|
+| Form (`usethe host project`, `ScreamField`) | `@legendapp/state` — per-path `.get()` |
+| Editor (`packages/react/src/vscode/*`) | Plain React in base components |
+| Host (`apps/*`) | Legend connectors; dumb editor props |
+
+Full rules: [`reactjs/granular-rendering.mdc`](./reactjs/granular-rendering.mdc).
+
+---
+
+## Negative constraints (enforce)
+
+#### REACT-RTR-002
+
+* NEVER read full **`store.values`** in a parent of many fields or chrome + canvas.
+* NEVER add **`@legendapp/state`** to **`vscode/components/*`** base exports.
+* NEVER use production imports from editor **gallery** entries or full **`CODICON_GLYPHS` / `SETI_GLYPHS`** maps.
+* DO NOT call Hooks conditionally or mutate props/state during render — see **REACT-001** shard.
+
+---
+
+## Document status
+
+Shards split from the former monolithic `reactjs.mdc` (May 2026). Section IDs **REACT-001**–**REACT-015** unchanged for citations; **REACT-GR-*** added for performance/subscription policy.

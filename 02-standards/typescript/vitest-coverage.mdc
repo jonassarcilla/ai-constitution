@@ -1,0 +1,32 @@
+---
+id: TS-VITEST-001
+priority: P2
+reference: Vitest coverage-v8
+description: Trigger when configuring vitest.config.ts coverage exclude or coverage reporters
+alwaysApply: false
+---
+
+**Shard:** [`README.mdc`](./README.mdc). **Router:** [`../typescript.mdc`](../typescript.mdc).
+
+
+## Vitest coverage (what to exclude)
+
+#### TS-003
+
+
+**Goal:** Coverage tables and thresholds should reflect **measurable, package-owned executable code**. V8-style coverage counts **runtime** statements; TypeScript types and pure re-export barrels often show **0%** or add noise without signaling real gaps.
+
+When configuring **`test.coverage`** in **`vitest.config.ts`**:
+
+| Kind of path | Action | Why |
+|--------------|--------|-----|
+| **Barrel files** (e.g. package **`index.ts`** that only re-exports) | **`coverage.exclude`** | No executable body to cover in that file; distracts from real modules. |
+| **Types-only** **`*.ts`** (interfaces, type aliases, structural stubs—no runtime logic) | **`coverage.exclude`** | Types are erased; **0%** here does not mean missing tests. |
+| **Another workspace package’s sources** (e.g. **`resolve.alias`** into **`../other-package/src`** for tests) | **`coverage.exclude`** with an absolute or rooted glob | That code is owned by the **other** package—measure it in **that** package’s Vitest run, not here. |
+| **`node_modules`**, declaration **`*.d.ts`**, fixtures | Keep excluded per Vitest defaults / local **`exclude`** | Third-party and declaration files are not this package’s coverage target. |
+
+**Reporter UX:** Vitest’s **`text`** reporter defaults to **`skipFull: true`**, which **hides per-file rows** when every remaining file is at **100%**—the table can look empty even though the suite is healthy. Use **`['text', { skipFull: false }]`** (plus **`lcov`** / HTML as needed) when you still want a full file list after excludes.
+
+**Reference:** **`packages/core/vitest.config.ts`** excludes **`@screamform/telemetry-ts`** source under test aliases, **`src/index.ts`**, **`src/domain/schema/json-schema-types.ts`**, and **`src/types/run-under-span.ts`**, and sets **`skipFull: false`** on the **`text`** reporter.
+
+---

@@ -1,0 +1,31 @@
+---
+id: REACT-CH02-001
+priority: P2
+reference: "bulletproof-react"
+description: "Trigger when structuring features, naming components/hooks, or folder layout in apps"
+globs: ["apps/**/*.{tsx,ts}", "packages/react/**"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-002](#react-002) | Organization and naming |
+
+---
+
+#### REACT-002
+
+Organize by **feature** (`bulletproof-react` pattern). TypeScript (`.tsx`) for components.
+
+* **One component per file** — except tiny stateless helpers colocated with a parent.
+* **Naming:** Components `PascalCase`; hooks `use` + `PascalCase`; variables `camelCase`; CSS `kebab-case`.
+
+```text
+src/features/auth/components/LoginForm.tsx
+src/features/auth/hooks/useAuth.ts
+src/components/ui/Button.tsx
+```

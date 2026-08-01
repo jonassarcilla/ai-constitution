@@ -1,0 +1,104 @@
+---
+id: CIRCULAR-DEPS
+priority: P1
+reference: "GSF-ARCH-acyclic-components | Biome suspicious/noImportCycles | madge --circular"
+description: "Trigger when adding component imports, gallery barrels, typography/icon helpers, or templates composing molecules in packages/react/vscode"
+globs: ["packages/react/vscode/src/components/**"]
+alwaysApply: false
+---
+
+# CIRCULAR-DEPS: Acyclic component import graph
+
+* **Priority:** `P1: Critical (Blocker)`
+* **Reference:** GSF architecture patterns · Biome `suspicious/noImportCycles` · `bun run deps:circular`
+* **Target stack:** `@screamform/react-vscode` — TypeScript, React 19, Biome 2, madge
+
+**Canonical path:** `docs/defaults/02-standards/sustainability/circular-deps.mdc`. Docs-only shard (no top-level `.cursor/rules` symlink).
+
+---
+
+## Requirement index
+
+| ID | Rule |
+|----|------|
+| [GSF-ARCH-acyclic-components](#gsf-arch-acyclic-components) | Component-folder import graph must be a DAG |
+| [GSF-ARCH-one-way-composition](#gsf-arch-one-way-composition) | Templates/organisms → molecules/atoms only |
+| [GSF-ARCH-lean-helper-imports](#gsf-arch-lean-helper-imports) | Helpers import tokens/entry/glyphs — never gallery barrels |
+| [GSF-ARCH-no-internal-root-barrel](#gsf-arch-no-internal-root-barrel) | Never import package root from inside `components/` |
+
+---
+
+## 1. Context and scope
+
+Applies to production sources under `packages/react/vscode/src/components/**` (stories/tests may compose freely for demos). Enforced by Biome `noImportCycles` (editor/PR) and `madge --circular` via `deps:circular` / `@sustainability` audit.
+
+---
+
+## 2. Core constraints
+
+#### GSF-ARCH-acyclic-components
+
+* **Enforce** a directed acyclic graph (DAG) across component folders — no Codicons ↔ Typography ↔ Seti style SCCs.
+* **Prioritize** splitting gallery concerns (Storybook injects icon samples) over cross-folder gallery imports.
+* **Verify** with `bun run deps:circular` (exit 0) and Biome `suspicious/noImportCycles: error` in `packages/react/vscode/biome.json`.
+
+#### GSF-ARCH-one-way-composition
+
+* **Allow** templates/organisms to import molecules/atoms (e.g. TemplatePanel → TitlePanel).
+* **Never** reverse: molecules must not import templates that compose them (foreshadow: NotebookTemplate → CodeCellNotebook / BottomCellToNotebook).
+
+#### GSF-ARCH-lean-helper-imports
+
+* **Import** `typographyClassName` from `@sf-vscode/components/Typography/Typography.tokens` (or publish `@screamform/react-vscode/typography-tokens`).
+* **Import** `CodiconName` types from `@sf-vscode/components/Codicons/Codicons.glyphs` (or lean `codicon-icon` entry types).
+* **Never** pull helpers from gallery barrels (`…/Typography`, `…/Codicons`, `…/Seti`) when only tokens/types are needed.
+
+#### GSF-ARCH-no-internal-root-barrel
+
+* **Never** import `@screamform/react-vscode` or `src/index.ts` from inside `components/` production code.
+* Storybook string snippets that show the public import path are OK.
+
+---
+
+## 3. Negative constraints (anti-patterns)
+
+* NEVER import `CodiconIcon` / `SetiIcon` into `Typography.tsx` for gallery samples — inject via story props.
+* DO NOT enable `noImportCycles` while a known folder SCC remains (fix the graph first).
+* NEVER weaken the prod madge exclude to hide cycles; exclude only `*.stories|*.test|*.spec`.
+
+---
+
+## 4. Concrete code examples
+
+### Incorrect (gallery barrel / cycle)
+
+```ts
+// Typography.tsx — creates Codicons ↔ Typography ↔ Seti folder SCC
+import { CodiconIcon } from '@sf-vscode/components/Codicons/CodiconIcon.entry';
+import { typographyClassName } from '@sf-vscode/components/Typography';
+
+// molecule — fat Codicons barrel for a type only
+import type { CodiconName } from '@sf-vscode/components/Codicons';
+```
+
+### Correct (acyclic + lean helpers)
+
+```ts
+// Typography.tsx — text gallery only; icons optional via props
+iconSamples?: { codicon?: ReactNode; seti?: ReactNode };
+
+// molecule
+import { typographyClassName } from '@sf-vscode/components/Typography/Typography.tokens';
+import type { CodiconName } from '@sf-vscode/components/Codicons/Codicons.glyphs';
+
+// host / Storybook
+import { typographyClassName } from '@screamform/react-vscode/typography-tokens';
+```
+
+### Enforcement commands
+
+```bash
+cd packages/react/vscode
+bun run deps:circular
+bunx biome check --write=false .
+```

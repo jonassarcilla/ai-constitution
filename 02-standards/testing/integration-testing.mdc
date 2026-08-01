@@ -1,0 +1,50 @@
+---
+id: TEST-IT-001
+priority: P1
+reference: "Integration testing — packages/react/vscode"
+description: "Trigger when writing Vitest integration tests across hooks, child components, or data flow with IT-* IDs"
+globs: ["packages/react/vscode/**/*.test.{ts,tsx}"]
+alwaysApply: false
+---
+
+**Shard of:** [`testing.mdc`](./testing.mdc). **Index:** [`README.mdc`](./README.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [TEST-IT-001](#test-it-001) | Scope |
+| [TEST-IT-002](#test-it-002) | ID and tagging |
+| [TEST-IT-003](#test-it-003) | PR checklist |
+
+---
+
+#### TEST-IT-001
+
+Integration tests live in the same `*.test.tsx` as unit tests, distinguished by `IT-*` IDs and `[@it]`.
+
+Cover cross-module interaction: hooks + component, parent + children, state propagation across sub-trees.
+
+**Tier 1+:** run via `bun run test:integration` (`vitest run -t '@it'`).
+
+---
+
+#### TEST-IT-002
+
+```ts
+describe('ActivityBar.hooks [@it]', () => {
+  it('IT-AB-1.2-01: useActivityBar throws outside provider [@it]', () => { ... });
+});
+```
+
+Use `renderHook`, multi-element renders, or composed children — still Vitest/happy-dom, not Playwright.
+
+`step()` optional (Tier 2+) for flows manual QA would replay step-by-step.
+
+---
+
+#### TEST-IT-003
+
+- [ ] `IT-*` ID and `[@it]` tag?
+- [ ] Tests interaction, not just a single prop snapshot?
+- [ ] Kept in `.test.tsx` (not `.spec.tsx`)?

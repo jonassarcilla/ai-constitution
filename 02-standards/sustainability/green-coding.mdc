@@ -1,0 +1,12 @@
+---
+id: SUSTAINABILITY-GREEN-CODING
+priority: P2
+reference: "green coding router"
+description: "Alias router to sustainability/README.mdc"
+globs: ["packages/**"]
+alwaysApply: false
+---
+
+# Green coding
+
+See [`README.mdc`](./README.mdc) (`SUSTAINABILITY-INDEX`).

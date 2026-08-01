@@ -1,0 +1,29 @@
+---
+id: MASTG-INDEX
+priority: P2
+reference: "OWASP MASTG"
+description: "Trigger when citing OWASP MASTG mobile test procedures (dormant until packages/react/native exists)"
+globs: ["packages/react/native/**", "apps/mobile/**"]
+alwaysApply: false
+---
+
+# MASTG-INDEX: OWASP Mobile Application Security Testing Guide
+
+**Source:** [OWASP MASTG](https://mas.owasp.org/MASTG/). **Status:** **Dormant** — expand when `packages/react/native/` ships.
+
+**Pairs with:** [MASVS](../owasp-masvs/README.mdc) (what to verify) · [MASTG tests on mas.owasp.org](https://mas.owasp.org/MASTG/tests/)
+
+## Chapter index (stubs)
+
+| ID | Topic | MASVS chapter | File |
+|----|-------|---------------|------|
+| `MASTG-T01-001` | Storage testing | M01 | [`T01-storage-testing.mdc`](./T01-storage-testing.mdc) |
+| `MASTG-T04-001` | Platform interaction | M04 | [`T04-platform-testing.mdc`](./T04-platform-testing.mdc) |
+| `MASTG-T07-001` | Code quality | M07 | [`T07-code-quality-testing.mdc`](./T07-code-quality-testing.mdc) |
+| `MASTG-T08-001` | Privacy | M08 | [`T08-privacy-testing.mdc`](./T08-privacy-testing.mdc) |
+
+## Composer usage
+
+```text
+When RN package exists — map storage test to @docs/defaults/02-standards/security/owasp-mastg/T01-storage-testing.mdc (MASTG-TEST-0001).
+```

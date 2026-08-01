@@ -1,0 +1,179 @@
+---
+id: TS-ESLINT-001
+priority: P2
+reference: typescript-eslint | DeepSource JS-*
+description: Trigger when triaging DeepSource ESLint findings, eslint.config, or Biome vs ESLint parity
+alwaysApply: false
+---
+
+**Shard:** [`README.mdc`](./README.mdc). **Catalog:** [`../typescript-deepsource-catalog.mdc`](../typescript-deepsource-catalog.mdc). **Biome map:** [`../biome-deepsource-mapping.mdc`](../biome-deepsource-mapping.mdc).
+
+
+## DeepSource alignment
+
+#### TS-004
+
+
+- **Committed ESLint graph:** **`eslint.config.mjs`** (or equivalent) plus **`package.json`** devDependencies on **`eslint`**, **`typescript`**, and **`typescript-eslint`**. DeepSource runs ESLint against that setup—avoid rules that depend on undeclared globals or binaries not available in CI.
+- **Biome vs ESLint:** daily development uses **Biome**; **DeepSource** still judges **ESLint**. Keep ESLint config and versions reviewed whenever DeepSource starts flagging new classes of issues.
+- **Typed ESLint rules:** if **`strictTypeChecked`** / **`stylisticTypeChecked`** are enabled, set **`parserOptions`** (`projectService` or `project`) and TSConfig **`include`** so DeepSource’s type-aware rules match how you structure packages—see [Typed linting troubleshooting](https://typescript-eslint.io/troubleshooting/typed-linting).
+- **Optional CI ESLint:** add a workflow step running **`npx eslint .`** if you want failures earlier than DeepSource; otherwise rely on DeepSource plus spot-checks.
+
+Repository-specific DeepSource settings (e.g. `.deepsource.toml`) should point at this repo’s **ESLint** entry, not Biome.
+
+---
+
+## DeepSource JavaScript issue codes and ESLint rules
+
+#### TS-005
+
+
+DeepSource assigns stable **issue codes** in its [JavaScript analyzer directory](https://deepsource.com/directory/javascript). They appear in PRs and dashboards with ids like **`JS-0323`**, **`JS-C1001`**, **`JS-S1009`**, etc. When the analyzer is backed by **ESLint**, the underlying finding usually maps to a concrete **ESLint rule id**—but **not every DeepSource code is `@typescript-eslint`** (import/style plugins, React, Vue, security analyzers, and DeepSource’s own checks also contribute).
+
+### Complete DeepSource JavaScript issue list
+
+The **single maintained catalog** (titles + links for all **659** codes) is in **[`typescript-deepsource-catalog.mdc`](../typescript-deepsource-catalog.mdc)** (`TS-DS-CATALOG`). Regenerate that file when DeepSource adds or renames catalog entries.
+
+**Online lookup:** `https://deepsource.com/directory/javascript/issues/<CODE>` or browse the [live directory](https://deepsource.com/directory/javascript). Issue pages describe each anti-pattern. PR findings should include the **ESLint rule id** when DeepSource maps the issue to ESLint (Biome uses different rule ids locally).
+
+The **tables below** stay a **small `@typescript-eslint`–focused** mapping for day-to-day fixes—they are **not** the full catalog.
+
+### Issue code families (prefix cheat sheet)
+
+DeepSource uses **letter groups** in addition to plain numeric **`JS-####`** codes. Prefixes are **informal** (DeepSource does not always publish a single official legend); treat them as navigation hints:
+
+| Prefix pattern | Typical focus (examples) |
+|----------------|--------------------------|
+| **`JS-####`** (digits only) | Broad catalog: correctness, TS/React patterns, many ESLint-backed rules ([JS-0323](https://deepsource.com/directory/javascript/issues/JS-0323), [JS-0328](https://deepsource.com/directory/javascript/issues/JS-0328)). |
+| **`JS-C####`** | Complexity / consistency / style smells ([JS-C1001](https://deepsource.com/directory/javascript/issues/JS-C1001) complex imports, [JS-C1003](https://deepsource.com/directory/javascript/issues/JS-C1003) wildcard imports, [JS-C1002](https://deepsource.com/directory/javascript/issues/JS-C1002) short names). Often ties to `import` plugins or complexity-related ESLint rules—confirm on the finding. |
+| **`JS-S####`** | Security ([JS-S1021](https://deepsource.com/directory/javascript/issues/JS-S1021) hardcoded credentials, TLS/headers, injection classes). |
+| **`JS-A####`** | Audit / security-sensitive review patterns ([JS-A1009](https://deepsource.com/directory/javascript/issues/JS-A1009) SQL injection audit, etc.). |
+| **`JS-D####`** | Deployment / server / Node-style patterns (misconfig, unsafe APIs, cookies—examples in directory). |
+| **`JS-W####`** | Warnings / framework or meta rules (e.g. Next/Nuxt guidance such as [JS-W1011](https://deepsource.com/directory/javascript/issues/JS-W1011) in the catalog). |
+| **`JS-R####`** | Redundancy / refactor smells ([JS-R1000](https://deepsource.com/directory/javascript/issues/JS-R1000) duplicate import path, [JS-R1005](https://deepsource.com/directory/javascript/issues/JS-R1005) complexity threshold). |
+| **`JS-E####`** | Ecosystem-specific checks (e.g. Next.js–oriented issues like [JS-E1002](https://deepsource.com/directory/javascript/issues/JS-E1002) in the directory). |
+| **`JS-T####`** | Type-system edge cases ([JS-T1000](https://deepsource.com/directory/javascript/issues/JS-T1000), [JS-T1001](https://deepsource.com/directory/javascript/issues/JS-T1001)). |
+| **`JS-V####`** | Often Vue-specific rules in the catalog. |
+| **`JS-P####`**, **`JS-B####`**, … | Framework or product-specific buckets in the directory (Polyfill/Ember-style ids appear in the same listing). |
+
+**How to use the mappings below**
+
+- **Locally:** fix with **Biome** where the same intent exists; otherwise use **`npx eslint`** against the committed config when you need to match DeepSource’s ESLint rule ids.
+- **On PRs:** use the **ESLint rule id** from the DeepSource finding (and this table for `@typescript-eslint` codes) — Biome rule names will differ.
+- Letter-prefixed codes (**`JS-C####`**, **`JS-S####`**, …) appear in the **full catalog**; the short table here only highlights **`@typescript-eslint`** mappings.
+
+### TypeScript-focused mappings (`@typescript-eslint` subset)
+
+These are the codes most relevant to **typescript-eslint**–heavy code; wording follows DeepSource’s titles. Rule names match [`typescript-eslint` rules](https://typescript-eslint.io/rules) unless noted.
+
+| DeepSource ID | Summary (from DeepSource) | ESLint rule (fix locally) |
+|---------------|---------------------------|---------------------------|
+| [JS-0323](https://deepsource.com/directory/javascript/issues/JS-0323) | Detected usage of the `any` type | `@typescript-eslint/no-explicit-any` |
+| [JS-0324](https://deepsource.com/directory/javascript/issues/JS-0324) | Unnecessary non-null assertion | `@typescript-eslint/no-extra-non-null-assertion` |
+| [JS-0328](https://deepsource.com/directory/javascript/issues/JS-0328) | Found unhandled promise | `@typescript-eslint/no-floating-promises` (requires typed linting) |
+| [JS-0329](https://deepsource.com/directory/javascript/issues/JS-0329) | Found `for-in` loop iterating over an array | `@typescript-eslint/no-for-in-array` |
+| [JS-0295](https://deepsource.com/directory/javascript/issues/JS-0295) | Found `// @ts-` comments | `@typescript-eslint/ban-ts-comment` |
+| [JS-0372](https://deepsource.com/directory/javascript/issues/JS-0372) | Use `// @ts-expect-error` over `// @ts-ignore` | `@typescript-eslint/prefer-ts-expect-error` |
+| [JS-0349](https://deepsource.com/directory/javascript/issues/JS-0349) | Unnecessary type assertion of an expression | `@typescript-eslint/no-unnecessary-type-assertion` |
+| [JS-0338](https://deepsource.com/directory/javascript/issues/JS-0338) | Non-null assertion after optional chain | `@typescript-eslint/no-non-null-asserted-optional-chain` |
+| [JS-0339](https://deepsource.com/directory/javascript/issues/JS-0339) | Found non-null assertions (`!`) | `@typescript-eslint/no-non-null-assertion` |
+| [JS-0318](https://deepsource.com/directory/javascript/issues/JS-0318) | Non-null assertion in confusing locations | `@typescript-eslint/no-confusing-non-null-assertion` |
+| [JS-0322](https://deepsource.com/directory/javascript/issues/JS-0322) | Declaration of empty interfaces | `@typescript-eslint/no-empty-interface` |
+| [JS-0356](https://deepsource.com/directory/javascript/issues/JS-0356) | Unused variables in TypeScript code | `@typescript-eslint/no-unused-vars` |
+| [JS-0355](https://deepsource.com/directory/javascript/issues/JS-0355) | Unused variables and arguments | `@typescript-eslint/no-unused-vars` (with `args` options) |
+| [JS-0354](https://deepsource.com/directory/javascript/issues/JS-0354) | Unused expressions in TypeScript code | `@typescript-eslint/no-unused-expressions` |
+| [JS-0327](https://deepsource.com/directory/javascript/issues/JS-0327) | Classes used only as namespaces | `@typescript-eslint/no-extraneous-class` |
+| [JS-0330](https://deepsource.com/directory/javascript/issues/JS-0330) | `eval()`-like methods | `@typescript-eslint/no-implied-eval` / `@typescript-eslint/no-eval` (context-dependent) |
+| [JS-0346](https://deepsource.com/directory/javascript/issues/JS-0346) | Conditionals always truthy/falsy | `@typescript-eslint/no-unnecessary-condition` (typed) |
+
+### Example: `JS-C` codes (not in the table above)
+
+| DeepSource ID | Summary | Notes |
+|---------------|---------|--------|
+| [JS-C1001](https://deepsource.com/directory/javascript/issues/JS-C1001) | Found unnecessarily complex import statement | Often overlaps with **import/style** lint in ESLint plugins or Biome import rules—not `@typescript-eslint/*`. Align **`eslint.config.*`** with DeepSource; tune Biome separately. |
+
+**Maintenance:** Refresh **[`typescript-deepsource-catalog.mdc`](../typescript-deepsource-catalog.mdc)** from the directory when labels change. The table above is **curated for `@typescript-eslint` triage** only.
+
+---
+## ESLint for DeepSource (parity)
+
+#### TS-009
+
+
+### Flat config
+
+Use ESLint’s **flat config** (`eslint.config.mjs` or `eslint.config.js` with `"type": "module"`). Start from the documented pattern:
+
+1. **`@eslint/js`** → `js.configs.recommended`
+2. **`typescript-eslint`** → extend shared configs from [`typescript-eslint` configs](https://typescript-eslint.io/users/configs)
+
+### Required config layers for this repo
+
+Follow [Shared configs](https://typescript-eslint.io/users/configs): **`strict`** already extends **`recommended`**; **`strictTypeChecked`** adds the type-aware counterparts of those rules. Do **not** stack `recommended` and `strict` together (redundant).
+
+| Layer | Config | Purpose |
+|--------|--------|---------|
+| JS baseline | `js.configs.recommended` | Core ESLint recommendations. |
+| TS correctness | `tseslint.configs.strict` | Opinionated bug-finding rules from `@typescript-eslint/eslint-plugin` (includes recommended-level coverage). |
+| TS consistency | `tseslint.configs.stylistic` | Stylistic rules (pair with formatter; resolve conflicts in favor of Prettier where applicable). |
+| Type-aware strict + stylistic | `tseslint.configs.strictTypeChecked` and `tseslint.configs.stylisticTypeChecked` | Same presets as above, plus rules that need the TypeScript program — **required** for this repo. |
+
+**Minimum bar:** `js.configs.recommended` + **`strict`** + **`stylistic`** + **`strictTypeChecked`** + **`stylisticTypeChecked`** + parser options for typed linting (see below).
+
+Typed rules **require** [Linting with type information](https://typescript-eslint.io/getting-started/typed-linting): set `languageOptions.parserOptions` (prefer **`projectService: true`**; otherwise **`project`** / explicit TSConfig paths as documented). If ESLint reports that a file is not included in any TSConfig, fix `include` / references per the [TSConfig inclusion FAQ](https://typescript-eslint.io/troubleshooting/typed-linting#i-get-errors-telling-me-eslint-was-configured-to-run--however-that-tsconfig-does-not--none-of-those-tsconfigs-include-this-file).
+
+### Example shape (illustrative)
+
+Matches the pattern in the official [typed linting](https://typescript-eslint.io/getting-started/typed-linting) guide; adjust `files` / `ignores` and monorepo layout as needed:
+
+```js
+// eslint.config.mjs — illustrative
+import js from '@eslint/js';
+import { defineConfig } from 'eslint/config';
+import tseslint from 'typescript-eslint';
+
+export default defineConfig(
+  js.configs.recommended,
+  tseslint.configs.strict,
+  tseslint.configs.stylistic,
+  tseslint.configs.strictTypeChecked,
+  tseslint.configs.stylisticTypeChecked,
+  {
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+);
+```
+
+**Alternative entrypoint:** projects may start from **`recommended`** + **`recommendedTypeChecked`** first, then migrate to **`strict`** + **`strictTypeChecked`** when ready — see [Shared configs](https://typescript-eslint.io/users/configs).
+
+If `projectService` is not viable, use the **`project`** option described under [Parser options](https://typescript-eslint.io/packages/parser). Monorepos often use multiple config objects with `files` globs and per-package `parserOptions`.
+
+---
+## Practices aligned with the DeepSource catalog
+
+#### TS-012
+
+
+### Habits that prevent common catalog issues
+
+Derived from catalog titles below (habits summary, not every rule):
+
+- **Hygiene:** no **`debugger`**; no duplicate keys, case labels, or function parameters; avoid empty blocks unless intentionally no-op with a short comment.
+- **Regex:** valid patterns; no empty character classes; avoid foot-guns in `RegExp` constructors.
+- **Control flow:** real returns on all paths where required; no unintended fallthrough in `switch`; no control flow in `finally` that masks errors.
+- **Modules:** never assign to imports; no confusing re-exports; simplify overly complex import paths when the catalog flags them.
+- **Async:** await or explicitly void/`catch` promises; use proper `async`/`await` patterns (no async executor footguns).
+- **Security-related ids (`JS-S*`, `JS-A*`, `JS-D*`):** treat as blocking until reviewed — credentials, headers, injection, unsafe deserialization, child_process, TLS, etc.
+
+### Style (concise)
+
+- **Types:** avoid `any`; use `import type` / `export type` with **`verbatimModuleSyntax`** as configured.
+- **Naming:** PascalCase for types/classes, camelCase for values; avoid misleading names that duplicate globals.
+- **React (when applicable):** hooks rules, modern function components; do not ship patterns flagged for deprecated or unsafe React APIs in the catalog.
+
+---

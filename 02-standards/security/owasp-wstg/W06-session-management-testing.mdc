@@ -1,0 +1,212 @@
+---
+id: WSTG-W06-SESS-001
+priority: P2
+reference: "OWASP WSTG v4.2 | WSTG-SESS Session Management Testing"
+description: "Trigger when testing sessions, cookies, logout, and session fixation"
+globs: ["apps/**/src/**"]
+alwaysApply: false
+---
+
+# WSTG-W06-SESS-001: Session Management Testing
+
+**Canonical path:** `docs/defaults/02-standards/security/owasp-wstg/W06-session-management-testing.mdc`. **Index:** [README.mdc](./README.mdc). Test IDs use `WSTG-v42-{CATEGORY}-{NN}` per [OWASP WSTG referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
+
+---
+
+## 1. Context and scope
+
+Applies to **WSTG WSTG-SESS** (Session Management Testing) when mapping pen-test or automated security checks to the upstream standard.
+
+**Default priority:** P2. **Default scope:** `host-app` — pin [deployment-surface.mdc](../deployment-surface.mdc) when unsure (mobile browser uses WSTG, not MASVS).
+
+**ASVS cross-ref:** V7 (session management).
+
+## Requirement index
+
+Cite in prompts: `@docs/defaults/02-standards/security/owasp-wstg/W06-session-management-testing.mdc` + `WSTG-v42-INPV-01`, or the file-level YAML `id`.
+
+| ID | Default scope | Summary |
+|----|------------------|---------|
+| [WSTG-v42-SESS-01](#wstg-v42-sess-01) | host-app | Testing for Session Management Schema |
+| [WSTG-v42-SESS-02](#wstg-v42-sess-02) | host-app | Testing for Cookies Attributes |
+| [WSTG-v42-SESS-03](#wstg-v42-sess-03) | host-app | Testing for Session Fixation |
+| [WSTG-v42-SESS-04](#wstg-v42-sess-04) | host-app | Testing for Exposed Session Variables |
+| [WSTG-v42-SESS-05](#wstg-v42-sess-05) | host-app | Testing for Cross Site Request Forgery |
+| [WSTG-v42-SESS-06](#wstg-v42-sess-06) | host-app | Testing for Logout Functionality |
+| [WSTG-v42-SESS-07](#wstg-v42-sess-07) | host-app | Testing Session Timeout |
+| [WSTG-v42-SESS-08](#wstg-v42-sess-08) | host-app | Testing for Session Puzzling |
+| [WSTG-v42-SESS-09](#wstg-v42-sess-09) | host-app | Testing for Session Hijacking |
+| [WSTG-v42-SESS-10](#wstg-v42-sess-10) | host-app | Testing JSON Web Tokens |
+| [WSTG-v42-SESS-11](#wstg-v42-sess-11) | host-app | Testing for Concurrent Sessions |
+
+---
+## 2. Test scenarios
+
+#### WSTG-v42-SESS-01
+
+**WSTG:** `WSTG-SESS-01` · **Default scope:** host-app · **ASVS:** V7 (session management)
+
+**Test:** Testing for Session Management Schema
+
+**Objectives:**
+
+- Gather session tokens, for the same user and for different users where possible.
+- Analyze and ensure that enough randomness exists to stop session forging attacks.
+- Modify cookies that are not signed and contain information that can be manipulated.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/01-Testing_for_Session_Management_Schema
+
+---
+
+#### WSTG-v42-SESS-02
+
+**WSTG:** `WSTG-SESS-02` · **Default scope:** host-app · **ASVS:** V7 (session management)
+
+**Test:** Testing for Cookies Attributes
+
+**Objectives:**
+
+Ensure that the proper security configuration is set for cookies.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/02-Testing_for_Cookies_Attributes
+
+---
+
+#### WSTG-v42-SESS-03
+
+**WSTG:** `WSTG-SESS-03` · **Default scope:** host-app · **ASVS:** V7 (session management)
+
+**Test:** Testing for Session Fixation
+
+**Objectives:**
+
+- Analyze the authentication mechanism and its flow.
+- Force cookies and assess the impact.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/03-Testing_for_Session_Fixation
+
+---
+
+#### WSTG-v42-SESS-04
+
+**WSTG:** `WSTG-SESS-04` · **Default scope:** host-app · **ASVS:** V7 (session management)
+
+**Test:** Testing for Exposed Session Variables
+
+**Objectives:**
+
+- Ensure that proper encryption is implemented.
+- Review the caching configuration.
+- Assess the channel and methods' security.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/04-Testing_for_Exposed_Session_Variables
+
+---
+
+#### WSTG-v42-SESS-05
+
+**WSTG:** `WSTG-SESS-05` · **Default scope:** host-app · **ASVS:** V7 (session management)
+
+**Test:** Testing for Cross Site Request Forgery
+
+**Objectives:**
+
+Determine whether it is possible to initiate requests on a user's behalf that are not initiated by the user.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/05-Testing_for_Cross_Site_Request_Forgery
+
+---
+
+#### WSTG-v42-SESS-06
+
+**WSTG:** `WSTG-SESS-06` · **Default scope:** host-app · **ASVS:** V7 (session management)
+
+**Test:** Testing for Logout Functionality
+
+**Objectives:**
+
+- Assess the logout UI.
+- Analyze the session timeout and if the session is properly killed after logout.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/06-Testing_for_Logout_Functionality
+
+---
+
+#### WSTG-v42-SESS-07
+
+**WSTG:** `WSTG-SESS-07` · **Default scope:** host-app · **ASVS:** V7 (session management)
+
+**Test:** Testing Session Timeout
+
+**Objectives:**
+
+Validate that a hard session timeout exists.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/07-Testing_Session_Timeout
+
+---
+
+#### WSTG-v42-SESS-08
+
+**WSTG:** `WSTG-SESS-08` · **Default scope:** host-app · **ASVS:** V7 (session management)
+
+**Test:** Testing for Session Puzzling
+
+**Objectives:**
+
+- Identify all session variables.
+- Break the logical flow of session generation.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/08-Testing_for_Session_Puzzling
+
+---
+
+#### WSTG-v42-SESS-09
+
+**WSTG:** `WSTG-SESS-09` · **Default scope:** host-app · **ASVS:** V7 (session management)
+
+**Test:** Testing for Session Hijacking
+
+**Objectives:**
+
+- Identify vulnerable session cookies.
+- Hijack vulnerable cookies and assess the risk level.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/09-Testing_for_Session_Hijacking
+
+---
+
+#### WSTG-v42-SESS-10
+
+**WSTG:** `WSTG-SESS-10` · **Default scope:** host-app · **ASVS:** V7 (session management)
+
+**Test:** Testing JSON Web Tokens
+
+**Objectives:**
+
+- Determine whether the JWTs expose sensitive information.
+- Determine whether the JWTs can be tampered with or modified.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/10-Testing_JSON_Web_Tokens
+
+---
+
+#### WSTG-v42-SESS-11
+
+**WSTG:** `WSTG-SESS-11` · **Default scope:** host-app · **ASVS:** V7 (session management)
+
+**Test:** Testing for Concurrent Sessions
+
+**Objectives:**
+
+Evaluate the application's session management by assessing the handling of multiple active sessions for a single user account.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/06-Session_Management_Testing/11-Testing_for_Concurrent_Sessions
+
+---
+
+## 3. Related
+
+- [WSTG index](./README.mdc)
+- [Deployment surface](../deployment-surface.mdc)
+- [OWASP Web Security Testing Guide v4.2](https://owasp.org/www-project-web-security-testing-guide/)

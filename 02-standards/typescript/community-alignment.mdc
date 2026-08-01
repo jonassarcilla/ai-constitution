@@ -1,0 +1,46 @@
+---
+id: TS-COMMUNITY-001
+priority: P3
+reference: typescript-best-practices
+description: Trigger when aligning with community TypeScript checklist beyond linter-enforced rules
+alwaysApply: false
+---
+
+**Shard:** [`README.mdc`](./README.mdc).
+
+
+## Community alignment ([typescript-best-practices](https://github.com/andredesousa/typescript-best-practices))
+
+#### TS-008
+
+
+[Andre de Sousa’s checklist](https://github.com/andredesousa/typescript-best-practices) distills common TypeScript/JavaScript guidance from documentation, books, and practice. Much of it is **already enforced** here via **`tsc`**, **Biome**, and **typescript-eslint** (see [`compiler.mdc`](./compiler.mdc), [`authoring.mdc`](./authoring.mdc), [`eslint-deepsource.mdc`](./eslint-deepsource.mdc)). The bullets below capture **additional intent** that linters only partially cover—use them in design and review, and prefer **measurable** rules in tooling when they duplicate human judgment.
+
+| Theme | Adopt in the host project | Where it is covered |
+|--------|---------------------|---------------------|
+| **Strict compiler posture** | Treat `strict` as mandatory; root **`tsconfig.json`** enables **`noImplicitReturns`**, **`forceConsistentCasingInFileNames`**, **`noUnusedLocals`**, **`noUnusedParameters`**, **`noUncheckedIndexedAccess`**, **`noImplicitOverride`**, and **`noFallthroughCasesInSwitch`**—unused code and unsafe index access should fail **`tsc`**, not slip into **`main`**. | **Compiler options (baseline)**; root **`tsconfig.json`** |
+| **No escape hatch types** | Prefer **`unknown`** at boundaries, explicit narrowing, and literal **`union`** types for fixed string sets instead of plain **`string`** when the domain is closed. | **Authoring rules**; **`@typescript-eslint/no-explicit-any`** |
+| **Closed sets / enums** | Prefer **string literal unions** or **`as const` objects**; **no new standard `enum`** (runtime bloat, weak numeric enums). See **Enums and closed sets (enforce)**. | **Authoring rules**; **`bundle-size.mdc`** for publish surfaces |
+| **Utility types** | Use **`Readonly`**, **`Partial`**, **`Pick`**, **`Omit`**, **`Record`**, etc. at API edges; split large types only when it matches the domain (avoid gratuitous fragmentation that hurts navigation). | Types beside public surfaces |
+| **Equality and syntax** | Prefer **`===` / `!==`**; avoid **`==` / `!=`**. Always brace **`if`/`else`** bodies; do not rely on ASI for multi-line control flow. | Biome / ESLint; DeepSource [JS-0050](https://deepsource.com/directory/javascript/issues/JS-0050) |
+| **Constructors vs literals** | Prefer object/array literals and **`RegExp` literals** over **`new Object`**, **`new Array`**, boxed primitives, and **`new Function`**. | Aligns with strict style and security hygiene |
+| **Globals and side effects** | Avoid polluting **`globalThis`**; centralize I/O and mutation at composition boundaries; prefer **pure** core logic where feasible. | **`clean-code.mdc`**; **Result pattern** for expected failures |
+| **Function shape** | Keep functions **small**, **low nesting**, and **few parameters**; replace boolean “mode” parameters with separate functions or options objects; group related arguments into a single object when arity grows. | **`clean-code.mdc`** |
+| **Comments** | Prefer names and structure over noise; no commented-out blocks; explain **why** when the approach is non-obvious. | **`clean-code.mdc`** |
+| **Iteration** | Prefer **`for…of`** or small **`map`/`filter`/`reduce`** pipelines for clarity; reserve micro-optimized **`for`** loops for **measured** hot paths (the upstream doc’s performance notes are situational). | Team judgment + profiling |
+| **Untrusted data** | Validate and parse at system edges; use **`Result`** (or similar) instead of assuming happy paths from network, DOM, or config. | **Result pattern**; host validation |
+| **Defaults, spread, strings** | Use **default parameters**; prefer **destructuring** and **spread** for shallow copies; use **template literals** instead of long concatenation. | Biome style; DeepSource [JS-0246](https://deepsource.com/directory/javascript/issues/JS-0246) |
+| **`switch` exhaustiveness** | Prefer **`never`** exhaustiveness checks or **`default`** branches that either handle fall-through or **`assertNever`**-style reporting—especially when the discriminant is a string union. | Typed `switch` ([JS-0383](https://deepsource.com/directory/javascript/issues/JS-0383)) |
+| **Boolean names** | Prefix predicates with **`is`** / **`has`** (or domain verbs) so call sites read as prose. | Naming in **`clean-code.mdc`** |
+| **Declarations** | Keep **`const`/`let`** bindings **near use** with minimal temporal dead zones; initialize when the initial value is known—avoid leaving **`let`** in ambiguous half-states. | Biome / ESLint unused rules |
+| **Errors and async** | **`throw`** instances of **`Error`** (or subclasses), not arbitrary values; **`await`** promises and surface failures; prefer **`async`/`await`** over callback pyramids. | **Result pattern** for expected errors; [JS-0328](https://deepsource.com/directory/javascript/issues/JS-0328) |
+| **Language foot-guns** | No **`eval`**, **`with`**, string arguments to **`setTimeout`/`setInterval`**, mutating built-in prototypes, or “clever” reflection that hides types. | Security-leaning DeepSource families |
+| **Platform assumptions** | Prefer **standards** and feature detection in browser code; keep browser-specific hacks out of **`@screamform/core`**. Host apps own polyfills and compatibility matrices. | Package boundaries |
+| **DOM and UI** | Batch reads/writes, avoid layout thrashing, and keep **`@screamform/react`** surfaces predictable—performance work belongs in **host** bundles (lazy routes, workers, compression) with Lighthouse-style audits when shipping web apps. | Apps under **`apps/*`**, Storybook, host CI |
+| **Imports** | Remove unused imports/symbols; keep import groups **sorted** per formatter/linter—do not fight Biome’s import organization. | Biome; [JS-R1000](https://deepsource.com/directory/javascript/issues/JS-R1000) |
+| **Modularity** | One responsibility per module; extract shared helpers instead of copy-paste; lazy-load heavy optional features in **applications**, not in published library critical paths unless API design demands it. | Monorepo packages |
+| **Type perf & DX** | Shallow generics, **`interface`** extension, **`satisfies`**, branded ids at boundaries, **`Map`/`Set`** in hot paths. | **Type performance, runtime optimization, and developer experience** |
+
+**Testing:** the upstream guide stresses tests for every feature—this repo expects **Vitest** (or the package’s chosen runner) to cover new behavior; see **Vitest coverage** above for what to exclude from coverage math.
+
+---

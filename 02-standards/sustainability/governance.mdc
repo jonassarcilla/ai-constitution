@@ -1,0 +1,75 @@
+---
+id: SUSTAINABILITY-GOV
+priority: P2
+reference: "Sustainability PR checklist and Green Readiness score"
+description: "When to add @sustainability tests and how Green Readiness is computed"
+globs: ["packages/react/**"]
+alwaysApply: false
+---
+
+# Sustainability governance
+
+## When to add sustainability files
+
+Add `{Component}.sustainability.test.tsx` + `{Component}.sustainability.mdx` when a PR touches:
+
+- Public `exports` or `.entry.ts` files (`BUNDLE-008`)
+- New dependencies on a vscode component (`BUNDLE-002`)
+- Render/subscription boundaries (`REACT-GR-003`)
+
+Skip presentational-only atoms with no measurable rule (Typography, Colors) until a rule applies.
+
+## Green Readiness score
+
+**Proxy index** — not ISO 21031 SCI. Regenerate:
+
+```bash
+cd packages/react/vscode
+bun run test:audit-sustainability
+bun run sustainability:score
+```
+
+### Pillar weights (default)
+
+| Pillar | Weight | Source |
+|--------|--------|--------|
+| Audit | 40% | `*.sustainability.test.results.json` pass rate |
+| Bundle | 30% | Monorepo `scripts/bundle-size/goals.json` advisory check |
+| Patterns | 30% | Applicable GSF/BUNDLE IDs with passing automated tests |
+
+### Pattern scope (honest measurement)
+
+**Package score** uses the full catalog (union across all `@sustainability` tests):
+
+- `GSF-DEV-no-heavy-deps`, `GSF-ARCH-lean-entry`, `GSF-ARCH-subpath-exports`, `GSF-ARCH-acyclic-components`, `BUNDLE-008-sideEffects`, `BUNDLE-009-exports`
+
+**Component score** uses only patterns that apply to that component (see [`sustainability-score-config.mjs`](../../../packages/react/vscode/scripts/sustainability-score-config.mjs)):
+
+| Component | Applicable pattern IDs |
+|-----------|------------------------|
+| Button | `GSF-DEV-no-heavy-deps` |
+| Codicons, Seti | `GSF-ARCH-lean-entry` |
+| VscodeShell | `GSF-ARCH-subpath-exports` |
+| Global (package tests) | `BUNDLE-008-sideEffects`, `BUNDLE-009-exports`, `GSF-ARCH-subpath-exports`, `GSF-ARCH-acyclic-components` |
+
+Component weights: Audit **55%**, Patterns **45%** (bundle excluded). Do not duplicate Global/Codicons tests on atoms just to raise component scores.
+
+### Tier thresholds
+
+| Grade | Score | Tier |
+|-------|-------|------|
+| A | > 85% | Highly Compliant |
+| B | 65–85% | Partially Compliant |
+| C | 50–65% | Needs Attention |
+| D | 35–50% | Low |
+| F | < 35% | Critical |
+
+## CI policy
+
+- `test:audit-sustainability` — required in vscode-test-catalog workflow
+- `bun run bundle:size` — optional advisory step (`continue-on-error: true`) on PRs touching `packages/react/**`
+- `build:analyze` (`SF_BUNDLE_ANALYZE=1`) — documented for local investigation; not blocking
+
+## Bundle regression
+
+Follow spirit of [`REACT-011`](../reactjs/performance-budgets.mdc): discuss regressions in PR; do not block CI on bundle:size until team opts in.

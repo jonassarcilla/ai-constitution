@@ -1,0 +1,41 @@
+---
+id: SECURITY-INDEX
+priority: P1
+reference: "the host project security standards"
+description: "Entry point for OWASP ASVS, WSTG, and dormant MASVS/MASTG security standards"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+# Security standards
+
+**Deployment surface:** [deployment-surface.mdc](./deployment-surface.mdc) (`SECURITY-SURFACE-001`) — web/mobile browser vs native vs WebView.
+
+## Host deploy readiness
+
+Pin [host-deploy-security.mdc](./host-deploy-security.mdc) (`SECURITY-HOST-DEPLOY-001`) first, then the leaf that matches the task. **CDK/CloudFront security headers** (HSTS, CSP, frame, nosniff, referrer, permissions) are the SiPHON-class fix — see [csp-edge-cdk.mdc](./csp-edge-cdk.mdc).
+
+| Rule | ID | Role |
+|------|-----|------|
+| [host-deploy-security.mdc](./host-deploy-security.mdc) | `SECURITY-HOST-DEPLOY-001` | Principles, taxonomy, pipeline |
+| [dependency-governance.mdc](./dependency-governance.mdc) | `SECURITY-DEPS-001` | Lockfile, audit, overrides, install scripts |
+| [integrity-checking.mdc](./integrity-checking.mdc) | `SECURITY-INTEGRITY-001` | Lockfile vs SRI; webhook HMAC |
+| [csp-edge-cdk.mdc](./csp-edge-cdk.mdc) | `SECURITY-CSP-EDGE-001` | CloudFront headers + CSP via CDK |
+| [jscrambler-apps.mdc](./jscrambler-apps.mdc) | `SECURITY-JSCRAMBLER-001` | Production-only `apps/*` obfuscation |
+
+## Framework index
+
+| Framework | Status | Index | Router | Regenerate |
+|-----------|--------|-------|--------|------------|
+| **OWASP ASVS v5.0.0** | Active | [owasp-asvs/README.mdc](./owasp-asvs/README.mdc) (`ASVS-INDEX`) | [owasp-asvs.mdc](../owasp-asvs.mdc) | `bun run sync:asvs-mdc` |
+| **OWASP WSTG v4.2** | Active | [owasp-wstg/README.mdc](./owasp-wstg/README.mdc) (`WSTG-INDEX`) | [owasp-wstg.mdc](../owasp-wstg.mdc) | `bun run sync:wstg-mdc` |
+| **OWASP MASVS v2** | Dormant | [owasp-masvs/README.mdc](./owasp-masvs/README.mdc) (`MASVS-INDEX`) | [owasp-masvs.mdc](../owasp-masvs.mdc) | Manual until RN package |
+| **OWASP MASTG** | Dormant | [owasp-mastg/README.mdc](./owasp-mastg/README.mdc) (`MASTG-INDEX`) | [owasp-mastg.mdc](../owasp-mastg.mdc) | Manual until RN package |
+
+## Layering
+
+- **ASVS** — verification requirements (`v5.0.0-V*`)
+- **WSTG** — web test procedures (`WSTG-v42-*`)
+- **MASVS / MASTG** — native mobile only (`packages/react/native/**`, `apps/mobile/**`)
+
+**Never pin MASVS on web-only packages.** Mobile browser = ASVS + WSTG.

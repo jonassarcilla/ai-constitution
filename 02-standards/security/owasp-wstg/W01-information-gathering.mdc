@@ -1,0 +1,194 @@
+---
+id: WSTG-W01-INFO-001
+priority: P3
+reference: "OWASP WSTG v4.2 | WSTG-INFO Information Gathering"
+description: "Trigger when mapping recon / information-gathering tests for deployed host apps"
+globs: ["apps/**/src/**"]
+alwaysApply: false
+---
+
+# WSTG-W01-INFO-001: Information Gathering
+
+**Canonical path:** `docs/defaults/02-standards/security/owasp-wstg/W01-information-gathering.mdc`. **Index:** [README.mdc](./README.mdc). Test IDs use `WSTG-v42-{CATEGORY}-{NN}` per [OWASP WSTG referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
+
+---
+
+## 1. Context and scope
+
+Applies to **WSTG WSTG-INFO** (Information Gathering) when mapping pen-test or automated security checks to the upstream standard.
+
+**Default priority:** P3. **Default scope:** `host-app` — pin [deployment-surface.mdc](../deployment-surface.mdc) when unsure (mobile browser uses WSTG, not MASVS).
+
+**ASVS cross-ref:** V15 (architecture).
+
+## Requirement index
+
+Cite in prompts: `@docs/defaults/02-standards/security/owasp-wstg/W01-information-gathering.mdc` + `WSTG-v42-INPV-01`, or the file-level YAML `id`.
+
+| ID | Default scope | Summary |
+|----|------------------|---------|
+| [WSTG-v42-INFO-01](#wstg-v42-info-01) | host-app | Conduct Search Engine Discovery Reconnaissance for Information Leakage |
+| [WSTG-v42-INFO-02](#wstg-v42-info-02) | host-app | Fingerprint Web Server |
+| [WSTG-v42-INFO-03](#wstg-v42-info-03) | host-app | Review Webserver Metafiles for Information Leakage |
+| [WSTG-v42-INFO-04](#wstg-v42-info-04) | host-app | Attack Surface Identification |
+| [WSTG-v42-INFO-05](#wstg-v42-info-05) | host-app | Review Web Page Content for Information Leakage |
+| [WSTG-v42-INFO-06](#wstg-v42-info-06) | host-app | Identify Application Entry Points |
+| [WSTG-v42-INFO-07](#wstg-v42-info-07) | host-app | Map Execution Paths Through Application |
+| [WSTG-v42-INFO-08](#wstg-v42-info-08) | host-app | Fingerprint Web Application Framework |
+| [WSTG-v42-INFO-09](#wstg-v42-info-09) | host-app | Fingerprint Web Application |
+| [WSTG-v42-INFO-10](#wstg-v42-info-10) | host-app | Map Application Architecture |
+
+---
+## 2. Test scenarios
+
+#### WSTG-v42-INFO-01
+
+**WSTG:** `WSTG-INFO-01` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** Conduct Search Engine Discovery Reconnaissance for Information Leakage
+
+**Objectives:**
+
+Identify what sensitive design and configuration information of the application, system, or organization is exposed directly (on the organization's site) or indirectly (via third-party services).
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/01-Conduct_Search_Engine_Discovery_Reconnaissance_for_Information_Leakage
+
+---
+
+#### WSTG-v42-INFO-02
+
+**WSTG:** `WSTG-INFO-02` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** Fingerprint Web Server
+
+**Objectives:**
+
+Determine the version and type of a running web server to enable further discovery of any known vulnerabilities.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server
+
+---
+
+#### WSTG-v42-INFO-03
+
+**WSTG:** `WSTG-INFO-03` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** Review Webserver Metafiles for Information Leakage
+
+**Objectives:**
+
+- Identify hidden or obfuscated paths and functionality through the analysis of metadata files.
+- Extract and map other information that could lead to a better understanding of the systems at hand.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/03-Review_Webserver_Metafiles_for_Information_Leakage
+
+---
+
+#### WSTG-v42-INFO-04
+
+**WSTG:** `WSTG-INFO-04` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** Attack Surface Identification
+
+**Objectives:**
+
+- Enumerate all web applications within scope.
+- Identify DNS names, domains, and virtual hosts associated with the target.
+- Discover additional domains and subdomains using passive and active DNS techniques.
+- Analyze digital certificates and Certificate Transparency logs for additional hostnames.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/04-Attack_Surface_Identification
+
+---
+
+#### WSTG-v42-INFO-05
+
+**WSTG:** `WSTG-INFO-05` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** Review Web Page Content for Information Leakage
+
+**Objectives:**
+
+- Review web page comments, metadata, and redirect bodies to find any information leakage.
+- Gather JavaScript files and review the JS code to better understand the application and to find any information leakage.
+- Identify if source map files or other frontend debug files exist.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/05-Review_Web_Page_Content_for_Information_Leakage
+
+---
+
+#### WSTG-v42-INFO-06
+
+**WSTG:** `WSTG-INFO-06` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** Identify Application Entry Points
+
+**Objectives:**
+
+Identify possible entry and injection points through request and response analysis.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/06-Identify_Application_Entry_Points
+
+---
+
+#### WSTG-v42-INFO-07
+
+**WSTG:** `WSTG-INFO-07` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** Map Execution Paths Through Application
+
+**Objectives:**
+
+Map the target application and understand the principal workflows.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/07-Map_Execution_Paths_Through_Application
+
+---
+
+#### WSTG-v42-INFO-08
+
+**WSTG:** `WSTG-INFO-08` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** Fingerprint Web Application Framework
+
+**Objectives:**
+
+Fingerprint the components used by the web applications.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework
+
+---
+
+#### WSTG-v42-INFO-09
+
+**WSTG:** `WSTG-INFO-09` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** Fingerprint Web Application
+
+**Objectives:**
+
+See upstream reference.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/09-Fingerprint_Web_Application
+
+---
+
+#### WSTG-v42-INFO-10
+
+**WSTG:** `WSTG-INFO-10` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** Map Application Architecture
+
+**Objectives:**
+
+Understand the architecture of the application and the technologies in use.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/10-Map_Application_Architecture
+
+---
+
+## 3. Related
+
+- [WSTG index](./README.mdc)
+- [Deployment surface](../deployment-surface.mdc)
+- [OWASP Web Security Testing Guide v4.2](https://owasp.org/www-project-web-security-testing-guide/)

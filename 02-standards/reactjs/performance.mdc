@@ -1,0 +1,52 @@
+---
+id: REACT-CH05-001
+priority: P2
+reference: "React 19 — memo, useMemo, useCallback"
+description: "Trigger when considering memo/useMemo/useCallback; general React perf (not subscription design)"
+globs: ["packages/react/**/*.{tsx,ts}", "apps/**/*.{tsx,ts}"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc).
+
+**Primary policy (avoid unnecessary parent/child re-renders):** [`granular-rendering.mdc`](./granular-rendering.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-005](#react-005) | Performance |
+
+---
+
+#### REACT-005
+
+Optimize **after profiling**. `React.memo`, `useCallback`, `useMemo` are **secondary** to subscription boundaries (see **REACT-GR-006**).
+
+### ❌ BAD
+
+```tsx
+const MyButton = React.memo(({ onClick, children }) => (
+  <button type="button" onClick={onClick}>{children}</button>
+));
+
+function Parent() {
+  const [count, setCount] = useState(0);
+  const handleClick = useCallback(() => {
+    console.log(count); // stale — missing dep
+  }, []);
+  return <Child onClick={handleClick} />;
+}
+```
+
+### ✅ GOOD
+
+```tsx
+const handleClick = useCallback(() => {
+  setCount((prev) => prev + 1);
+}, []);
+
+const computedValue = useMemo(() => expensive(count), [count]);
+```
+
+Use **`memo`** only when a component is **expensive** and props are **stable** after boundaries are correct.

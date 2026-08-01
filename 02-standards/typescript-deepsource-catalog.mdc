@@ -1,0 +1,713 @@
+---
+id: TS-DS-CATALOG
+priority: P3
+reference: "DeepSource JavaScript directory | ESLint parity"
+description: "DeepSource JS-* catalog lookup; host may treat as required or optional"
+globs: ["**/*.{ts,tsx,js,jsx,mjs}"]
+alwaysApply: false
+---
+
+# TS-DS-CATALOG: DeepSource JavaScript issue catalog
+
+**Canonical path:** `docs/defaults/02-standards/typescript-deepsource-catalog.mdc`. **Policy:** [`typescript.mdc`](./typescript.mdc) (`TS-001`) and shards in [`typescript/README.mdc`](./typescript/README.mdc). Cursor symlink: [`.cursor/rules/typescript-deepsource-catalog.mdc`](../../../.cursor/rules/typescript-deepsource-catalog.mdc).
+
+## Requirement index (reference IDs)
+
+Cite sections in prompts with `@file` plus an ID (e.g. `TS-DS-003`).
+
+| ID | Section |
+|----|---------|
+| [TS-DS-001](#ts-ds-001) | DeepSource JavaScript issue catalog (complete snapshot) |
+| [TS-DS-002](#ts-ds-002) | Biome implementation (`biome-deepsource-mapping.mdc`) |
+
+---
+
+## Biome implementation (local)
+
+#### TS-DS-002
+
+Not every **`JS-*`** code has a Biome rule. the host project maps the **TypeScript-relevant subset** in **[`biome-deepsource-mapping.mdc`](./biome-deepsource-mapping.mdc)** (`BIOME-DS-MAP`) and enforces it via root **[`biome.json`](../../biome.json)**.
+
+* **Local:** `bun run lint` → Biome diagnostics (rule ids like `lint/suspicious/noDebugger`).
+* **DeepSource CI:** still **ESLint** — look up the code here, fix with Biome when the mapping table lists a rule, otherwise ESLint/`tsc`.
+
+---
+
+## DeepSource JavaScript issue catalog (complete snapshot)
+
+#### TS-DS-001
+
+
+**Canonical location:** **this file** is the **single source of truth** for the repo’s DeepSource issue list. **Titles** match DeepSource’s UI strings at snapshot time; DeepSource may rename wording or add/remove codes without notice.
+
+| Field | Value |
+|--------|--------|
+| **Source** | [JavaScript · DeepSource Directory](https://deepsource.com/directory/javascript) |
+| **Issue count** | 659 |
+| **Generated** | 2026-05-02 (re-fetch [directory](https://deepsource.com/directory/javascript), then replace the issue table **in this file**) |
+
+**Lookup:** `https://deepsource.com/directory/javascript/issues/<CODE>` — for example [JS-C1001](https://deepsource.com/directory/javascript/issues/JS-C1001).
+
+---
+
+| Code | Title (DeepSource) |
+|------|---------------------|
+| [JS-0001](https://deepsource.com/directory/javascript/issues/JS-0001) | Found assignment operators in conditional expressions |
+| [JS-0002](https://deepsource.com/directory/javascript/issues/JS-0002) | Avoid using `console` in code that runs on browser |
+| [JS-0003](https://deepsource.com/directory/javascript/issues/JS-0003) | Found constant expressions in conditions |
+| [JS-0004](https://deepsource.com/directory/javascript/issues/JS-0004) | Found control characters in regular expressions |
+| [JS-0005](https://deepsource.com/directory/javascript/issues/JS-0005) | Debugger activation detected |
+| [JS-0006](https://deepsource.com/directory/javascript/issues/JS-0006) | Found duplicate arguments in function definitions |
+| [JS-0007](https://deepsource.com/directory/javascript/issues/JS-0007) | Found duplicate keys in object literals |
+| [JS-0008](https://deepsource.com/directory/javascript/issues/JS-0008) | Duplicate case labels found in switch case |
+| [JS-0009](https://deepsource.com/directory/javascript/issues/JS-0009) | Found empty block statements |
+| [JS-0010](https://deepsource.com/directory/javascript/issues/JS-0010) | Found empty character classes in regular expressions |
+| [JS-0011](https://deepsource.com/directory/javascript/issues/JS-0011) | Found assignment of exceptions in catch clauses |
+| [JS-0012](https://deepsource.com/directory/javascript/issues/JS-0012) | Found unnecessary boolean casts |
+| [JS-0015](https://deepsource.com/directory/javascript/issues/JS-0015) | Reassigning function declarations |
+| [JS-0016](https://deepsource.com/directory/javascript/issues/JS-0016) | `function` or var declarations in nested blocks is not preferred |
+| [JS-0017](https://deepsource.com/directory/javascript/issues/JS-0017) | Invalid regular expression strings present in RegExp constructors |
+| [JS-0019](https://deepsource.com/directory/javascript/issues/JS-0019) | Left operand of relational operators should not have negation |
+| [JS-0020](https://deepsource.com/directory/javascript/issues/JS-0020) | Global object properties should not be called as functions |
+| [JS-0021](https://deepsource.com/directory/javascript/issues/JS-0021) | `Object.prototype` builtins should not be used directly |
+| [JS-0022](https://deepsource.com/directory/javascript/issues/JS-0022) | Found multiple spaces in Regex |
+| [JS-0023](https://deepsource.com/directory/javascript/issues/JS-0023) | Avoid using sparse arrays unless necessary |
+| [JS-0024](https://deepsource.com/directory/javascript/issues/JS-0024) | Found confusing multiline expressions |
+| [JS-0025](https://deepsource.com/directory/javascript/issues/JS-0025) | Found unreachable code |
+| [JS-0026](https://deepsource.com/directory/javascript/issues/JS-0026) | Avoid using control flow statements in `finally` blocks |
+| [JS-0027](https://deepsource.com/directory/javascript/issues/JS-0027) | Use `isNaN()` to check for `NaN` |
+| [JS-0028](https://deepsource.com/directory/javascript/issues/JS-0028) | `typeof` expressions should be compared against valid strings |
+| [JS-0029](https://deepsource.com/directory/javascript/issues/JS-0029) | `For` loop update clause should move the counter in the correct direction |
+| [JS-0030](https://deepsource.com/directory/javascript/issues/JS-0030) | Missing `return` statement |
+| [JS-0031](https://deepsource.com/directory/javascript/issues/JS-0031) | Prefer not using an async function as a Promise executor |
+| [JS-0033](https://deepsource.com/directory/javascript/issues/JS-0033) | Found usage of comparison with negative-zero(`-0`) |
+| [JS-0034](https://deepsource.com/directory/javascript/issues/JS-0034) | Duplicate conditions in `if-else-if` chains |
+| [JS-0035](https://deepsource.com/directory/javascript/issues/JS-0035) | Assignment to imported bindings |
+| [JS-0036](https://deepsource.com/directory/javascript/issues/JS-0036) | Found characters which are made with multiple code points in character class syntax |
+| [JS-0037](https://deepsource.com/directory/javascript/issues/JS-0037) | Returning values from setters |
+| [JS-0038](https://deepsource.com/directory/javascript/issues/JS-0038) | Found template literal placeholder syntax in regular strings |
+| [JS-0039](https://deepsource.com/directory/javascript/issues/JS-0039) | Found useless backreferences in regular expressions |
+| [JS-0040](https://deepsource.com/directory/javascript/issues/JS-0040) | Race condition in compound assignment |
+| [JS-0041](https://deepsource.com/directory/javascript/issues/JS-0041) | Getter without a setter pair in objects |
+| [JS-0042](https://deepsource.com/directory/javascript/issues/JS-0042) | Found no return statements in callbacks of array methods |
+| [JS-0043](https://deepsource.com/directory/javascript/issues/JS-0043) | Invalid variable usage |
+| [JS-0045](https://deepsource.com/directory/javascript/issues/JS-0045) | Either all code paths should have explicit returns, or none of them |
+| [JS-0047](https://deepsource.com/directory/javascript/issues/JS-0047) | No default cases in switch statements |
+| [JS-0049](https://deepsource.com/directory/javascript/issues/JS-0049) | Avoid square-bracket notation when accessing properties |
+| [JS-0050](https://deepsource.com/directory/javascript/issues/JS-0050) | Avoid use of `==` and `!=` |
+| [JS-0051](https://deepsource.com/directory/javascript/issues/JS-0051) | Prefer that `for-in` loops should include an `if` statement |
+| [JS-0052](https://deepsource.com/directory/javascript/issues/JS-0052) | Detected the use of `alert`, `confirm` and `prompt` |
+| [JS-0053](https://deepsource.com/directory/javascript/issues/JS-0053) | `arguments.caller` or `arguments.callee` should not be used |
+| [JS-0054](https://deepsource.com/directory/javascript/issues/JS-0054) | Avoid using lexical declarations in case clauses |
+| [JS-0055](https://deepsource.com/directory/javascript/issues/JS-0055) | Found division operators explicitly at the beginning of regular expressions |
+| [JS-0056](https://deepsource.com/directory/javascript/issues/JS-0056) | Found unnecessary `else` blocks |
+| [JS-0057](https://deepsource.com/directory/javascript/issues/JS-0057) | Found empty functions |
+| [JS-0058](https://deepsource.com/directory/javascript/issues/JS-0058) | Found empty destructuring patterns |
+| [JS-0060](https://deepsource.com/directory/javascript/issues/JS-0060) | `eval()` should not be used |
+| [JS-0061](https://deepsource.com/directory/javascript/issues/JS-0061) | Prefer not to extend native types |
+| [JS-0062](https://deepsource.com/directory/javascript/issues/JS-0062) | Unnecessary calls to `.bind()` |
+| [JS-0063](https://deepsource.com/directory/javascript/issues/JS-0063) | Unnecessary labels |
+| [JS-0064](https://deepsource.com/directory/javascript/issues/JS-0064) | Fallthrough of `case` statements found |
+| [JS-0065](https://deepsource.com/directory/javascript/issues/JS-0065) | Found leading or trailing decimal points in numeric literals |
+| [JS-0066](https://deepsource.com/directory/javascript/issues/JS-0066) | Found shorthand type coercions |
+| [JS-0067](https://deepsource.com/directory/javascript/issues/JS-0067) | Prefer not to declare variables in global scope |
+| [JS-0068](https://deepsource.com/directory/javascript/issues/JS-0068) | `eval()`-like methods should not be used |
+| [JS-0070](https://deepsource.com/directory/javascript/issues/JS-0070) | The use of the `__iterator__` property is not preferred |
+| [JS-0071](https://deepsource.com/directory/javascript/issues/JS-0071) | Found labeled statements |
+| [JS-0072](https://deepsource.com/directory/javascript/issues/JS-0072) | Found some unnecessary nested blocks |
+| [JS-0073](https://deepsource.com/directory/javascript/issues/JS-0073) | Found unsafe function declarations |
+| [JS-0074](https://deepsource.com/directory/javascript/issues/JS-0074) | Found magic numbers |
+| [JS-0077](https://deepsource.com/directory/javascript/issues/JS-0077) | Assignments to native objects or read-only global variables is not preferred |
+| [JS-0080](https://deepsource.com/directory/javascript/issues/JS-0080) | Found `new` operators with the `String`, `Number` and `Boolean` Objects |
+| [JS-0081](https://deepsource.com/directory/javascript/issues/JS-0081) | Found octal literals |
+| [JS-0082](https://deepsource.com/directory/javascript/issues/JS-0082) | Usage of octal escape sequences in string literals is not preferred |
+| [JS-0084](https://deepsource.com/directory/javascript/issues/JS-0084) | The usage of `__proto__` property is not recommended |
+| [JS-0085](https://deepsource.com/directory/javascript/issues/JS-0085) | Found redeclared variables |
+| [JS-0086](https://deepsource.com/directory/javascript/issues/JS-0086) | Assignment operators should not be used in return statements |
+| [JS-0087](https://deepsource.com/directory/javascript/issues/JS-0087) | The usage of `javascript:` urls is not recommended |
+| [JS-0088](https://deepsource.com/directory/javascript/issues/JS-0088) | Assignment found where both sides are exactly the same |
+| [JS-0089](https://deepsource.com/directory/javascript/issues/JS-0089) | Comparisons found where both the sides are exactly the same |
+| [JS-0090](https://deepsource.com/directory/javascript/issues/JS-0090) | Usage of comma operators should be avoided |
+| [JS-0091](https://deepsource.com/directory/javascript/issues/JS-0091) | Throwing literals as exceptions is not recommended |
+| [JS-0092](https://deepsource.com/directory/javascript/issues/JS-0092) | Infinite loop conditions |
+| [JS-0093](https://deepsource.com/directory/javascript/issues/JS-0093) | Found unused expressions |
+| [JS-0094](https://deepsource.com/directory/javascript/issues/JS-0094) | Unused labels found |
+| [JS-0095](https://deepsource.com/directory/javascript/issues/JS-0095) | Unnecessary calls to `.call()` and `.apply()` found |
+| [JS-0096](https://deepsource.com/directory/javascript/issues/JS-0096) | Unnecessary concatenation of literals or template literals found |
+| [JS-0097](https://deepsource.com/directory/javascript/issues/JS-0097) | Found unnecessary escape characters |
+| [JS-0098](https://deepsource.com/directory/javascript/issues/JS-0098) | Void operators found |
+| [JS-0099](https://deepsource.com/directory/javascript/issues/JS-0099) | Found warning comments in code |
+| [JS-0100](https://deepsource.com/directory/javascript/issues/JS-0100) | `with` statements found |
+| [JS-0101](https://deepsource.com/directory/javascript/issues/JS-0101) | Inconsistent use of the radix argument when using `parseInt()` |
+| [JS-0102](https://deepsource.com/directory/javascript/issues/JS-0102) | Prefer var declarations be placed at the top of their scope |
+| [JS-0103](https://deepsource.com/directory/javascript/issues/JS-0103) | IIFEs should be wrapped |
+| [JS-0104](https://deepsource.com/directory/javascript/issues/JS-0104) | Found Yoda conditions |
+| [JS-0105](https://deepsource.com/directory/javascript/issues/JS-0105) | Class methods should utilize `this` |
+| [JS-0106](https://deepsource.com/directory/javascript/issues/JS-0106) | Default parameters should be defined at the last |
+| [JS-0107](https://deepsource.com/directory/javascript/issues/JS-0107) | Prefer grouped accessor pairs in object literals and classes |
+| [JS-0109](https://deepsource.com/directory/javascript/issues/JS-0109) | Value should not be returned in constructor |
+| [JS-0110](https://deepsource.com/directory/javascript/issues/JS-0110) | Accessed object properties are restricted |
+| [JS-0111](https://deepsource.com/directory/javascript/issues/JS-0111) | Unnecessary `return await` function found |
+| [JS-0112](https://deepsource.com/directory/javascript/issues/JS-0112) | Unnecessary `catch` clauses found |
+| [JS-0114](https://deepsource.com/directory/javascript/issues/JS-0114) | Error objects should be used as Promise rejection reasons |
+| [JS-0115](https://deepsource.com/directory/javascript/issues/JS-0115) | Prefer the usage of regular expression literals over the `RegExp` constructor |
+| [JS-0116](https://deepsource.com/directory/javascript/issues/JS-0116) | `async function` should have `await` expression |
+| [JS-0117](https://deepsource.com/directory/javascript/issues/JS-0117) | Prefer adding `u` flag in regular expressions |
+| [JS-0118](https://deepsource.com/directory/javascript/issues/JS-0118) | Usage of `strict` mode against recommended approach |
+| [JS-0119](https://deepsource.com/directory/javascript/issues/JS-0119) | Initialization in variable declarations against recommended approach |
+| [JS-0120](https://deepsource.com/directory/javascript/issues/JS-0120) | `delete` operator should not be used on variables |
+| [JS-0121](https://deepsource.com/directory/javascript/issues/JS-0121) | Prefer not to use labels that share a name with a variable |
+| [JS-0122](https://deepsource.com/directory/javascript/issues/JS-0122) | Restricted global variables being used |
+| [JS-0123](https://deepsource.com/directory/javascript/issues/JS-0123) | Local variable name shadows variable in outer scope |
+| [JS-0124](https://deepsource.com/directory/javascript/issues/JS-0124) | Prevent shadowing of restricted global objects and identifiers |
+| [JS-0125](https://deepsource.com/directory/javascript/issues/JS-0125) | Found the usage of undeclared variables |
+| [JS-0126](https://deepsource.com/directory/javascript/issues/JS-0126) | Variables should not be initialized to `undefined` |
+| [JS-0127](https://deepsource.com/directory/javascript/issues/JS-0127) | Found `undefined` as an Identifier |
+| [JS-0128](https://deepsource.com/directory/javascript/issues/JS-0128) | Should not have unused variables |
+| [JS-0129](https://deepsource.com/directory/javascript/issues/JS-0129) | Variable used before definition |
+| [JS-0226](https://deepsource.com/directory/javascript/issues/JS-0226) | Found no `super()` in constructor |
+| [JS-0228](https://deepsource.com/directory/javascript/issues/JS-0228) | Found reassigning class members |
+| [JS-0230](https://deepsource.com/directory/javascript/issues/JS-0230) | Found reassigning const variables |
+| [JS-0231](https://deepsource.com/directory/javascript/issues/JS-0231) | Found duplicate class members |
+| [JS-0232](https://deepsource.com/directory/javascript/issues/JS-0232) | Found duplicate module imports |
+| [JS-0233](https://deepsource.com/directory/javascript/issues/JS-0233) | Found new operators with the `Symbol` object |
+| [JS-0234](https://deepsource.com/directory/javascript/issues/JS-0234) | Module imported is not necessary |
+| [JS-0235](https://deepsource.com/directory/javascript/issues/JS-0235) | Found `this`/`super` before calling `super()` in constructors |
+| [JS-0236](https://deepsource.com/directory/javascript/issues/JS-0236) | Found unnecessary computed property keys in object literals |
+| [JS-0237](https://deepsource.com/directory/javascript/issues/JS-0237) | Found unnecessary constructors |
+| [JS-0238](https://deepsource.com/directory/javascript/issues/JS-0238) | Found redundant naming for modules |
+| [JS-0239](https://deepsource.com/directory/javascript/issues/JS-0239) | Consider using `let` or `const` instead of `var` |
+| [JS-0240](https://deepsource.com/directory/javascript/issues/JS-0240) | Use shorthand property syntax for object literals |
+| [JS-0241](https://deepsource.com/directory/javascript/issues/JS-0241) | Consider using arrow functions for callbacks |
+| [JS-0242](https://deepsource.com/directory/javascript/issues/JS-0242) | Use `const` declarations for variables that are never reassigned |
+| [JS-0244](https://deepsource.com/directory/javascript/issues/JS-0244) | Require rest parameters instead of arguments |
+| [JS-0245](https://deepsource.com/directory/javascript/issues/JS-0245) | Require spread operators instead of .apply() |
+| [JS-0246](https://deepsource.com/directory/javascript/issues/JS-0246) | Require template literals instead of string concatenation |
+| [JS-0247](https://deepsource.com/directory/javascript/issues/JS-0247) | Require generator functions to contain yield |
+| [JS-0249](https://deepsource.com/directory/javascript/issues/JS-0249) | Use sorted import declarations within modules |
+| [JS-0250](https://deepsource.com/directory/javascript/issues/JS-0250) | Require symbol description |
+| [JS-0253](https://deepsource.com/directory/javascript/issues/JS-0253) | Found `parseInt()` and `Number.parseInt()` for number literals |
+| [JS-0254](https://deepsource.com/directory/javascript/issues/JS-0254) | Require error handling in callbacks |
+| [JS-0255](https://deepsource.com/directory/javascript/issues/JS-0255) | Ensure Node.js-style error-first callback pattern is followed |
+| [JS-0256](https://deepsource.com/directory/javascript/issues/JS-0256) | Detected the assignment to exports |
+| [JS-0257](https://deepsource.com/directory/javascript/issues/JS-0257) | Detected import declarations which import extraneous modules |
+| [JS-0258](https://deepsource.com/directory/javascript/issues/JS-0258) | Detected require() expressions which import extraneous modules |
+| [JS-0259](https://deepsource.com/directory/javascript/issues/JS-0259) | Non-existent module imported |
+| [JS-0260](https://deepsource.com/directory/javascript/issues/JS-0260) | Found `require()` expressions which import non-existent modules |
+| [JS-0261](https://deepsource.com/directory/javascript/issues/JS-0261) | Detected new operators with calls to require |
+| [JS-0262](https://deepsource.com/directory/javascript/issues/JS-0262) | Detected string concatenation with __dirname and __filename |
+| [JS-0263](https://deepsource.com/directory/javascript/issues/JS-0263) | Detected the use of process.exit() |
+| [JS-0264](https://deepsource.com/directory/javascript/issues/JS-0264) | Detected bin files that npm ignores |
+| [JS-0267](https://deepsource.com/directory/javascript/issues/JS-0267) | Detected unsupported ECMAScript built-ins on the specified version |
+| [JS-0268](https://deepsource.com/directory/javascript/issues/JS-0268) | Unsupported ECMAScript syntax |
+| [JS-0269](https://deepsource.com/directory/javascript/issues/JS-0269) | Detected unsupported Node.js built-in APIs on the specified version |
+| [JS-0270](https://deepsource.com/directory/javascript/issues/JS-0270) | Make process.exit() expressions the same code path as throw |
+| [JS-0271](https://deepsource.com/directory/javascript/issues/JS-0271) | Suggest correct usage of shebang |
+| [JS-0272](https://deepsource.com/directory/javascript/issues/JS-0272) | Detected deprecated APIs |
+| [JS-0292](https://deepsource.com/directory/javascript/issues/JS-0292) | Consider grouping overloaded members together |
+| [JS-0294](https://deepsource.com/directory/javascript/issues/JS-0294) | Invalid `async`/`await` call |
+| [JS-0295](https://deepsource.com/directory/javascript/issues/JS-0295) | Found `// @ts-<directive>` comments |
+| [JS-0296](https://deepsource.com/directory/javascript/issues/JS-0296) | Use of a banned type detected |
+| [JS-0302](https://deepsource.com/directory/javascript/issues/JS-0302) | Default parameters should be placed after non-default ones |
+| [JS-0303](https://deepsource.com/directory/javascript/issues/JS-0303) | Consider using dot notation |
+| [JS-0316](https://deepsource.com/directory/javascript/issues/JS-0316) | Detected generic Array constructors |
+| [JS-0317](https://deepsource.com/directory/javascript/issues/JS-0317) | `.toString()` is only called on objects which provide useful information when stringified |
+| [JS-0318](https://deepsource.com/directory/javascript/issues/JS-0318) | Detected non-null assertion in locations that may be confusing |
+| [JS-0319](https://deepsource.com/directory/javascript/issues/JS-0319) | Detected duplicate class members |
+| [JS-0320](https://deepsource.com/directory/javascript/issues/JS-0320) | Detected the `delete` operator with computed key expressions |
+| [JS-0321](https://deepsource.com/directory/javascript/issues/JS-0321) | Detected empty functions |
+| [JS-0322](https://deepsource.com/directory/javascript/issues/JS-0322) | Detected the declaration of empty interfaces |
+| [JS-0323](https://deepsource.com/directory/javascript/issues/JS-0323) | Detected usage of the `any` type |
+| [JS-0324](https://deepsource.com/directory/javascript/issues/JS-0324) | Unnecessary non-null assertion |
+| [JS-0327](https://deepsource.com/directory/javascript/issues/JS-0327) | Detected the use of classes as namespaces |
+| [JS-0328](https://deepsource.com/directory/javascript/issues/JS-0328) | Found unhandled promise |
+| [JS-0329](https://deepsource.com/directory/javascript/issues/JS-0329) | Found `for-in` loop iterating over an array |
+| [JS-0330](https://deepsource.com/directory/javascript/issues/JS-0330) | Detected the use of an `eval()`-like method |
+| [JS-0331](https://deepsource.com/directory/javascript/issues/JS-0331) | Found explicit type declarations |
+| [JS-0333](https://deepsource.com/directory/javascript/issues/JS-0333) | Detected usage of void type outside of generic or return types |
+| [JS-0335](https://deepsource.com/directory/javascript/issues/JS-0335) | Invalid definition of `new` and `constructor` |
+| [JS-0336](https://deepsource.com/directory/javascript/issues/JS-0336) | Avoid using promises in places not designed to handle them |
+| [JS-0337](https://deepsource.com/directory/javascript/issues/JS-0337) | Detected the use of custom TypeScript modules and namespaces |
+| [JS-0338](https://deepsource.com/directory/javascript/issues/JS-0338) | Detected using a non-null assertion after an optional chain expression |
+| [JS-0339](https://deepsource.com/directory/javascript/issues/JS-0339) | Found non-null assertions |
+| [JS-0342](https://deepsource.com/directory/javascript/issues/JS-0342) | Detected aliasing this |
+| [JS-0343](https://deepsource.com/directory/javascript/issues/JS-0343) | Detected throwing literals as exceptions |
+| [JS-0345](https://deepsource.com/directory/javascript/issues/JS-0345) | Detected unnecessary equality comparisons against boolean literals |
+| [JS-0346](https://deepsource.com/directory/javascript/issues/JS-0346) | Prevent conditionals where the type is always truthy or always falsy |
+| [JS-0347](https://deepsource.com/directory/javascript/issues/JS-0347) | Detected a namespace qualifier is unnecessary |
+| [JS-0348](https://deepsource.com/directory/javascript/issues/JS-0348) | Prefer that type arguments will not be used if not required |
+| [JS-0349](https://deepsource.com/directory/javascript/issues/JS-0349) | Unnecessary type assertion of an expression |
+| [JS-0354](https://deepsource.com/directory/javascript/issues/JS-0354) | Found unused expressions in TypeScript code |
+| [JS-0355](https://deepsource.com/directory/javascript/issues/JS-0355) | Detected unused variables and arguments |
+| [JS-0356](https://deepsource.com/directory/javascript/issues/JS-0356) | Found unused variables in TypeScript code |
+| [JS-0357](https://deepsource.com/directory/javascript/issues/JS-0357) | Detected the use of variables before they are defined |
+| [JS-0358](https://deepsource.com/directory/javascript/issues/JS-0358) | Detected unnecessary constructors |
+| [JS-0359](https://deepsource.com/directory/javascript/issues/JS-0359) | Detected the use of require statements except in import statements |
+| [JS-0360](https://deepsource.com/directory/javascript/issues/JS-0360) | Prefer usage of `as const` over literal type |
+| [JS-0361](https://deepsource.com/directory/javascript/issues/JS-0361) | Use `for-of` loop for array |
+| [JS-0362](https://deepsource.com/directory/javascript/issues/JS-0362) | Found interfaces with call signatures |
+| [JS-0363](https://deepsource.com/directory/javascript/issues/JS-0363) | Use `includes` method over `indexOf` method |
+| [JS-0364](https://deepsource.com/directory/javascript/issues/JS-0364) | Invalid custom TypeScript modules declaration |
+| [JS-0365](https://deepsource.com/directory/javascript/issues/JS-0365) | Use nullish coalescing operator `??` |
+| [JS-0368](https://deepsource.com/directory/javascript/issues/JS-0368) | Private members should be marked as `readonly` |
+| [JS-0369](https://deepsource.com/directory/javascript/issues/JS-0369) | Use type parameter when calling `Array#reduce` |
+| [JS-0370](https://deepsource.com/directory/javascript/issues/JS-0370) | Use `RegExp#exec` instead of `String#match` |
+| [JS-0371](https://deepsource.com/directory/javascript/issues/JS-0371) | Use `String#startsWith` and `String#endsWith` |
+| [JS-0372](https://deepsource.com/directory/javascript/issues/JS-0372) | Use `// @ts-expect-error` over `// @ts-ignore` |
+| [JS-0373](https://deepsource.com/directory/javascript/issues/JS-0373) | Missing `async` on `Promise` methods |
+| [JS-0375](https://deepsource.com/directory/javascript/issues/JS-0375) | `Array#sort` must have a compare function |
+| [JS-0376](https://deepsource.com/directory/javascript/issues/JS-0376) | Invalid `async` keyword |
+| [JS-0377](https://deepsource.com/directory/javascript/issues/JS-0377) | Operands must both be `number`s or `string`s in addition expressions |
+| [JS-0378](https://deepsource.com/directory/javascript/issues/JS-0378) | Found template literal expression having a non-string type |
+| [JS-0383](https://deepsource.com/directory/javascript/issues/JS-0383) | Exhaustiveness checking in switch with union type |
+| [JS-0384](https://deepsource.com/directory/javascript/issues/JS-0384) | Bad usage of triple slash directives |
+| [JS-0386](https://deepsource.com/directory/javascript/issues/JS-0386) | Type annotations should exist |
+| [JS-0387](https://deepsource.com/directory/javascript/issues/JS-0387) | Prefer that unbound methods are called with their expected scope |
+| [JS-0388](https://deepsource.com/directory/javascript/issues/JS-0388) | Bad function overloading |
+| [JS-0389](https://deepsource.com/directory/javascript/issues/JS-0389) | Prefer consistent naming for boolean props |
+| [JS-0391](https://deepsource.com/directory/javascript/issues/JS-0391) | Missing default values for non-required properties |
+| [JS-0395](https://deepsource.com/directory/javascript/issues/JS-0395) | Forbid certain props on DOM Nodes |
+| [JS-0396](https://deepsource.com/directory/javascript/issues/JS-0396) | Detected Forbidden elements |
+| [JS-0397](https://deepsource.com/directory/javascript/issues/JS-0397) | Detected Forbidden foreign propTypes |
+| [JS-0398](https://deepsource.com/directory/javascript/issues/JS-0398) | Prefer to forbid certain propTypes |
+| [JS-0400](https://deepsource.com/directory/javascript/issues/JS-0400) | Prefer boolean attributes notation in JSX |
+| [JS-0410](https://deepsource.com/directory/javascript/issues/JS-0410) | Prefer shorthand form for react fragments |
+| [JS-0411](https://deepsource.com/directory/javascript/issues/JS-0411) | Prefer event handler naming conventions in JSX |
+| [JS-0414](https://deepsource.com/directory/javascript/issues/JS-0414) | Missing key for the property |
+| [JS-0415](https://deepsource.com/directory/javascript/issues/JS-0415) | Validation of JSX maximum depth |
+| [JS-0417](https://deepsource.com/directory/javascript/issues/JS-0417) | Avoid `.bind()` or local functions in JSX properties |
+| [JS-0418](https://deepsource.com/directory/javascript/issues/JS-0418) | Possible insertion of comments as text nodes |
+| [JS-0419](https://deepsource.com/directory/javascript/issues/JS-0419) | Duplicate JSX properties detected |
+| [JS-0420](https://deepsource.com/directory/javascript/issues/JS-0420) | Prevent usage of string literals in JSX |
+| [JS-0421](https://deepsource.com/directory/javascript/issues/JS-0421) | Found usage of deprecated `javascript:` URLs |
+| [JS-0422](https://deepsource.com/directory/javascript/issues/JS-0422) | Avoid `target='_blank'` attribute without `rel='noopener noreferrer'` |
+| [JS-0423](https://deepsource.com/directory/javascript/issues/JS-0423) | Found undeclared variables in JSX |
+| [JS-0424](https://deepsource.com/directory/javascript/issues/JS-0424) | Found unnecessary fragments |
+| [JS-0426](https://deepsource.com/directory/javascript/issues/JS-0426) | Consider Using `PascalCase` for user-defined JSX components |
+| [JS-0428](https://deepsource.com/directory/javascript/issues/JS-0428) | Avoid using spreading operator for JSX props |
+| [JS-0435](https://deepsource.com/directory/javascript/issues/JS-0435) | Avoid using `this.state` inside `this.setState()` |
+| [JS-0437](https://deepsource.com/directory/javascript/issues/JS-0437) | Avoid using an element's index as the `key` prop |
+| [JS-0438](https://deepsource.com/directory/javascript/issues/JS-0438) | Avoid passing children as props |
+| [JS-0439](https://deepsource.com/directory/javascript/issues/JS-0439) | Avoid specifying `children` when using `dangerouslySetInnerHTML` |
+| [JS-0440](https://deepsource.com/directory/javascript/issues/JS-0440) | Avoid using dangerous JSX properties |
+| [JS-0441](https://deepsource.com/directory/javascript/issues/JS-0441) | Avoid usage of deprecated React methods |
+| [JS-0442](https://deepsource.com/directory/javascript/issues/JS-0442) | Avoid using `setState` in `componentDidMount` |
+| [JS-0443](https://deepsource.com/directory/javascript/issues/JS-0443) | Avoid usage of `setState` in `componentDidUpdate` |
+| [JS-0444](https://deepsource.com/directory/javascript/issues/JS-0444) | Avoid direct mutation of `this.state` |
+| [JS-0445](https://deepsource.com/directory/javascript/issues/JS-0445) | Avoid usage of `findDOMNode` |
+| [JS-0446](https://deepsource.com/directory/javascript/issues/JS-0446) | Avoid usage of deprecated method `isMounted` |
+| [JS-0448](https://deepsource.com/directory/javascript/issues/JS-0448) | Avoid usage of `shouldComponentUpdate` |
+| [JS-0449](https://deepsource.com/directory/javascript/issues/JS-0449) | Avoid using the return value of `ReactDOM.render` |
+| [JS-0451](https://deepsource.com/directory/javascript/issues/JS-0451) | Prevent using string references |
+| [JS-0452](https://deepsource.com/directory/javascript/issues/JS-0452) | Avoid using `this` in stateless functional components |
+| [JS-0453](https://deepsource.com/directory/javascript/issues/JS-0453) | Typo in class properties and lifecycle methods |
+| [JS-0454](https://deepsource.com/directory/javascript/issues/JS-0454) | Found invalid characters in markup |
+| [JS-0455](https://deepsource.com/directory/javascript/issues/JS-0455) | Prevent usage of wrong DOM property |
+| [JS-0456](https://deepsource.com/directory/javascript/issues/JS-0456) | Avoid using unsafe lifecycle methods |
+| [JS-0457](https://deepsource.com/directory/javascript/issues/JS-0457) | Definitions for unused `propTypes` detected |
+| [JS-0458](https://deepsource.com/directory/javascript/issues/JS-0458) | Definitions for unused states detected |
+| [JS-0459](https://deepsource.com/directory/javascript/issues/JS-0459) | Avoid using `setState` in `componentWillUpdate` |
+| [JS-0460](https://deepsource.com/directory/javascript/issues/JS-0460) | Use ES6 class for React Components |
+| [JS-0461](https://deepsource.com/directory/javascript/issues/JS-0461) | Props are not `read-only` |
+| [JS-0464](https://deepsource.com/directory/javascript/issues/JS-0464) | React must be present in scope when using JSX |
+| [JS-0467](https://deepsource.com/directory/javascript/issues/JS-0467) | Prefer ES5 or ES6 class for returning value in render function |
+| [JS-0468](https://deepsource.com/directory/javascript/issues/JS-0468) | Prefer using self closing instead of closing tag for components having no children |
+| [JS-0471](https://deepsource.com/directory/javascript/issues/JS-0471) | Prefer state initialization style |
+| [JS-0473](https://deepsource.com/directory/javascript/issues/JS-0473) | Ensure `style` attribute is an `Object` |
+| [JS-0474](https://deepsource.com/directory/javascript/issues/JS-0474) | Prevent void DOM elements from receiving children |
+| [JS-0479](https://deepsource.com/directory/javascript/issues/JS-0479) | Marked Flow type identifiers as defined |
+| [JS-0483](https://deepsource.com/directory/javascript/issues/JS-0483) | Found duplicate properties in `Object` annotations |
+| [JS-0484](https://deepsource.com/directory/javascript/issues/JS-0484) | Found deprecated `*` existential type |
+| [JS-0485](https://deepsource.com/directory/javascript/issues/JS-0485) | Found `$FlowFixMe` comments |
+| [JS-0486](https://deepsource.com/directory/javascript/issues/JS-0486) | Avoid `mixed` type annotations |
+| [JS-0487](https://deepsource.com/directory/javascript/issues/JS-0487) | Prefer the use of `$ReadOnlyArray` instead of `Array` |
+| [JS-0488](https://deepsource.com/directory/javascript/issues/JS-0488) | Avoid the usage of primitive constructor types |
+| [JS-0489](https://deepsource.com/directory/javascript/issues/JS-0489) | Avoid having types in files where annotation is missing |
+| [JS-0490](https://deepsource.com/directory/javascript/issues/JS-0490) | Avoid having unused expressions |
+| [JS-0491](https://deepsource.com/directory/javascript/issues/JS-0491) | Avoid weak types |
+| [JS-0493](https://deepsource.com/directory/javascript/issues/JS-0493) | Prefer having type alias for all union and intersection types |
+| [JS-0494](https://deepsource.com/directory/javascript/issues/JS-0494) | Prefer using exact object types |
+| [JS-0495](https://deepsource.com/directory/javascript/issues/JS-0495) | Indexers must be declared with key name |
+| [JS-0496](https://deepsource.com/directory/javascript/issues/JS-0496) | Require inexact object types |
+| [JS-0497](https://deepsource.com/directory/javascript/issues/JS-0497) | Prefer type annotations in all function parameters |
+| [JS-0498](https://deepsource.com/directory/javascript/issues/JS-0498) | Prefer `readonly` React props |
+| [JS-0499](https://deepsource.com/directory/javascript/issues/JS-0499) | Prefer using return type annotations for functions |
+| [JS-0501](https://deepsource.com/directory/javascript/issues/JS-0501) | Found invalid file annotation |
+| [JS-0508](https://deepsource.com/directory/javascript/issues/JS-0508) | Use `$Exact` to make type spreading safe |
+| [JS-0509](https://deepsource.com/directory/javascript/issues/JS-0509) | Prefer a consistent naming pattern for type aliases |
+| [JS-0513](https://deepsource.com/directory/javascript/issues/JS-0513) | Avoid typos when naming methods defined on the scope object |
+| [JS-0514](https://deepsource.com/directory/javascript/issues/JS-0514) | Use reference modules with the getter syntax |
+| [JS-0515](https://deepsource.com/directory/javascript/issues/JS-0515) | Prevent assigning modules to variables |
+| [JS-0516](https://deepsource.com/directory/javascript/issues/JS-0516) | Avoid using angular properties prefixed with `$$` |
+| [JS-0517](https://deepsource.com/directory/javascript/issues/JS-0517) | Use one component per file |
+| [JS-0518](https://deepsource.com/directory/javascript/issues/JS-0518) | Ensure `controllerAs` syntax in routes or states |
+| [JS-0519](https://deepsource.com/directory/javascript/issues/JS-0519) | Avoid direct use of `this` in controllers |
+| [JS-0520](https://deepsource.com/directory/javascript/issues/JS-0520) | Avoid assignments to `$scope` in controllers |
+| [JS-0522](https://deepsource.com/directory/javascript/issues/JS-0522) | Found unused dependency injection parameters |
+| [JS-0523](https://deepsource.com/directory/javascript/issues/JS-0523) | Invalid restrict option for directive |
+| [JS-0524](https://deepsource.com/directory/javascript/issues/JS-0524) | Found empty controllers |
+| [JS-0525](https://deepsource.com/directory/javascript/issues/JS-0525) | Use of controllers is discouraged |
+| [JS-0526](https://deepsource.com/directory/javascript/issues/JS-0526) | Avoid use of inline HTML templates |
+| [JS-0527](https://deepsource.com/directory/javascript/issues/JS-0527) | Found complex run functions |
+| [JS-0528](https://deepsource.com/directory/javascript/issues/JS-0528) | Found DI of specified services |
+| [JS-0529](https://deepsource.com/directory/javascript/issues/JS-0529) | Require `$on` and `$watch` deregistration callbacks to be saved in a variable |
+| [JS-0530](https://deepsource.com/directory/javascript/issues/JS-0530) | Use of deprecated `$cookieStore` |
+| [JS-0531](https://deepsource.com/directory/javascript/issues/JS-0531) | Deprecated directive replace property |
+| [JS-0532](https://deepsource.com/directory/javascript/issues/JS-0532) | Avoid usage of deprecated `$http` methods `success()` and `error()` |
+| [JS-0533](https://deepsource.com/directory/javascript/issues/JS-0533) | Prefer having a prefix for all component names |
+| [JS-0534](https://deepsource.com/directory/javascript/issues/JS-0534) | Specify a prefix for all constant names |
+| [JS-0535](https://deepsource.com/directory/javascript/issues/JS-0535) | Require and specify a prefix for all controller names |
+| [JS-0536](https://deepsource.com/directory/javascript/issues/JS-0536) | Prefer having a prefix for all directive names |
+| [JS-0537](https://deepsource.com/directory/javascript/issues/JS-0537) | Prefer having a prefix for all factory names |
+| [JS-0538](https://deepsource.com/directory/javascript/issues/JS-0538) | Prefer having a consistent component name pattern |
+| [JS-0539](https://deepsource.com/directory/javascript/issues/JS-0539) | Prefer having a prefix for all filter names |
+| [JS-0540](https://deepsource.com/directory/javascript/issues/JS-0540) | Prefer having a prefix for all module names |
+| [JS-0541](https://deepsource.com/directory/javascript/issues/JS-0541) | Require and specify a prefix for all provider names |
+| [JS-0542](https://deepsource.com/directory/javascript/issues/JS-0542) | Require and specify a prefix for all service names |
+| [JS-0543](https://deepsource.com/directory/javascript/issues/JS-0543) | Require and specify a prefix for all value names |
+| [JS-0544](https://deepsource.com/directory/javascript/issues/JS-0544) | Require DI parameters to be sorted alphabetically |
+| [JS-0545](https://deepsource.com/directory/javascript/issues/JS-0545) | Require a consistent DI syntax |
+| [JS-0546](https://deepsource.com/directory/javascript/issues/JS-0546) | Unittest `inject` functions should only consist of assignments from injected values to describe block variables |
+| [JS-0547](https://deepsource.com/directory/javascript/issues/JS-0547) | Specify a consistent function style for components |
+| [JS-0548](https://deepsource.com/directory/javascript/issues/JS-0548) | Inconsistent order of module dependencies |
+| [JS-0549](https://deepsource.com/directory/javascript/issues/JS-0549) | use `factory()` instead of `service()` |
+| [JS-0550](https://deepsource.com/directory/javascript/issues/JS-0550) | Require all DI parameters to be located in their own line |
+| [JS-0551](https://deepsource.com/directory/javascript/issues/JS-0551) | Specify one of '$http', '$resource', 'Restangular' |
+| [JS-0552](https://deepsource.com/directory/javascript/issues/JS-0552) | Specify consistent use of `$scope.digest()` or `$scope.apply()` |
+| [JS-0553](https://deepsource.com/directory/javascript/issues/JS-0553) | Use `angular.element` instead of `$` or `jQuery` |
+| [JS-0554](https://deepsource.com/directory/javascript/issues/JS-0554) | Use `angular.isDefined` and `angular.isUndefined` instead of other undefined checks |
+| [JS-0555](https://deepsource.com/directory/javascript/issues/JS-0555) | Use `$document` instead of `document` |
+| [JS-0556](https://deepsource.com/directory/javascript/issues/JS-0556) | Use `angular.forEach` instead of native `Array.prototype.forEach` |
+| [JS-0557](https://deepsource.com/directory/javascript/issues/JS-0557) | Use `$interval` instead of `setInterval` |
+| [JS-0558](https://deepsource.com/directory/javascript/issues/JS-0558) | Consider using `ofangular.fromJson` and `angular.toJson` |
+| [JS-0559](https://deepsource.com/directory/javascript/issues/JS-0559) | Prefer using the `$log` service instead of the console methods |
+| [JS-0560](https://deepsource.com/directory/javascript/issues/JS-0560) | `angular.mock` method can be used directly |
+| [JS-0561](https://deepsource.com/directory/javascript/issues/JS-0561) | Detected wrapping of angular.element objects with jQuery or $ |
+| [JS-0562](https://deepsource.com/directory/javascript/issues/JS-0562) | Prefer using `$timeout` instead of `setTimeout` |
+| [JS-0563](https://deepsource.com/directory/javascript/issues/JS-0563) | Prefer to use `angular.isArray` instead of `typeof` comparisons |
+| [JS-0564](https://deepsource.com/directory/javascript/issues/JS-0564) | Prefer to use `angular.isDate` instead of `typeof` comparisons |
+| [JS-0565](https://deepsource.com/directory/javascript/issues/JS-0565) | Prefer to use `angular.isFunction` instead of `typeof` comparisons |
+| [JS-0566](https://deepsource.com/directory/javascript/issues/JS-0566) | Prefer using `angular.isNumber` instead of `typeof` comparisons |
+| [JS-0567](https://deepsource.com/directory/javascript/issues/JS-0567) | Prefer to use `angular.isObject` instead of `typeof` comparisons |
+| [JS-0568](https://deepsource.com/directory/javascript/issues/JS-0568) | Prefer to use `angular.isString` instead of `typeof` comparisons |
+| [JS-0569](https://deepsource.com/directory/javascript/issues/JS-0569) | Prefer to use `$window` instead of `window` |
+| [JS-0570](https://deepsource.com/directory/javascript/issues/JS-0570) | Check for common misspellings of `$on(‘destroy’, …)` for angular |
+| [JS-0571](https://deepsource.com/directory/javascript/issues/JS-0571) | Invalid lifecycle method in class |
+| [JS-0572](https://deepsource.com/directory/javascript/issues/JS-0572) | `@Attribute` decorator should not be used |
+| [JS-0573](https://deepsource.com/directory/javascript/issues/JS-0573) | Prevent explicit calls to lifecycle methods |
+| [JS-0574](https://deepsource.com/directory/javascript/issues/JS-0574) | Invalid naming of directive outputs |
+| [JS-0575](https://deepsource.com/directory/javascript/issues/JS-0575) | Found impure pipes |
+| [JS-0576](https://deepsource.com/directory/javascript/issues/JS-0576) | Missing `ChangeDetectionStrategy.OnPush` for angular codebase |
+| [JS-0577](https://deepsource.com/directory/javascript/issues/JS-0577) | Missing Banana-in-a-box template syntax |
+| [JS-0578](https://deepsource.com/directory/javascript/issues/JS-0578) | Invalid async pipe |
+| [JS-0579](https://deepsource.com/directory/javascript/issues/JS-0579) | Missing `providedIn` property |
+| [JS-0583](https://deepsource.com/directory/javascript/issues/JS-0583) | Disallows usage of forwardRef |
+| [JS-0584](https://deepsource.com/directory/javascript/issues/JS-0584) | Disallowed prefix for input names |
+| [JS-0585](https://deepsource.com/directory/javascript/issues/JS-0585) | `@Input` is renamed |
+| [JS-0588](https://deepsource.com/directory/javascript/issues/JS-0588) | Missing `readonly` for `@Output` |
+| [JS-0590](https://deepsource.com/directory/javascript/issues/JS-0590) | Cyclomatic complexity is more than allowed for the template |
+| [JS-0592](https://deepsource.com/directory/javascript/issues/JS-0592) | Missing component selector |
+| [JS-0593](https://deepsource.com/directory/javascript/issues/JS-0593) | Found `ViewEncapsulation.None` |
+| [JS-0594](https://deepsource.com/directory/javascript/issues/JS-0594) | Missing `@Pipe` decorator |
+| [JS-0595](https://deepsource.com/directory/javascript/issues/JS-0595) | Missing `PipeTransform` interface |
+| [JS-0598](https://deepsource.com/directory/javascript/issues/JS-0598) | Invalid suffix in `@Directive` |
+| [JS-0604](https://deepsource.com/directory/javascript/issues/JS-0604) | Found empty lifecycle methods |
+| [JS-0605](https://deepsource.com/directory/javascript/issues/JS-0605) | Prefer using `kebab-case` for custom event names |
+| [JS-0606](https://deepsource.com/directory/javascript/issues/JS-0606) | Avoid using arrow functions to define watcher |
+| [JS-0607](https://deepsource.com/directory/javascript/issues/JS-0607) | Prefer having synchronous computed properties |
+| [JS-0608](https://deepsource.com/directory/javascript/issues/JS-0608) | Duplication of field names is not allowed |
+| [JS-0609](https://deepsource.com/directory/javascript/issues/JS-0609) | Duplicate conditions in `v-if` / `v-else-if` |
+| [JS-0610](https://deepsource.com/directory/javascript/issues/JS-0610) | Avoid having duplicate attributes |
+| [JS-0611](https://deepsource.com/directory/javascript/issues/JS-0611) | Avoid mutation of component props |
+| [JS-0612](https://deepsource.com/directory/javascript/issues/JS-0612) | Parsing errors detected in `<template>` |
+| [JS-0613](https://deepsource.com/directory/javascript/issues/JS-0613) | Avoid overwriting reserved keys |
+| [JS-0614](https://deepsource.com/directory/javascript/issues/JS-0614) | Prefer function as component's `data` property |
+| [JS-0615](https://deepsource.com/directory/javascript/issues/JS-0615) | Avoid mutating variables inside computed properties |
+| [JS-0617](https://deepsource.com/directory/javascript/issues/JS-0617) | Found mustaches in `<textarea>` |
+| [JS-0618](https://deepsource.com/directory/javascript/issues/JS-0618) | Found unused registered components in templates |
+| [JS-0619](https://deepsource.com/directory/javascript/issues/JS-0619) | Avoid using `v-if` on the same element as `v-for` |
+| [JS-0620](https://deepsource.com/directory/javascript/issues/JS-0620) | Use `v-bind:is` in `<component>` elements |
+| [JS-0621](https://deepsource.com/directory/javascript/issues/JS-0621) | Prefer prop type to be a constructor |
+| [JS-0622](https://deepsource.com/directory/javascript/issues/JS-0622) | `render` function should return value |
+| [JS-0623](https://deepsource.com/directory/javascript/issues/JS-0623) | Always use `key` with `v-for` |
+| [JS-0628](https://deepsource.com/directory/javascript/issues/JS-0628) | Found invalid `v-bind` directive |
+| [JS-0629](https://deepsource.com/directory/javascript/issues/JS-0629) | Deprecation of Object Declaration on `data` |
+| [JS-0630](https://deepsource.com/directory/javascript/issues/JS-0630) | Found invalid `v-cloak` directives |
+| [JS-0631](https://deepsource.com/directory/javascript/issues/JS-0631) | Found invalid `v-else-if` directives |
+| [JS-0632](https://deepsource.com/directory/javascript/issues/JS-0632) | Found invalid `v-else` directives |
+| [JS-0633](https://deepsource.com/directory/javascript/issues/JS-0633) | Prefer having a valid `v-for` directive |
+| [JS-0634](https://deepsource.com/directory/javascript/issues/JS-0634) | Found invalid `v-html` directives |
+| [JS-0635](https://deepsource.com/directory/javascript/issues/JS-0635) | Found invalid `v-if` directives |
+| [JS-0636](https://deepsource.com/directory/javascript/issues/JS-0636) | Found invalid `v-model` directives |
+| [JS-0637](https://deepsource.com/directory/javascript/issues/JS-0637) | Found invalid `v-on` directives |
+| [JS-0638](https://deepsource.com/directory/javascript/issues/JS-0638) | Found invalid `v-once` directives |
+| [JS-0639](https://deepsource.com/directory/javascript/issues/JS-0639) | Found invalid `v-pre` directives |
+| [JS-0640](https://deepsource.com/directory/javascript/issues/JS-0640) | Found invalid `v-show` directives |
+| [JS-0641](https://deepsource.com/directory/javascript/issues/JS-0641) | Found invalid `v-slot` directives |
+| [JS-0642](https://deepsource.com/directory/javascript/issues/JS-0642) | Found invalid `v-text` directives |
+| [JS-0643](https://deepsource.com/directory/javascript/issues/JS-0643) | Avoid using deprecated lifecycle hooks |
+| [JS-0644](https://deepsource.com/directory/javascript/issues/JS-0644) | Avoid usage of deprecated `$listeners` on `v-on` |
+| [JS-0645](https://deepsource.com/directory/javascript/issues/JS-0645) | Avoid usage of deprecated `$scopedSlots` |
+| [JS-0646](https://deepsource.com/directory/javascript/issues/JS-0646) | Avoid usage of deprecated `$on`, `$off`, `$once` in events api |
+| [JS-0647](https://deepsource.com/directory/javascript/issues/JS-0647) | Deprecation of `destroyed` and `beforeDestroy` lifecycle hooks |
+| [JS-0648](https://deepsource.com/directory/javascript/issues/JS-0648) | Deprecation of functional template |
+| [JS-0649](https://deepsource.com/directory/javascript/issues/JS-0649) | Deprecation of `is` attribute on HTML elements |
+| [JS-0650](https://deepsource.com/directory/javascript/issues/JS-0650) | Deprecation of inline-template attribute |
+| [JS-0651](https://deepsource.com/directory/javascript/issues/JS-0651) | Deprecation of `scope` attribute |
+| [JS-0652](https://deepsource.com/directory/javascript/issues/JS-0652) | Deprecation of `slot` attribute |
+| [JS-0653](https://deepsource.com/directory/javascript/issues/JS-0653) | Deprecation of `slot-scope` attribute |
+| [JS-0654](https://deepsource.com/directory/javascript/issues/JS-0654) | Deprecation of `.sync` modifier on `v-bind` directive |
+| [JS-0655](https://deepsource.com/directory/javascript/issues/JS-0655) | Deprecation of `.native` modifiers |
+| [JS-0656](https://deepsource.com/directory/javascript/issues/JS-0656) | Deprecation of number (keycode) modifiers |
+| [JS-0657](https://deepsource.com/directory/javascript/issues/JS-0657) | Deprecation of `Vue.config.keyCodes` |
+| [JS-0658](https://deepsource.com/directory/javascript/issues/JS-0658) | Properties of `$slots` should be used as a function |
+| [JS-0659](https://deepsource.com/directory/javascript/issues/JS-0659) | Require control the display of the content inside `<transition>` |
+| [JS-0660](https://deepsource.com/directory/javascript/issues/JS-0660) | `emits` validator does not always return a boolean value |
+| [JS-0661](https://deepsource.com/directory/javascript/issues/JS-0661) | Should have valid `v-is` directives |
+| [JS-0662](https://deepsource.com/directory/javascript/issues/JS-0662) | Custom modifiers on `v-model` should not used on the component |
+| [JS-0664](https://deepsource.com/directory/javascript/issues/JS-0664) | Disallow adding an argument to `v-model` used in custom component |
+| [JS-0665](https://deepsource.com/directory/javascript/issues/JS-0665) | Should have valid `.sync` modifier on `v-bind` directives |
+| [JS-0679](https://deepsource.com/directory/javascript/issues/JS-0679) | Disallow variable declarations from shadowing variables declared in the outer scope |
+| [JS-0680](https://deepsource.com/directory/javascript/issues/JS-0680) | Prefer each component to be in its own file |
+| [JS-0682](https://deepsource.com/directory/javascript/issues/JS-0682) | Prefer default value for props |
+| [JS-0683](https://deepsource.com/directory/javascript/issues/JS-0683) | Require type definitions in props |
+| [JS-0688](https://deepsource.com/directory/javascript/issues/JS-0688) | Require emits option with name triggered by `$emit()` |
+| [JS-0690](https://deepsource.com/directory/javascript/issues/JS-0690) | Should have order of component top-level elements |
+| [JS-0691](https://deepsource.com/directory/javascript/issues/JS-0691) | Disallow unnecessary `<template>` |
+| [JS-0692](https://deepsource.com/directory/javascript/issues/JS-0692) | Disallow to pass multiple arguments to scoped slots |
+| [JS-0693](https://deepsource.com/directory/javascript/issues/JS-0693) | Use interpolation expressions instead of the `v-html` attribute |
+| [JS-0703](https://deepsource.com/directory/javascript/issues/JS-0703) | Should have inheritAttrs to be set to false when using v-bind=`$attrs` |
+| [JS-0704](https://deepsource.com/directory/javascript/issues/JS-0704) | Disallow the `<template>` `<script>` `<style>` block to be empty |
+| [JS-0707](https://deepsource.com/directory/javascript/issues/JS-0707) | Disallow the use of reserved names in component definitions |
+| [JS-0708](https://deepsource.com/directory/javascript/issues/JS-0708) | Disallow specific component option |
+| [JS-0709](https://deepsource.com/directory/javascript/issues/JS-0709) | Disallow specific attribute |
+| [JS-0710](https://deepsource.com/directory/javascript/issues/JS-0710) | Disallow specific argument in `v-bind` |
+| [JS-0712](https://deepsource.com/directory/javascript/issues/JS-0712) | Avoid `target='_blank'` attribute without `rel='noopener noreferrer'` |
+| [JS-0713](https://deepsource.com/directory/javascript/issues/JS-0713) | Disallow using components that are not registered inside templates |
+| [JS-0714](https://deepsource.com/directory/javascript/issues/JS-0714) | Disallow unsupported Vue.js syntax on the specified version |
+| [JS-0715](https://deepsource.com/directory/javascript/issues/JS-0715) | Disallow unused properties |
+| [JS-0716](https://deepsource.com/directory/javascript/issues/JS-0716) | Disallow unnecessary mustache interpolations |
+| [JS-0717](https://deepsource.com/directory/javascript/issues/JS-0717) | Disallow unnecessary `v-bind` directives |
+| [JS-0720](https://deepsource.com/directory/javascript/issues/JS-0720) | Require a name property in Vue components |
+| [JS-0726](https://deepsource.com/directory/javascript/issues/JS-0726) | Should have check on all arguments of methods and publish functions |
+| [JS-0727](https://deepsource.com/directory/javascript/issues/JS-0727) | Should not use global `Session` |
+| [JS-0728](https://deepsource.com/directory/javascript/issues/JS-0728) | Avoid using deprecated template lifecycle callback assignments |
+| [JS-0729](https://deepsource.com/directory/javascript/issues/JS-0729) | Prefer using `Meteor.defer` over `Meteor.setTimeout` |
+| [JS-0732](https://deepsource.com/directory/javascript/issues/JS-0732) | Prefer `Session.equals` in conditions |
+| [JS-0734](https://deepsource.com/directory/javascript/issues/JS-0734) | Should not use global `$()` Jquery |
+| [JS-0735](https://deepsource.com/directory/javascript/issues/JS-0735) | Prevent DOM lookup in template `onCreated` callback |
+| [JS-0736](https://deepsource.com/directory/javascript/issues/JS-0736) | Should not use template `parentData()` |
+| [JS-0737](https://deepsource.com/directory/javascript/issues/JS-0737) | Prefer meaningful alternative text |
+| [JS-0738](https://deepsource.com/directory/javascript/issues/JS-0738) | Prefer that anchors have content and the content is accessible to screen readers |
+| [JS-0739](https://deepsource.com/directory/javascript/issues/JS-0739) | Use valid anchors |
+| [JS-0740](https://deepsource.com/directory/javascript/issues/JS-0740) | Element with aria-activedescendant must be tabbable |
+| [JS-0741](https://deepsource.com/directory/javascript/issues/JS-0741) | Elements cannot use an invalid ARIA attribute |
+| [JS-0742](https://deepsource.com/directory/javascript/issues/JS-0742) | Invalid ARIA state and/or property values |
+| [JS-0743](https://deepsource.com/directory/javascript/issues/JS-0743) | Elements with ARIA roles must use a valid, non-abstract ARIA role |
+| [JS-0744](https://deepsource.com/directory/javascript/issues/JS-0744) | Non-visible DOM elements should not contain the `role` and/or `aria-*` props |
+| [JS-0745](https://deepsource.com/directory/javascript/issues/JS-0745) | The autocomplete should be correct |
+| [JS-0746](https://deepsource.com/directory/javascript/issues/JS-0746) | Prefer to accompany `onClick` with some elements |
+| [JS-0747](https://deepsource.com/directory/javascript/issues/JS-0747) | Prefer to have content in heading elements |
+| [JS-0748](https://deepsource.com/directory/javascript/issues/JS-0748) | Prefer to have lang prop in elements |
+| [JS-0749](https://deepsource.com/directory/javascript/issues/JS-0749) | Prefer to have a unique title in `<iframe>` |
+| [JS-0750](https://deepsource.com/directory/javascript/issues/JS-0750) | Prefer not to use words image, photo in image alt content |
+| [JS-0751](https://deepsource.com/directory/javascript/issues/JS-0751) | Interactive elements should be focusable |
+| [JS-0752](https://deepsource.com/directory/javascript/issues/JS-0752) | `label` tags should have a text label and an associated control |
+| [JS-0753](https://deepsource.com/directory/javascript/issues/JS-0753) | Use valid `lang` value on `html` attribute |
+| [JS-0754](https://deepsource.com/directory/javascript/issues/JS-0754) | Missing `<track>` in`<audio>` / `<video>` element |
+| [JS-0755](https://deepsource.com/directory/javascript/issues/JS-0755) | Consider using `onFocus/onBlur` with `onMouseOver/onMouseOut` event |
+| [JS-0756](https://deepsource.com/directory/javascript/issues/JS-0756) | `accessKey` property used |
+| [JS-0757](https://deepsource.com/directory/javascript/issues/JS-0757) | Prefer that `autoFocus` prop is not used on elements |
+| [JS-0758](https://deepsource.com/directory/javascript/issues/JS-0758) | Prefer that no distracting elements are used |
+| [JS-0759](https://deepsource.com/directory/javascript/issues/JS-0759) | Interactive elements should not be assigned non-interactive roles |
+| [JS-0760](https://deepsource.com/directory/javascript/issues/JS-0760) | Non-interactive elements assigned mouse/keyboard event listeners |
+| [JS-0761](https://deepsource.com/directory/javascript/issues/JS-0761) | Non-interactive elements should not be assigned interactive roles |
+| [JS-0762](https://deepsource.com/directory/javascript/issues/JS-0762) | `tabIndex` declared on a non-interactive element |
+| [JS-0764](https://deepsource.com/directory/javascript/issues/JS-0764) | Prefer explicit role property in HTML tags |
+| [JS-0765](https://deepsource.com/directory/javascript/issues/JS-0765) | Prefer that non-interactive, visible elements (such as <div>) that have click handlers use the role attribute |
+| [JS-0766](https://deepsource.com/directory/javascript/issues/JS-0766) | Elements with ARIA roles must have all required attributes for that role |
+| [JS-0767](https://deepsource.com/directory/javascript/issues/JS-0767) | Prefer that elements with explicit or implicit roles defined contain only aria-* properties supported by that role |
+| [JS-0768](https://deepsource.com/directory/javascript/issues/JS-0768) | The `scope` scope should be used only on `<th>` elements |
+| [JS-0769](https://deepsource.com/directory/javascript/issues/JS-0769) | Prefer `tabIndex` value is not greater than zero |
+| [JS-0770](https://deepsource.com/directory/javascript/issues/JS-0770) | Should not use `needs` to load other controllers |
+| [JS-0771](https://deepsource.com/directory/javascript/issues/JS-0771) | Should not use `component#sendAction` |
+| [JS-0772](https://deepsource.com/directory/javascript/issues/JS-0772) | Don’t use jQuery without the Ember Run Loop |
+| [JS-0774](https://deepsource.com/directory/javascript/issues/JS-0774) | Should not use Arrow functions |
+| [JS-0775](https://deepsource.com/directory/javascript/issues/JS-0775) | Should not use assignment on untracked property |
+| [JS-0776](https://deepsource.com/directory/javascript/issues/JS-0776) | Avoid using `this.attrs` to denote properties |
+| [JS-0777](https://deepsource.com/directory/javascript/issues/JS-0777) | Should not use `attrs` in ember hooks |
+| [JS-0779](https://deepsource.com/directory/javascript/issues/JS-0779) | Should not use controller in routes |
+| [JS-0780](https://deepsource.com/directory/javascript/issues/JS-0780) | Avoid using `@each` in deeply nested computed property |
+| [JS-0782](https://deepsource.com/directory/javascript/issues/JS-0782) | Should not use `this._super` |
+| [JS-0783](https://deepsource.com/directory/javascript/issues/JS-0783) | `Ember.testing` not allowed in modules scope |
+| [JS-0784](https://deepsource.com/directory/javascript/issues/JS-0784) | Don't use Ember's `function` prototype |
+| [JS-0785](https://deepsource.com/directory/javascript/issues/JS-0785) | Should not use `getWithDefault` |
+| [JS-0786](https://deepsource.com/directory/javascript/issues/JS-0786) | Found usage of deprecated `get/getProperties` on Ember Objects |
+| [JS-0787](https://deepsource.com/directory/javascript/issues/JS-0787) | Do not use global `$` or `jQuery` |
+| [JS-0788](https://deepsource.com/directory/javascript/issues/JS-0788) | Incorrect calls with inline anonymous functions |
+| [JS-0789](https://deepsource.com/directory/javascript/issues/JS-0789) | Incorrect computed macros |
+| [JS-0790](https://deepsource.com/directory/javascript/issues/JS-0790) | Found Ember's debug functions in wrong order |
+| [JS-0791](https://deepsource.com/directory/javascript/issues/JS-0791) | Invalid Dependent Keys |
+| [JS-0792](https://deepsource.com/directory/javascript/issues/JS-0792) | Invalid use of test waiters |
+| [JS-0793](https://deepsource.com/directory/javascript/issues/JS-0793) | Should not use JQuery |
+| [JS-0794](https://deepsource.com/directory/javascript/issues/JS-0794) | Should not use legacy test waiters |
+| [JS-0795](https://deepsource.com/directory/javascript/issues/JS-0795) | Should not use mixins |
+| [JS-0797](https://deepsource.com/directory/javascript/issues/JS-0797) | Should not use `setupOnerror` in `before`/`beforeEach` |
+| [JS-0798](https://deepsource.com/directory/javascript/issues/JS-0798) | Should not use Observers |
+| [JS-0799](https://deepsource.com/directory/javascript/issues/JS-0799) | Don't use import paths from `ember-cli-shims` |
+| [JS-0800](https://deepsource.com/directory/javascript/issues/JS-0800) | Should not use `.on()` |
+| [JS-0801](https://deepsource.com/directory/javascript/issues/JS-0801) | Should not use `pauseTest()` in tests |
+| [JS-0803](https://deepsource.com/directory/javascript/issues/JS-0803) | Don't use constructs or configuration that use the restricted resolver in tests |
+| [JS-0804](https://deepsource.com/directory/javascript/issues/JS-0804) | Should not use side effects |
+| [JS-0805](https://deepsource.com/directory/javascript/issues/JS-0805) | Should use `async/await` |
+| [JS-0806](https://deepsource.com/directory/javascript/issues/JS-0806) | No importing of test files |
+| [JS-0807](https://deepsource.com/directory/javascript/issues/JS-0807) | Use `module` instead of `moduleFor` |
+| [JS-0808](https://deepsource.com/directory/javascript/issues/JS-0808) | Use `render`/`clearRender` instead of `this.render`/`this.clearRender` |
+| [JS-0809](https://deepsource.com/directory/javascript/issues/JS-0809) | Disallow unnecessary route `path` option |
+| [JS-0810](https://deepsource.com/directory/javascript/issues/JS-0810) | Should not use Volatile Computed Properties |
+| [JS-0811](https://deepsource.com/directory/javascript/issues/JS-0811) | Prefer Ember test helpers |
+| [JS-0812](https://deepsource.com/directory/javascript/issues/JS-0812) | Should use computed macros |
+| [JS-0813](https://deepsource.com/directory/javascript/issues/JS-0813) | Computed property should have property dependencies |
+| [JS-0814](https://deepsource.com/directory/javascript/issues/JS-0814) | Always return a value from a computed property function |
+| [JS-0815](https://deepsource.com/directory/javascript/issues/JS-0815) | Missing `_super` in `init` lifecycle hooks |
+| [JS-0816](https://deepsource.com/directory/javascript/issues/JS-0816) | Should use snake case for dynamic route segments |
+| [JS-0818](https://deepsource.com/directory/javascript/issues/JS-0818) | Migrate `ember-data` to `@ember-data` |
+| [JS-0819](https://deepsource.com/directory/javascript/issues/JS-0819) | Should not use arrays and Objects as default properties |
+| [JS-0820](https://deepsource.com/directory/javascript/issues/JS-0820) | Detected the violation of rules of hooks |
+| [JS-0822](https://deepsource.com/directory/javascript/issues/JS-0822) | Detected calls to `buffer` with `noAssert` flag set |
+| [JS-0833](https://deepsource.com/directory/javascript/issues/JS-0833) | Syntax error |
+| [JS-A1000](https://deepsource.com/directory/javascript/issues/JS-A1000) | Audit: Found insecure randomness in initialization of sensitive data |
+| [JS-A1001](https://deepsource.com/directory/javascript/issues/JS-A1001) | Audit: Storing or accessing files from a publicly accessible directory is vulnerable to information disclosure |
+| [JS-A1002](https://deepsource.com/directory/javascript/issues/JS-A1002) | Audit: Regex range is too permissive |
+| [JS-A1003](https://deepsource.com/directory/javascript/issues/JS-A1003) | Audit: Unsanitized user input supplied to `cat` command is prone to command injection |
+| [JS-A1004](https://deepsource.com/directory/javascript/issues/JS-A1004) | Audit: Unsanitized user input passed to server logs |
+| [JS-A1005](https://deepsource.com/directory/javascript/issues/JS-A1005) | Audit: Unsanitized external input passed to a templating engine is prone to vulnerabilities |
+| [JS-A1006](https://deepsource.com/directory/javascript/issues/JS-A1006) | Audit: Avoid exposing server-side errors to client |
+| [JS-A1007](https://deepsource.com/directory/javascript/issues/JS-A1007) | Audit: Unsanitized external input used with Electron's shell module is prone to vulnerabilities |
+| [JS-A1008](https://deepsource.com/directory/javascript/issues/JS-A1008) | Audit: cookie in HTTP response is vulnerable to session-fixation |
+| [JS-A1009](https://deepsource.com/directory/javascript/issues/JS-A1009) | Audit: Query is potentially vulnerable to SQL injection |
+| [JS-B002](https://deepsource.com/directory/javascript/issues/JS-B002) | Found `this` keyword outside of classes |
+| [JS-B003](https://deepsource.com/directory/javascript/issues/JS-B003) | Unused expressions found |
+| [JS-C1000](https://deepsource.com/directory/javascript/issues/JS-C1000) | Avoid using multiline strings |
+| [JS-C1001](https://deepsource.com/directory/javascript/issues/JS-C1001) | Found unnecessarily complex import statement |
+| [JS-C1002](https://deepsource.com/directory/javascript/issues/JS-C1002) | Found short variable name |
+| [JS-C1003](https://deepsource.com/directory/javascript/issues/JS-C1003) | Avoid using wildcard imports |
+| [JS-C1004](https://deepsource.com/directory/javascript/issues/JS-C1004) | Use shorthand promise methods |
+| [JS-D002](https://deepsource.com/directory/javascript/issues/JS-D002) | Misconfigured CORS in express |
+| [JS-D003](https://deepsource.com/directory/javascript/issues/JS-D003) | Found weak hashing functions |
+| [JS-D004](https://deepsource.com/directory/javascript/issues/JS-D004) | Found anonymous functions |
+| [JS-D006](https://deepsource.com/directory/javascript/issues/JS-D006) | Found bad matching pattern |
+| [JS-D007](https://deepsource.com/directory/javascript/issues/JS-D007) | Bad usage of `RegExp#exec` and `String#match` |
+| [JS-D008](https://deepsource.com/directory/javascript/issues/JS-D008) | Unused return value from `Array`/`Object` prototype method |
+| [JS-D010](https://deepsource.com/directory/javascript/issues/JS-D010) | Missing `sandbox` in iframe |
+| [JS-D012](https://deepsource.com/directory/javascript/issues/JS-D012) | Invalid lifecycle parameter name |
+| [JS-D013](https://deepsource.com/directory/javascript/issues/JS-D013) | Invalid `.charAt` comparison |
+| [JS-D014](https://deepsource.com/directory/javascript/issues/JS-D014) | Disallows use of posix in regex |
+| [JS-D015](https://deepsource.com/directory/javascript/issues/JS-D015) | Audit: Insecure cookie |
+| [JS-D017](https://deepsource.com/directory/javascript/issues/JS-D017) | Unsafe permissions set on a file |
+| [JS-D018](https://deepsource.com/directory/javascript/issues/JS-D018) | Audit: Forwarding IP while setting proxies in the HTTP server |
+| [JS-D019](https://deepsource.com/directory/javascript/issues/JS-D019) | Audit: Insecure clear text protocol |
+| [JS-D020](https://deepsource.com/directory/javascript/issues/JS-D020) | Audit: Allowing dotfiles during static file serving can be sensitive |
+| [JS-D022](https://deepsource.com/directory/javascript/issues/JS-D022) | XML parsing may be vulnerable to XXE attacks |
+| [JS-D023](https://deepsource.com/directory/javascript/issues/JS-D023) | Unsafe argument to `child_process` |
+| [JS-D024](https://deepsource.com/directory/javascript/issues/JS-D024) | Unsafe content security policy |
+| [JS-D025](https://deepsource.com/directory/javascript/issues/JS-D025) | Avoid the use of `Buffer()` and `Buffer#allocUnsafe()` |
+| [JS-D026](https://deepsource.com/directory/javascript/issues/JS-D026) | Avoid using the `Buffer()` constructor |
+| [JS-D1001](https://deepsource.com/directory/javascript/issues/JS-D1001) | Documentation comments not found for functions and classes |
+| [JS-E1000](https://deepsource.com/directory/javascript/issues/JS-E1000) | Avoid using `process.server`, `process.client` and `process.browser` in client side hooks |
+| [JS-E1001](https://deepsource.com/directory/javascript/issues/JS-E1001) | Avoid using `window/document` in `created/beforeCreate` hooks |
+| [JS-E1002](https://deepsource.com/directory/javascript/issues/JS-E1002) | `next/document` import detected outside of `pages/_document.js` |
+| [JS-E1003](https://deepsource.com/directory/javascript/issues/JS-E1003) | `next/head` import detected in `pages/_document.js` |
+| [JS-E1004](https://deepsource.com/directory/javascript/issues/JS-E1004) | Avoid having repeated named exports or default exports |
+| [JS-E1007](https://deepsource.com/directory/javascript/issues/JS-E1007) | Found import declaration with no export name |
+| [JS-E1009](https://deepsource.com/directory/javascript/issues/JS-E1009) | Found mutable exports |
+| [JS-E1010](https://deepsource.com/directory/javascript/issues/JS-E1010) | Found unresolved module being referenced in import statements |
+| [JS-P1000](https://deepsource.com/directory/javascript/issues/JS-P1000) | Avoid using `settled()` after `ember-test-helpers` |
+| [JS-P1001](https://deepsource.com/directory/javascript/issues/JS-P1001) | Found empty glimmer component classes |
+| [JS-P1002](https://deepsource.com/directory/javascript/issues/JS-P1002) | Duplicate `polyfills` from `Polyfill.io` |
+| [JS-P1003](https://deepsource.com/directory/javascript/issues/JS-P1003) | Found usage of exported name as property of default import |
+| [JS-R1000](https://deepsource.com/directory/javascript/issues/JS-R1000) | Found multiple import of the same path |
+| [JS-R1001](https://deepsource.com/directory/javascript/issues/JS-R1001) | Self import detected |
+| [JS-R1002](https://deepsource.com/directory/javascript/issues/JS-R1002) | Found unused objects |
+| [JS-R1003](https://deepsource.com/directory/javascript/issues/JS-R1003) | Call to Function object |
+| [JS-R1004](https://deepsource.com/directory/javascript/issues/JS-R1004) | Useless template literal found |
+| [JS-R1005](https://deepsource.com/directory/javascript/issues/JS-R1005) | Function with cyclomatic complexity higher than threshold |
+| [JS-S0010](https://deepsource.com/directory/javascript/issues/JS-S0010) | Potential shell argument injection vulnerability |
+| [JS-S0011](https://deepsource.com/directory/javascript/issues/JS-S0011) | Vulnerable VM code execution |
+| [JS-S1000](https://deepsource.com/directory/javascript/issues/JS-S1000) | Found potentially unsafe deserialization |
+| [JS-S1001](https://deepsource.com/directory/javascript/issues/JS-S1001) | Avoid insecure HTTP header configuration for nosniffing header |
+| [JS-S1002](https://deepsource.com/directory/javascript/issues/JS-S1002) | Avoid insecure HTTP strict transport security |
+| [JS-S1003](https://deepsource.com/directory/javascript/issues/JS-S1003) | Avoid insecure dns prefetch control configuration for helmet |
+| [JS-S1004](https://deepsource.com/directory/javascript/issues/JS-S1004) | Disable `X-POWERED-BY` HTTP header |
+| [JS-S1005](https://deepsource.com/directory/javascript/issues/JS-S1005) | Avoid using deprecated or outdated libraries |
+| [JS-S1006](https://deepsource.com/directory/javascript/issues/JS-S1006) | Found disabled `EXPECT-CT` Header |
+| [JS-S1007](https://deepsource.com/directory/javascript/issues/JS-S1007) | Found unsafe method `htmlSafe()` |
+| [JS-S1008](https://deepsource.com/directory/javascript/issues/JS-S1008) | JSON Web Token (JWT) not signed with a cipher algorithm |
+| [JS-S1009](https://deepsource.com/directory/javascript/issues/JS-S1009) | Usage of an insecure TLS protocol version |
+| [JS-S1010](https://deepsource.com/directory/javascript/issues/JS-S1010) | Found code vulnerable to shell command injection |
+| [JS-S1011](https://deepsource.com/directory/javascript/issues/JS-S1011) | Detected Unsafe referrer policy |
+| [JS-S1012](https://deepsource.com/directory/javascript/issues/JS-S1012) | Audit: insecure assignment to `innerHTML` property |
+| [JS-S1013](https://deepsource.com/directory/javascript/issues/JS-S1013) | `ajv` configuration is vulnerable to DoS attacks |
+| [JS-S1014](https://deepsource.com/directory/javascript/issues/JS-S1014) | Missing target origin in cross-origin communication |
+| [JS-S1015](https://deepsource.com/directory/javascript/issues/JS-S1015) | Insecure web security preferences found in Electron |
+| [JS-S1016](https://deepsource.com/directory/javascript/issues/JS-S1016) | Array index possibly out of bounds |
+| [JS-S1017](https://deepsource.com/directory/javascript/issues/JS-S1017) | Certificate validation is disabled in TLS connection |
+| [JS-S1018](https://deepsource.com/directory/javascript/issues/JS-S1018) | Insecure express middleware path |
+| [JS-S1019](https://deepsource.com/directory/javascript/issues/JS-S1019) | Insecure node integration preferences found in Electron |
+| [JS-S1020](https://deepsource.com/directory/javascript/issues/JS-S1020) | Context isolation is disabled in Electron |
+| [JS-S1021](https://deepsource.com/directory/javascript/issues/JS-S1021) | Found hardcoded credentials in source code |
+| [JS-S1022](https://deepsource.com/directory/javascript/issues/JS-S1022) | Strict Contextual Escaping (SCE) is disabled in AngularJS |
+| [JS-S1023](https://deepsource.com/directory/javascript/issues/JS-S1023) | Detected insecure whitelisting of URLs in AngularJS |
+| [JS-S1024](https://deepsource.com/directory/javascript/issues/JS-S1024) | Found error handling middleware in production |
+| [JS-T1000](https://deepsource.com/directory/javascript/issues/JS-T1000) | Intersection or union definition have duplicate types |
+| [JS-T1001](https://deepsource.com/directory/javascript/issues/JS-T1001) | Optional property in interface has an 'undefined' type |
+| [JS-V001](https://deepsource.com/directory/javascript/issues/JS-V001) | Found `key` attribute on `<template v-for>` |
+| [JS-V002](https://deepsource.com/directory/javascript/issues/JS-V002) | Found `key` of `<template v-for>` on child |
+| [JS-V003](https://deepsource.com/directory/javascript/issues/JS-V003) | Found `this` in props default functions |
+| [JS-V004](https://deepsource.com/directory/javascript/issues/JS-V004) | Invalid `ref` as operand |
+| [JS-V005](https://deepsource.com/directory/javascript/issues/JS-V005) | Invalid destructuring of `props` |
+| [JS-V006](https://deepsource.com/directory/javascript/issues/JS-V006) | Invalid lifecycle hooks |
+| [JS-V007](https://deepsource.com/directory/javascript/issues/JS-V007) | Invalid `watch` function |
+| [JS-V008](https://deepsource.com/directory/javascript/issues/JS-V008) | Prefer to use dot notation whenever possible |
+| [JS-V009](https://deepsource.com/directory/javascript/issues/JS-V009) | Prefer the use of `===` and `!==` over `==` and `!=` |
+| [JS-V011](https://deepsource.com/directory/javascript/issues/JS-V011) | Require template literals instead of string concatenation |
+| [JS-V014](https://deepsource.com/directory/javascript/issues/JS-V014) | Invalid calls after `await` |
+| [JS-W1000](https://deepsource.com/directory/javascript/issues/JS-W1000) | Avoid importing of test support files into non-test code |
+| [JS-W1001](https://deepsource.com/directory/javascript/issues/JS-W1001) | Found deprecated function `tryInvoke()` |
+| [JS-W1002](https://deepsource.com/directory/javascript/issues/JS-W1002) | Found duplicate routing paths |
+| [JS-W1003](https://deepsource.com/directory/javascript/issues/JS-W1003) | Found deprecated Ember string prototype extensive methods |
+| [JS-W1004](https://deepsource.com/directory/javascript/issues/JS-W1004) | Found invalid css selector in test helpers |
+| [JS-W1005](https://deepsource.com/directory/javascript/issues/JS-W1005) | Avoid using `currentRouteName()` test helper |
+| [JS-W1006](https://deepsource.com/directory/javascript/issues/JS-W1006) | Using `fetch()` without importing module |
+| [JS-W1007](https://deepsource.com/directory/javascript/issues/JS-W1007) | Avoid using on commonjs in `nuxt.config.js` |
+| [JS-W1008](https://deepsource.com/directory/javascript/issues/JS-W1008) | Use of deprecated `context` methods detected |
+| [JS-W1009](https://deepsource.com/directory/javascript/issues/JS-W1009) | Inconsistent font-display for Google Fonts |
+| [JS-W1010](https://deepsource.com/directory/javascript/issues/JS-W1010) | Consider using `preconnect` with Google Fonts |
+| [JS-W1011](https://deepsource.com/directory/javascript/issues/JS-W1011) | Avoid using `this` in `asyncData` and `fetch` hooks |
+| [JS-W1012](https://deepsource.com/directory/javascript/issues/JS-W1012) | Avoid using `setTimeout/setInterval` in `asyncData/fetch` |
+| [JS-W1013](https://deepsource.com/directory/javascript/issues/JS-W1013) | Use `head` property in component as a function |
+| [JS-W1014](https://deepsource.com/directory/javascript/issues/JS-W1014) | `<a>` tag used without a `Link` component |
+| [JS-W1015](https://deepsource.com/directory/javascript/issues/JS-W1015) | Avoid using the `<img>` tag |
+| [JS-W1017](https://deepsource.com/directory/javascript/issues/JS-W1017) | Synchronous script loading detected |
+| [JS-W1018](https://deepsource.com/directory/javascript/issues/JS-W1018) | Avoid using `<title>` with `Head` from `next/document` |
+| [JS-W1020](https://deepsource.com/directory/javascript/issues/JS-W1020) | Consider using `passhref` attribute with `Link` component |
+| [JS-W1021](https://deepsource.com/directory/javascript/issues/JS-W1021) | Avoid adding stylesheet manually |
+| [JS-W1023](https://deepsource.com/directory/javascript/issues/JS-W1023) | Multiple `<Head>` detected in `pages/document.js` |
+| [JS-W1028](https://deepsource.com/directory/javascript/issues/JS-W1028) | Use default imports for only default exports |
+| [JS-W1029](https://deepsource.com/directory/javascript/issues/JS-W1029) | Found usage of deprecated name |
+| [JS-W1030](https://deepsource.com/directory/javascript/issues/JS-W1030) | Use of comma or logical OR operators in switch cases |
+| [JS-W1031](https://deepsource.com/directory/javascript/issues/JS-W1031) | Bad collection size comparison |
+| [JS-W1032](https://deepsource.com/directory/javascript/issues/JS-W1032) | Found duplicate assignments |
+| [JS-W1033](https://deepsource.com/directory/javascript/issues/JS-W1033) | Found non-existent assignment operators |
+| [JS-W1034](https://deepsource.com/directory/javascript/issues/JS-W1034) | Found usage of href with NuxtLink component |
+| [JS-W1035](https://deepsource.com/directory/javascript/issues/JS-W1035) | Found control characters in regular expression |
+| [JS-W1036](https://deepsource.com/directory/javascript/issues/JS-W1036) | Found confusing labels inside switch |
+| [JS-W1037](https://deepsource.com/directory/javascript/issues/JS-W1037) | Found control characters in regular expression |
+| [JS-W1038](https://deepsource.com/directory/javascript/issues/JS-W1038) | Too many arguments passed to function call |
+| [JS-W1039](https://deepsource.com/directory/javascript/issues/JS-W1039) | Found useless assertions in test |
+| [JS-W1040](https://deepsource.com/directory/javascript/issues/JS-W1040) | Found flawed string comparison |
+| [JS-W1041](https://deepsource.com/directory/javascript/issues/JS-W1041) | Found complex boolean return |
+| [JS-W1042](https://deepsource.com/directory/javascript/issues/JS-W1042) | Found trailing undefined in function call |
+| [JS-W1043](https://deepsource.com/directory/javascript/issues/JS-W1043) | Found redundant literal in a logical expression |
+| [JS-W1044](https://deepsource.com/directory/javascript/issues/JS-W1044) | Logical operator can be refactored to optional chain |
+| [JS-W1045](https://deepsource.com/directory/javascript/issues/JS-W1045) | Found redundant return statement |

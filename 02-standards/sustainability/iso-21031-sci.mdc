@@ -1,0 +1,29 @@
+---
+id: ISO-21031-SCI
+priority: P2
+reference: "ISO/IEC 21031 Software Carbon Intensity"
+description: "SCI principles; operational measurement deferred"
+globs: ["packages/**"]
+alwaysApply: false
+---
+
+# ISO/IEC 21031 — Software Carbon Intensity (SCI)
+
+SCI formula (simplified): **SCI = ((E × I) + M) / R**
+
+| Variable | Meaning |
+|----------|---------|
+| **E** | Energy consumed by software |
+| **I** | Grid carbon intensity |
+| **M** | Embodied emissions (hardware) |
+| **R** | Functional unit (e.g. one form render) |
+
+## What the host project measures today
+
+**Green Readiness** (Storybook `Sustainability.mdx`) is a **development proxy** — audit pass rate, bundle goals, pattern coverage. It is **not** SCI and does not report g CO₂e.
+
+## Deferred
+
+Operational SCI requires production/runtime energy data, regional grid factors, and a defined functional unit. Document in dashboard as `sci.status: deferred` until observability exists.
+
+Principle tests may use prefix `SCI-PRINCIPLE-` for documentation-only rows in `@sustainability` catalog.

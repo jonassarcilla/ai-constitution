@@ -1,0 +1,28 @@
+---
+id: SUSTAINABILITY-ROOT
+priority: P2
+reference: "GSF Patterns | ISO/IEC 21031 | bundle-size | granular-rendering"
+description: "Pointer to green-coding / sustainability framework rules; use sustainability/README.mdc"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+# Sustainability standards (index)
+
+This file is a **router stub**. Sustainability rules live under [`sustainability/`](./sustainability/README.mdc).
+
+**Start here:** [`sustainability/README.mdc`](./sustainability/README.mdc) (`SUSTAINABILITY-INDEX`).
+
+**Requirement IDs:** match `@sustainability` Vitest test prefixes — `GSF-{category}-{slug}`, `BUNDLE-{id}-{slug}`, `SCI-PRINCIPLE-{slug}`.
+
+**Distinct from:** WCAG / SOC 2 (`@compliance`) and OWASP ASVS (`@security`).
+
+## Topics
+
+| Topic | Index |
+|-------|-------|
+| **GSF patterns** | [`gsf-patterns.mdc`](./sustainability/gsf-patterns.mdc) |
+| **Internal mapping** | [`internal-mapping.mdc`](./sustainability/internal-mapping.mdc) |
+| **ISO 21031 SCI** | [`iso-21031-sci.mdc`](./sustainability/iso-21031-sci.mdc) |
+| **WSG (deferred)** | [`wsg-web.mdc`](./sustainability/wsg-web.mdc) |
+| **Governance** | [`governance.mdc`](./sustainability/governance.mdc) |

@@ -1,0 +1,31 @@
+---
+id: COMPLIANCE-WCAG-INDEX
+priority: P1
+reference: "WCAG 2.1 | W3C Web Content Accessibility Guidelines"
+description: "Trigger when citing WCAG success criteria for @compliance accessibility tests"
+globs: ["packages/react/*/src/**", "apps/**/src/**"]
+alwaysApply: false
+---
+
+# COMPLIANCE-WCAG-INDEX: WCAG 2.x
+
+**Source:** [WCAG 2.1](https://www.w3.org/TR/WCAG21/) (W3C Recommendation). **Index:** [compliance/README.mdc](../README.mdc).
+
+**Requirement IDs:** `WCAG-{version}-{principle}.{guideline}.{criterion}` (e.g. `WCAG-2.1-1.3.1`).
+
+Pair with [`a11y.mdc`](../../a11y.mdc) (`A11Y-001`) for APG patterns and Storybook a11y addon scans.
+
+## Principle index
+
+| ID | Principle | Guidelines | File |
+|----|-----------|------------|------|
+| COMPLIANCE-WCAG-V01-001 | 1 Perceivable | 1.1–1.4 | [`V01-perceivable.mdc`](./V01-perceivable.mdc) |
+| COMPLIANCE-WCAG-V02-001 | 2 Operable | 2.1–2.5 | [`V02-operable.mdc`](./V02-operable.mdc) |
+| COMPLIANCE-WCAG-V03-001 | 3 Understandable | 3.1–3.3 | [`V03-understandable.mdc`](./V03-understandable.mdc) |
+| COMPLIANCE-WCAG-V04-001 | 4 Robust | 4.1 | [`V04-robust.mdc`](./V04-robust.mdc) |
+
+## Composer usage
+
+```text
+Verify landmark naming per @docs/defaults/02-standards/compliance/wcag/V01-perceivable.mdc (WCAG-2.1-1.3.1).
+```

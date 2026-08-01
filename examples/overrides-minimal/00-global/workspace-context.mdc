@@ -1,0 +1,41 @@
+---
+id: HOST-WS-001
+priority: P1
+reference: "Host monorepo | cursor-rules-index"
+description: "Trigger when starting any task in this repository; load rule index and package map before coding"
+globs: ["packages/**", "apps/**", "scripts/**", "src/**"]
+alwaysApply: true
+---
+
+# HOST-WS-001: Workspace context
+
+**Precedence:** `docs/overrides/` > `docs/defaults/` > none.
+
+**Rule index:** [`cursor-rules-index.mdc`](./cursor-rules-index.mdc).  
+**Defaults registry:** [`../../defaults/00-global/defaults-index.mdc`](../../defaults/00-global/defaults-index.mdc).  
+**Meta:** [`../../defaults/00-global/meta-rules.mdc`](../../defaults/00-global/meta-rules.mdc).
+
+## Agent playbook
+
+#### WS-004
+
+This file is the **only** `alwaysApply: true` Cursor rule. On every session, treat root **`AGENT.md`** as mandatory unless the user overrides in chat. **`AGENT.md` wins** over conflicting `.mdc` rules.
+
+## Monorepo map
+
+#### WS-001
+
+| Path | Package / surface |
+|------|-------------------|
+| `packages/*` | Libraries (edit me) |
+| `apps/*` | Deployable apps (edit me) |
+
+## Default `@` bundles
+
+#### WS-002
+
+| Task | Pin these rules |
+|------|-----------------|
+| TypeScript / lint | `@docs/defaults/02-standards/typescript.mdc` (`TS-001`), `@docs/defaults/02-standards/biome.mdc` (`BIOME-001`) |
+| PR review | `@docs/defaults/02-standards/code-review.mdc` (`CR-001`) |
+| Security (web) | `@docs/defaults/02-standards/security/owasp-asvs/README.mdc` + chapter |

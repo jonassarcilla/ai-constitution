@@ -1,0 +1,35 @@
+---
+id: WSTG-ROOT
+priority: P1
+reference: "OWASP WSTG v4.2"
+description: "Pointer to OWASP WSTG v4.2 category rules; use security/owasp-wstg/README.mdc or W01–W12 files"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+# OWASP WSTG v4.2 (index)
+
+This file is a **router stub**. WSTG content lives under [`security/owasp-wstg/`](./security/owasp-wstg/README.mdc).
+
+**Start here:** [`security/owasp-wstg/README.mdc`](./security/owasp-wstg/README.mdc) (`WSTG-INDEX`).
+
+**Test IDs:** `WSTG-v42-{CATEGORY}-{NN}` (e.g. `WSTG-v42-INPV-01`).
+
+**Regenerate chapters:** `node scripts/sync-wstg-mdc.mjs` (or `bun run sync:wstg-mdc`).
+
+## Categories (WSTG v4.2)
+
+| ID | File |
+|----|------|
+| `WSTG-W01-INFO-001` | [`W01-information-gathering.mdc`](./security/owasp-wstg/W01-information-gathering.mdc) |
+| `WSTG-W02-CONF-001` | [`W02-configuration-and-deployment.mdc`](./security/owasp-wstg/W02-configuration-and-deployment.mdc) |
+| `WSTG-W03-IDNT-001` | [`W03-identity-management.mdc`](./security/owasp-wstg/W03-identity-management.mdc) |
+| `WSTG-W04-ATHN-001` | [`W04-authentication-testing.mdc`](./security/owasp-wstg/W04-authentication-testing.mdc) |
+| `WSTG-W05-ATHZ-001` | [`W05-authorization-testing.mdc`](./security/owasp-wstg/W05-authorization-testing.mdc) |
+| `WSTG-W06-SESS-001` | [`W06-session-management-testing.mdc`](./security/owasp-wstg/W06-session-management-testing.mdc) |
+| `WSTG-W07-INPV-001` | [`W07-input-validation.mdc`](./security/owasp-wstg/W07-input-validation.mdc) |
+| `WSTG-W08-ERRH-001` | [`W08-error-handling.mdc`](./security/owasp-wstg/W08-error-handling.mdc) |
+| `WSTG-W09-CRYP-001` | [`W09-weak-cryptography.mdc`](./security/owasp-wstg/W09-weak-cryptography.mdc) |
+| `WSTG-W10-BUSL-001` | [`W10-business-logic.mdc`](./security/owasp-wstg/W10-business-logic.mdc) |
+| `WSTG-W11-CLNT-001` | [`W11-client-side-testing.mdc`](./security/owasp-wstg/W11-client-side-testing.mdc) |
+| `WSTG-W12-APIT-001` | [`W12-api-testing.mdc`](./security/owasp-wstg/W12-api-testing.mdc) |

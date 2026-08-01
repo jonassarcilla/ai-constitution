@@ -1,0 +1,42 @@
+---
+id: TS-RESULT-001
+priority: P1
+reference: @screamform/core Result
+description: Trigger when using Result vs exceptions, screamForm outcomes, or validation error types
+alwaysApply: false
+---
+
+**Shard:** [`README.mdc`](./README.mdc). **Router:** [`../typescript.mdc`](../typescript.mdc).
+
+
+## Result pattern (explicit errors)
+
+#### TS-011
+
+
+Use a **Result** type for failures the caller is expected to handle—so outcomes stay **visible in the type system** instead of relying on `throw` / `catch` alone. Background: [Functional error handling in Node.js with the Result pattern](https://thetshaped.dev/p/functional-error-handling-in-nodejs-with-the-result-pattern) (T‑Shaped Dev).
+
+### Shape
+
+Prefer a **discriminated union** on a boolean tag (e.g. **`ok`**) so TypeScript narrows correctly:
+
+- **Success:** `{ ok: true; value: T }`
+- **Failure:** `{ ok: false; error: E }`
+
+Expose small factories and guards (**`ok`**, **`err`**, **`isOk`**, **`isErr`**) from one module so call sites stay consistent. **`void`** success is fine (**`value`** may be `undefined`).
+
+### When to use Result vs exceptions
+
+| Use **Result** | Use **exceptions** |
+|----------------|-------------------|
+| Validation outcomes, schema **`$ref`** resolution, parsing/config mistakes the UI or CLI can surface | Invariant violations (“should never happen”), unexpected bugs |
+| Operations where failure is an ordinary branch | Top-level boundaries that log and exit after unexpected errors |
+
+**`@screamform/core`** follows this split: **`screamForm`** returns **`Result<the host projectRuntime, RefResolutionError>`**; **`runtime.validate`** returns **`Result<void, ValidationIssue[]>`**. Implementation lives under **`packages/core/src/types/result.ts`**—reuse the same pattern for new framework-agnostic APIs.
+
+### Call-site discipline
+
+- Check **`r.ok`** (or **`isOk(r)`**) before using **`r.value`**; on failure use **`r.error`** (avoid silent unwraps).
+- **Async:** returning **`Promise<Result<T, E>>`** is fine; still **`await`** the promise and handle the Result (relates to [JS-0328](https://deepsource.com/directory/javascript/issues/JS-0328) / **`no-floating-promises`**).
+
+---

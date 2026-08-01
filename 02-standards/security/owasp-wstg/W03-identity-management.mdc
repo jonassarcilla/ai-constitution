@@ -1,0 +1,117 @@
+---
+id: WSTG-W03-IDNT-001
+priority: P2
+reference: "OWASP WSTG v4.2 | WSTG-IDNT Identity Management Testing"
+description: "Trigger when testing registration, provisioning, and account lifecycle"
+globs: ["apps/**/src/**"]
+alwaysApply: false
+---
+
+# WSTG-W03-IDNT-001: Identity Management Testing
+
+**Canonical path:** `docs/defaults/02-standards/security/owasp-wstg/W03-identity-management.mdc`. **Index:** [README.mdc](./README.mdc). Test IDs use `WSTG-v42-{CATEGORY}-{NN}` per [OWASP WSTG referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
+
+---
+
+## 1. Context and scope
+
+Applies to **WSTG WSTG-IDNT** (Identity Management Testing) when mapping pen-test or automated security checks to the upstream standard.
+
+**Default priority:** P2. **Default scope:** `host-app` — pin [deployment-surface.mdc](../deployment-surface.mdc) when unsure (mobile browser uses WSTG, not MASVS).
+
+**ASVS cross-ref:** V6 (authentication).
+
+## Requirement index
+
+Cite in prompts: `@docs/defaults/02-standards/security/owasp-wstg/W03-identity-management.mdc` + `WSTG-v42-INPV-01`, or the file-level YAML `id`.
+
+| ID | Default scope | Summary |
+|----|------------------|---------|
+| [WSTG-v42-IDNT-01](#wstg-v42-idnt-01) | host-app | Test Role Definitions |
+| [WSTG-v42-IDNT-02](#wstg-v42-idnt-02) | host-app | Test User Registration Process |
+| [WSTG-v42-IDNT-03](#wstg-v42-idnt-03) | host-app | Test Account Provisioning Process |
+| [WSTG-v42-IDNT-04](#wstg-v42-idnt-04) | host-app | Testing for Account Enumeration and Guessable User Account |
+| [WSTG-v42-IDNT-05](#wstg-v42-idnt-05) | host-app | Testing for Weak or Unenforced Username Policy |
+
+---
+## 2. Test scenarios
+
+#### WSTG-v42-IDNT-01
+
+**WSTG:** `WSTG-IDNT-01` · **Default scope:** host-app · **ASVS:** V6 (authentication)
+
+**Test:** Test Role Definitions
+
+**Objectives:**
+
+- Identify and document roles used by the application.
+- Attempt to switch, change, or access another role.
+- Review the granularity of the roles and the needs behind the permissions given.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/03-Identity_Management_Testing/01-Test_Role_Definitions
+
+---
+
+#### WSTG-v42-IDNT-02
+
+**WSTG:** `WSTG-IDNT-02` · **Default scope:** host-app · **ASVS:** V6 (authentication)
+
+**Test:** Test User Registration Process
+
+**Objectives:**
+
+- Verify that the identity requirements for user registration are aligned with business and security requirements.
+- Validate the registration process.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/03-Identity_Management_Testing/02-Test_User_Registration_Process
+
+---
+
+#### WSTG-v42-IDNT-03
+
+**WSTG:** `WSTG-IDNT-03` · **Default scope:** host-app · **ASVS:** V6 (authentication)
+
+**Test:** Test Account Provisioning Process
+
+**Objectives:**
+
+Verify which accounts may provision other accounts and of what type.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/03-Identity_Management_Testing/03-Test_Account_Provisioning_Process
+
+---
+
+#### WSTG-v42-IDNT-04
+
+**WSTG:** `WSTG-IDNT-04` · **Default scope:** host-app · **ASVS:** V6 (authentication)
+
+**Test:** Testing for Account Enumeration and Guessable User Account
+
+**Objectives:**
+
+- Review processes that pertain to user identification (*e.g.* registration, login, etc.).
+- Enumerate users where possible through response analysis.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/03-Identity_Management_Testing/04-Testing_for_Account_Enumeration_and_Guessable_User_Account
+
+---
+
+#### WSTG-v42-IDNT-05
+
+**WSTG:** `WSTG-IDNT-05` · **Default scope:** host-app · **ASVS:** V6 (authentication)
+
+**Test:** Testing for Weak or Unenforced Username Policy
+
+**Objectives:**
+
+See upstream reference.
+
+**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/03-Identity_Management_Testing/05-Testing_for_Weak_or_Unenforced_Username_Policy
+
+---
+
+## 3. Related
+
+- [WSTG index](./README.mdc)
+- [Deployment surface](../deployment-surface.mdc)
+- [OWASP Web Security Testing Guide v4.2](https://owasp.org/www-project-web-security-testing-guide/)

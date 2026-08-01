@@ -1,0 +1,31 @@
+---
+id: TS-COMPILER-001
+priority: P1
+reference: tsconfig.json | TypeScript compiler
+description: Trigger when adding packages, tsconfig.build.json, or changing strict compiler baseline
+alwaysApply: false
+---
+
+**Shard:** [`README.mdc`](./README.mdc) (`TS-INDEX`). **Router:** [`../typescript.mdc`](../typescript.mdc) (`TS-001`).
+
+
+## Compiler options (baseline)
+
+#### TS-006
+
+
+The repo root **`tsconfig.json`** applies these **`compilerOptions`** to workspace packages (via **`extends`**). Keep them aligned with this list when adding packages or CI type gates:
+
+- **`strict`: `true`** — non-negotiable baseline.
+- **`noUncheckedIndexedAccess`: `true`** — safer index signatures and array access.
+- **`noImplicitOverride`: `true`** — explicit `override` when overriding.
+- **`noFallthroughCasesInSwitch`: `true`** — no accidental switch fall-through.
+- **`verbatimModuleSyntax`: `true`** — explicit `import type` / `export type` where appropriate.
+- **`moduleResolution`: `"bundler"`** (or project-appropriate equivalent) with **`module`** set consistently for the runtime (e.g. `"Preserve"` where the bundler expects it).
+- **`isolatedModules`: `true`** — required on **app** and **Vite/esbuild** surfaces (`apps/*`, Storybook); **recommended** on all **emit** package configs so each file type-checks the way parallel bundlers compile (no standard **`enum`**, no namespace emit surprises). Root solution config may omit it when only **`noEmit`** type-checking; add to **`tsconfig.build.json`** when a package is consumed per-file by a bundler.
+
+Adjust targets (`ESNext`, `lib`) per package (Node vs browser), but **do not relax** `strict` or `noUncheckedIndexedAccess` without maintainer review.
+
+**Already on in root `tsconfig.json` (do not remove without review):** **`skipLibCheck`: `true`** (skips type-checking third-party **`.d.ts`** files—major IDE/CI win), **`composite`: `true`** with **project references** to **`packages/*`** (limits each **`tsc`** run to a slice of the graph). Package **build** configs that **emit** should set **`incremental`: `true`** and narrow **`include`** / **`exclude`** to owned sources (see each package’s **`tsconfig.build.json`**).
+
+---

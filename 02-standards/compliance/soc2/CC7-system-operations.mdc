@@ -1,0 +1,52 @@
+---
+id: COMPLIANCE-SOC2-CC7-001
+priority: P1
+reference: "SOC 2 TSC | CC7 System Operations"
+description: "Trigger when verifying system operation, monitoring, and incident detection via @compliance tests"
+globs: ["packages/react/*/src/**", "apps/**"]
+alwaysApply: false
+---
+
+# COMPLIANCE-SOC2-CC7-001: System operations (CC7)
+
+**Canonical path:** `docs/defaults/02-standards/compliance/soc2/CC7-system-operations.mdc`. **Index:** [README.mdc](./README.mdc).
+
+---
+
+## 1. Context and scope
+
+**CC7** — system operations including monitoring, anomaly detection, and response. Component-level `@compliance` tests verify **operational stability**: UI surfaces render without crashing under representative host data.
+
+## Requirement index
+
+| ID | Criteria | Summary |
+|----|----------|---------|
+| [SOC2-CC7.1](#soc2-cc7-1) | CC7.1 | Detect and respond to security events / operational failures |
+
+*Add rows as additional CC7.x criteria are tested.*
+
+---
+
+## 2. Core constraints
+
+#### SOC2-CC7.1
+
+**SOC 2 TSC:** **CC7.1** — The entity uses detection and monitoring procedures to identify anomalies and security events.
+
+**Component interpretation (UI kit):** Representative compositions (galleries, dialogs, status bars, extension lists) **render without throwing** when wired with typical or edge-case host props. Failures are caught in CI via `@compliance` Vitest runs and Storybook audit HTML reports.
+
+**Verify that:**
+
+- Mounting the component with documented stories/props does not crash the React tree.
+- Interactive variants (filters, badges, multiple groups) complete render without unhandled exceptions.
+
+**@compliance tests:** cite `SOC2-CC7.1:` in the `it` name.
+
+**Org evidence:** broader CC7 monitoring lives in `compliance/evidence/` and host observability — not replaced by component tests alone.
+
+---
+
+## 3. Related
+
+- [CC8-change-management.mdc](./CC8-change-management.mdc)
+- [observability.mdc](../../observability.mdc)

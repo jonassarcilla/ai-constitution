@@ -1,0 +1,73 @@
+---
+id: TEST-BT-001
+priority: P1
+reference: "Browser compatibility testing — packages/react/vscode"
+description: "Trigger when writing Playwright *.spec.tsx browser matrix tests with BT-* IDs against Storybook"
+globs: ["packages/react/vscode/**/*.spec.{ts,tsx}"]
+alwaysApply: false
+---
+
+**Shard of:** [`testing.mdc`](./testing.mdc). **Index:** [`README.mdc`](./README.mdc). **Storybook:** SB-009.
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [TEST-BT-001](#test-bt-001) | Scope and runner |
+| [TEST-BT-002](#test-bt-002) | ID and tagging |
+| [TEST-BT-003](#test-bt-003) | Steps |
+| [TEST-BT-004](#test-bt-004) | PR checklist |
+
+---
+
+#### TEST-BT-001
+
+Browser compatibility tests live in `{Component}.spec.tsx`, executed by Playwright against Storybook (`baseURL` port 6007).
+
+Matrix: Google Chrome, Microsoft Edge, Firefox, Safari (WebKit). Reports: `public/browser-reports/{Component}.browser.test.results.html`.
+
+Run: `bun run test:browser`.
+
+---
+
+#### TEST-BT-002
+
+Tag tests with Playwright's native `{ tag }` option — **not** an `[@bt]` suffix in the title. A suite-level tag propagates to every child test, so `--grep @bt` still selects them and the report renders a clean `@bt` chip (a `[@bt]` title produces a broken `bt]` chip). `tag` accepts a single `@tag` string or an array for multiple tags:
+
+```ts
+test.describe('ActivityBar browser compatibility', { tag: '@bt' }, () => {
+  test('BT-AB-3.1-01: Usage story renders without runtime errors', async ({ page }) => { ... });
+
+  // A single test can add its own tags on top of the suite tag.
+  test('BT-AB-3.1-02: …', { tag: ['@smoke', '@critical'] }, async ({ page }) => { ... });
+});
+
+// Viewport matrix: `describeAtViewports` always applies `@bt`; pass extra tags as
+// a 3rd arg (string or array) to add more.
+describeAtViewports('ActivityBar responsive design', () => {
+  test('BT-AB-3.2-01: Usage story renders without runtime errors', async ({ page }) => { ... });
+}, ['@smoke']);
+```
+
+Use `@sf-vscode/test/playwright-storybook` helpers (`gotoStory`, viewport utilities).
+
+Playwright `annotation` array maps to catalog metadata (Tier 1+).
+
+---
+
+#### TEST-BT-003
+
+| Steps | Guidance |
+|-------|----------|
+| Simple layout/CSS checks | Flat assertions — no `test.step()` |
+| Multi-phase navigation | Optional `test.step()` per phase |
+
+Steps extracted into reports at Tier 2+ when present.
+
+---
+
+#### TEST-BT-004
+
+- [ ] `BT-*` ID and native `{ tag: '@bt' }` (no `[@bt]` in the title)?
+- [ ] Uses Storybook iframe URL, not raw file paths?
+- [ ] No Vitest imports in `.spec.tsx`?

@@ -1,0 +1,30 @@
+---
+id: MASVS-ROOT
+priority: P2
+reference: "OWASP MASVS v2"
+description: "Pointer to OWASP MASVS mobile verification rules (dormant until packages/react/native exists)"
+globs: ["packages/react/native/**", "apps/mobile/**"]
+alwaysApply: false
+---
+
+# OWASP MASVS v2 (index)
+
+This file is a **router stub**. MASVS content lives under [`security/owasp-masvs/`](./security/owasp-masvs/README.mdc).
+
+**Start here:** [`security/owasp-masvs/README.mdc`](./security/owasp-masvs/README.mdc) (`MASVS-INDEX`).
+
+**Status:** **Dormant** until `packages/react/native/` or `apps/mobile/` contain files.
+
+**Never pin on web-only packages** — see [`deployment-surface.mdc`](./security/deployment-surface.mdc).
+
+## Chapters
+
+| ID | File |
+|----|------|
+| `MASVS-M01-001` | [`M01-storage.mdc`](./security/owasp-masvs/M01-storage.mdc) |
+| `MASVS-M03-001` | [`M03-auth.mdc`](./security/owasp-masvs/M03-auth.mdc) |
+| `MASVS-M04-001` | [`M04-platform-interaction.mdc`](./security/owasp-masvs/M04-platform-interaction.mdc) |
+| `MASVS-M05-001` | [`M05-network.mdc`](./security/owasp-masvs/M05-network.mdc) |
+| `MASVS-M06-001` | [`M06-resilience.mdc`](./security/owasp-masvs/M06-resilience.mdc) |
+| `MASVS-M07-001` | [`M07-code-quality.mdc`](./security/owasp-masvs/M07-code-quality.mdc) |
+| `MASVS-M08-001` | [`M08-privacy.mdc`](./security/owasp-masvs/M08-privacy.mdc) |

@@ -1,0 +1,147 @@
+---
+description: Prefer Legend State and granular subscriptions for app UI; use split contexts and per-id subscriptions for library-only React packages; use memo as a secondary tool
+globs: packages/**/*.{ts,tsx},apps/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Granular Rendering (React)
+
+Status: Active
+Owner: Frontend Platform
+Applies to: React components in apps and shared packages
+Last updated: 2026-07-12
+
+## Intent
+
+Keep renders scoped to the smallest reactive surface that actually changed. Prefer subscription and context boundaries over broad memoization. For library-only React packages (no Legend), split contexts and subscribe per id so list selection, focus, and expand do not re-render siblings.
+
+## Rules
+
+### REACT-GR-001 Prefer Legend State over React.memo for app UI
+
+- For app surfaces that already use Legend, bind UI to fine-grained observables (`useObservable` / `useSelector` / `observer`) so only the reading leaf re-renders.
+- Do not wrap every presentational leaf in `React.memo` as the primary strategy.
+- Keep props identity stable at the boundary that feeds the leaf (ids, primitives, stable callbacks), then let the leaf subscribe itself.
+
+### REACT-GR-002 Scope subscriptions to the changing leaf
+
+- Subscribe inside the component that owns the visual change (row, cell, badge), not in a parent that maps large collections.
+- Parents should pass stable identifiers and render children that each read their own slice of state.
+- Avoid selecting whole collections or large objects in a parent when only one child field changed.
+
+### REACT-GR-003 Library packages without Legend
+
+Any shared React package under `packages/**` that ships plain React compounds (no Legend dependency) must still honor granular rendering. This includes editor kits (`@screamform/react-vscode`), design-system packages, and any other library-only UI — not apps that already use Legend for fine-grained state.
+
+#### Split contexts by change rate
+
+Do not publish one monolithic provider value that mixes:
+
+- theme / chrome (rarely changes)
+- selection / expansion (changes on interaction)
+- registry / keyboard helpers (identity should stay stable)
+
+Publish **separate contexts** so a selection update does not force every consumer of theme or registry to re-render.
+
+Example shape (FolderList):
+
+- `ThemeContext` — `theme` only
+- `SelectionContext` — `selectedId`, `setSelectedId`, subscribe helpers
+- `RegistryContext` — stable API (`registerItem`, `moveActive`, …) backed by refs
+- composed `FolderListContext` — convenience bag for hosts that need the full API
+
+#### Ref-backed registries for lists / trees
+
+Keep `items`, `activeIndex`, and similar navigation state in **refs** inside the compound root. Expose a **stable** registry object (empty deps `useMemo`) whose methods read/write those refs.
+
+Do **not** put `items` or `activeIndex` into a context value that changes every registration or arrow-key move. That pattern re-renders every mounted item on focus changes.
+
+#### Per-id subscriptions for row-local UI
+
+Rows that need “am I selected?” or “am I the tab stop?” must not read a shared `selectedId` / `activeIndex` from context during render if that would invalidate every sibling.
+
+Use `useSyncExternalStore` (or equivalent) with a **per-id** subscribe/getSnapshot:
+
+- selection changes notify only subscribers for the previous and next id
+- tab-stop / roving-focus changes notify only the previous and next focused id
+- expand/collapse stays on the item’s own state / item context
+
+Item **identity** props (`id`, `level`, stable callbacks) go in a memoized per-item context. Visual chrome that depends on selection/focus reads via the per-id hook inside the row.
+
+#### Controlled hosts
+
+When the host passes `selectedId` / `onSelectedChange`, keep the same per-id notification path. Sync the controlled id into the store with a layout effect; do not reintroduce a monolithic context that includes the changing id for every row.
+
+### REACT-GR-004 Use React.memo as a secondary guard
+
+- `memo` is allowed to protect pure leaves when props are already stable and Legend (or per-id subscriptions) is not applicable.
+- Do not use `memo` to compensate for unstable inline objects/functions from parents.
+- Prefer fixing the subscription or context boundary first; add `memo` only after the leaf props are stable.
+
+## Good / bad
+
+```tsx
+// Bad — library list: one context value with items + activeIndex + selectedId
+const value = { items, activeIndex, selectedId, moveActive, ... };
+<ListContext.Provider value={value}>{children}</ListContext.Provider>
+// Every arrow key or select re-renders all rows.
+
+// Good — library list: split contexts + ref registry + per-id subscribe
+<ThemeContext.Provider value={themeValue}>
+  <SelectionContext.Provider value={selectionApi}>
+    <RegistryContext.Provider value={stableRegistry}>
+      {children}
+    </RegistryContext.Provider>
+  </SelectionContext.Provider>
+</ThemeContext.Provider>
+
+function Row({ id }: { id: string }) {
+  const selected = useItemSelected(id); // useSyncExternalStore per id
+  const tabIndex = useItemTabIndex(id);
+  return <div tabIndex={tabIndex} data-selected={selected} />;
+}
+```
+
+```tsx
+// Bad — parent selects whole collection, memo hopes to save children
+const todos = useSelector(() => store.todos.get());
+return todos.map((todo) => <MemoRow key={todo.id} todo={todo} />);
+
+// Good — each leaf subscribes to its own record
+return ids.map((id) => <TodoRow key={id} id={id} />);
+function TodoRow({ id }: { id: string }) {
+  const todo = useSelector(() => store.todos[id].get());
+  return <span>{todo.title}</span>;
+}
+```
+
+```tsx
+// Bad — memo as the primary fix for churning props
+const Row = memo(function Row({ todo, onClick }: Props) {
+  return <button onClick={() => onClick(todo.id)}>{todo.title}</button>;
+});
+// Parent still passes new todo objects / inline onClick every render.
+
+// Good — stable inputs, then leaf subscription or narrow props
+function Row({ id }: { id: string }) {
+  const title = useSelector(() => store.todos[id].title.get());
+  return <button onClick={() => store.complete(id)}>{title}</button>;
+}
+```
+
+## Checklist
+
+- [ ] App UI: changing one record does not re-render unrelated siblings
+- [ ] Library compounds: selection/focus updates do not re-render every row
+- [ ] Theme/chrome context is separate from selection and registry
+- [ ] List/tree registries keep items/activeIndex in refs; registry API identity is stable
+- [ ] Row-local UI uses per-id `useSyncExternalStore` (or Legend) instead of reading shared changing ids from context
+- [ ] Parents pass ids/primitives; leaves read the changing fields
+- [ ] No new blanket `memo` wrappers without a stable-props boundary
+- [ ] If `memo` is used, props are ids, primitives, or stable references
+
+## Related standards
+
+- [react-legend-state-first.mdc](./react-legend-state-first.mdc)
+- [headless-compound-components.mdc](./headless-compound-components.mdc)
+- [react-compound-components.mdc](./react-compound-components.mdc)

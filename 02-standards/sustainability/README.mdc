@@ -1,0 +1,44 @@
+---
+id: SUSTAINABILITY-INDEX
+priority: P2
+reference: "Green software | GSF | ISO/IEC 21031 | bundle efficiency"
+description: "Trigger when citing @sustainability tests, publish exports, bundle size, or render boundaries"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+# SUSTAINABILITY-INDEX: Green coding & sustainability
+
+**Scope:** `@sustainability` Vitest tests, Storybook Sustainability panel, and **Green Readiness** proxy score — distinct from `@compliance` (WCAG/SOC2) and `@security` (OWASP ASVS).
+
+**Router stub:** [`../sustainability.mdc`](../sustainability.mdc) (`SUSTAINABILITY-ROOT`).
+
+**Taxonomy:** [`packages/react/vscode/src/docs/audit-taxonomy.ts`](../../../packages/react/vscode/src/docs/audit-taxonomy.ts).
+
+## Framework index
+
+| Framework | Role | Test prefix | Index |
+|-----------|------|-------------|-------|
+| **GSF Green Software Patterns** | Active — dev/architecture patterns | `GSF-` | [`gsf-patterns.mdc`](./gsf-patterns.mdc) · [`circular-deps.mdc`](./circular-deps.mdc) |
+| **Internal bundle / render rules** | Source of truth for bytes & CPU | `BUNDLE-`, `REACT-GR-*` | [`internal-mapping.mdc`](./internal-mapping.mdc) · [`bundle-size.mdc`](../bundle-size.mdc) |
+| **ISO/IEC 21031 SCI** | Principles; operational score deferred | `SCI-PRINCIPLE-` | [`iso-21031-sci.mdc`](./iso-21031-sci.mdc) |
+| **W3C WSG** | Deferred subset | — | [`wsg-web.mdc`](./wsg-web.mdc) |
+
+## Applicability matrix
+
+| Area | Apply now | Defer |
+|------|-----------|-------|
+| Publish surfaces / tree-shaking | Yes — `BUNDLE-008`, vscode `ENTRIES` | — |
+| Render fan-out | Yes — `REACT-GR-003` | — |
+| `@sustainability` component tests | Yes — pilot components | Full registry |
+| Bundle regression awareness | Yes — `bun run bundle:size` (warn-only) | CI gate (blocking) |
+| Green Readiness score | Yes — proxy index in Storybook | SCI carbon grams |
+| WSG STAR automation | No | Manual / immature tooling |
+| Carbon-aware scheduling | No | Infra/org decision |
+
+## Composer usage
+
+```text
+Map lean entry test to @docs/defaults/02-standards/sustainability/gsf-patterns.mdc (GSF-ARCH-lean-entry).
+Map export contract to @docs/defaults/02-standards/bundle-size.mdc (BUNDLE-008).
+```

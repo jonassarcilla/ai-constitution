@@ -1,0 +1,50 @@
+---
+id: MASTG-T08-001
+priority: P2
+reference: "OWASP MASTG | Privacy testing"
+description: "Trigger when testing PII leakage from React Native or telemetry (dormant until packages/react/native exists)"
+globs: ["packages/react/native/**", "packages/telemetry-ts/**"]
+alwaysApply: false
+---
+
+# MASTG-T08-001: Privacy testing
+
+**Canonical path:** `docs/defaults/02-standards/security/owasp-mastg/T08-privacy-testing.mdc`. **MASVS:** [M08-privacy.mdc](../owasp-masvs/M08-privacy.mdc).
+
+---
+
+## Test index
+
+| ID | Summary |
+|----|---------|
+| [MASTG-TEST-0301](#mastg-test-0301) | Logs contain no field values |
+| [MASTG-TEST-0302](#mastg-test-0302) | Telemetry spans scrub PII |
+| [MASTG-TEST-0303](#mastg-test-0303) | Crash reports exclude form payloads |
+
+---
+
+## 2. Test scenarios
+
+#### MASTG-TEST-0301
+
+Fill sensitive fields, trigger debug logging — output must not include raw values.
+
+**Refs:** [MASVS-PRIVACY-1](../owasp-masvs/M08-privacy.mdc)
+
+---
+
+#### MASTG-TEST-0302
+
+Inspect telemetry export from form interactions — attributes limited to paths and event names.
+
+---
+
+#### MASTG-TEST-0303
+
+Force a controlled error during submit — crash/metadata must not attach request body or field map.
+
+---
+
+## 3. Related
+
+- [MASTG index](./README.mdc) · [observability.mdc](../../observability.mdc)

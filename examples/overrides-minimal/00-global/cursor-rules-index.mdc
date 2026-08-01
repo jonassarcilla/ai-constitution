@@ -1,0 +1,27 @@
+---
+id: HOST-WS-INDEX
+priority: P1
+reference: "Host cursor rules registry"
+description: "Trigger when choosing which @ rules to load; maps task type to defaults and override paths"
+globs: ["packages/**", "apps/**", "docs/**", "src/**"]
+alwaysApply: false
+---
+
+# HOST-WS-INDEX: Merged rules registry
+
+**Precedence:** `docs/overrides/` > `docs/defaults/` > none.
+
+**Workspace pointer:** [`workspace-context.mdc`](./workspace-context.mdc) (`HOST-WS-001`).  
+**Defaults pack:** [`../../defaults/00-global/defaults-index.mdc`](../../defaults/00-global/defaults-index.mdc).
+
+## Overrides (this host)
+
+| ID | File | When to `@` |
+|----|------|-------------|
+| `HOST-WS-001` | [`workspace-context.mdc`](./workspace-context.mdc) | Session start / monorepo map |
+
+Add package and architecture override rows here.
+
+## Defaults (submodule)
+
+Pin standards via `@docs/defaults/02-standards/…` — see the defaults index for the full table.

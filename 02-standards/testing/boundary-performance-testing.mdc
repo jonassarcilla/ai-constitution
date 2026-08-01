@@ -1,0 +1,44 @@
+---
+id: TEST-PT-001
+priority: P2
+reference: "Boundary and performance testing — packages/react/vscode"
+description: "Trigger when writing threshold, edge-case, or stress Vitest tests with PT-* catalog IDs"
+globs: ["packages/react/vscode/**/*.test.{ts,tsx}"]
+alwaysApply: false
+---
+
+**Shard of:** [`testing.mdc`](./testing.mdc). **Index:** [`README.mdc`](./README.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [TEST-PT-001](#test-pt-001) | Scope |
+| [TEST-PT-002](#test-pt-002) | ID and suites |
+| [TEST-PT-003](#test-pt-003) | PR checklist |
+
+---
+
+#### TEST-PT-001
+
+Boundary/performance tests use `PT-*` IDs and `[@pt]` in `*.test.tsx`.
+
+Focus: exact threshold boundaries, large inputs, empty/zero edge cases, render stability under load.
+
+Run: `bun run test:performance` (`vitest run -t '@pt'`). **Tier 1+.**
+
+---
+
+#### TEST-PT-002
+
+Prefer `SUITE-EDGE-CASES` or `SUITE-PERFORMANCE` suite IDs when metadata is attached.
+
+Example: `PT-AB-2.1-01: handles badge count at maximum safe integer [@pt]`.
+
+---
+
+#### TEST-PT-003
+
+- [ ] Tests a boundary (at/over/under limit), not happy path only?
+- [ ] `PT-*` ID and `[@pt]` tag?
+- [ ] Document threshold in `meta.objective` when Tier 1+ active?

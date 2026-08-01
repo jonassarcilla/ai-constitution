@@ -1,0 +1,303 @@
+---
+id: TS-TYPE-PERF-001
+priority: P2
+reference: TypeScript performance wiki
+description: Trigger when refactoring heavy generics, schema path types, union performance, or tsc slowness
+alwaysApply: false
+---
+
+**Shard:** [`README.mdc`](./README.mdc). **Router:** [`../typescript.mdc`](../typescript.mdc).
+
+
+## Type performance, runtime optimization, and developer experience
+
+#### TS-007
+
+
+High-quality TypeScript balances **compiler/IDE speed**, **runtime behavior**, and **refactor safety**. Types erase at runtime; still, how you model types and structure modules affects **autocomplete latency**, **CI type-check time**, and the JavaScript engines actually run.
+
+### 1. Type-checker and IDE performance
+
+| Practice | Guidance | the host project notes |
+|----------|----------|------------------|
+| **Prefer `interface` for object extension** | **`interface Admin extends User`** is cached by name; repeated **`User & { … }`** intersections are recomputed and can slow large codebases. Use **`type`** intersections for unions, primitives, tuples, and one-off aliases—not as the default way to “subclass” objects. | Public API surfaces in **`@screamform/core`** / **`@screamform/react`**: prefer **`interface`** for extensible object contracts. |
+| **Keep conditional/mapped types shallow** | Deep recursive utilities, template-literal metaprogramming, and “infer everything” generics force **`tsc`** to do heavy work on every reference. Prefer **explicit generic parameters** and **named type aliases** over nested **`infer`** chains. | Schema-driven code (e.g. JSON Schema paths) should cap derivation depth; split helpers into named steps. |
+| **Prune the compilation graph** | **`include`** only what the package owns; **`exclude`** **`dist`**, **`node_modules`**, generated artifacts, Storybook static output. | Monorepo: root **`references`** + per-package **`tsconfig.build.json`**; do not point **`include`** at sibling **`src`** except via intentional test aliases documented in **`vitest.config.ts`**. |
+| **`skipLibCheck`** | Skip checking **`.d.ts`** from dependencies. | **On** at repo root—required for practical IDE/CI speed. |
+| **`incremental`** | Cache build info between emits. | Use on **emit** builds (`packages/*/tsconfig.build.json`); root solution config uses **`noEmit`: `true`** for editor/CI type-only runs. |
+| **Split heavy checks** | Run **`tsc -b`** per package in CI instead of one giant program when possible. | Aligns with **`composite`** + **project references**. |
+| **Shard large unions** | Flat unions with dozens of members slow narrowing and IDE tooltips. Group by **discriminant** or **sub-union** (text vs choice vs custom fields). | Widget/schema unions in **`@screamform/react`** / JSON Schema derivations. |
+| **Avoid heavy type-level arrays** | Chains of **`[...T, U]`**, deep tuple transforms, and mapped types over arrays inflate the internal type tree. Prefer **named object maps** (`Record<WidgetKind, Props>`) over array-driven metaprogramming. | Keep schema path types as **shallow aliases** with explicit generics. |
+| **Discriminant-first objects** | Put the **`kind` / `type` / `status`** field first in interfaces used in unions so control-flow narrowing starts fast. | Matches JSON Schema **`type`** and **`Result`**-style tags. |
+
+```ts
+// Slower at scale: intersection recomputed everywhere
+type AdminUser = User & { permissions: string[] };
+
+// Prefer for extendable object shapes
+interface AdminUser extends User {
+	permissions: string[];
+}
+```
+
+```ts
+// Slower: one flat union — compiler may linear-scan every member
+type FieldElement =
+	| TextField
+	| CheckboxField
+	| SelectField
+	| DateField
+	/* …many more */;
+
+// Faster: sub-unions + shared discriminant shape
+type ChoiceFields = CheckboxField | SelectField | RadioField;
+type TextFields = TextField | TextAreaField;
+type FieldElement = ChoiceFields | TextFields | CustomField;
+```
+
+### 2. Developer experience (types that help refactoring)
+
+| Practice | When to use | the host project alignment |
+|----------|-------------|----------------------|
+| **`as const`** | Config maps, route tables, design tokens, fixed string sets that need a **runtime** object. | Default for closed sets; derive unions with **`(typeof OBJ)[keyof typeof OBJ]`**. See [`authoring.mdc`](./authoring.mdc). |
+| **`satisfies`** | Validate a value against a type **without widening** literals to **`string`**, **`number`**, etc. | Prefer over annotating large config objects as **`Record<string, …>`** when you need literal autocomplete. DeepSource [JS-0360](https://deepsource.com/directory/javascript/issues/JS-0360) encourages **`as const`**; **`satisfies`** complements it. |
+| **Branded / nominal types** | Distinct **`string`** (or **`number`**) domains: **`UserId`** vs **`TenantId`**, opaque tokens. | Use at **host** and **domain** boundaries; keep **`@screamform/core`** free of app-specific brands unless they are part of a public contract. |
+| **`import type` / `export type`** | Any symbol used only in type positions. | **Required** by **`verbatimModuleSyntax`**; Biome **`useImportType`** is **error**. Helps bundlers drop type-only imports. |
+| **`unknown` + narrowing** | Network, DOM, config, plugin payloads. | [`authoring.mdc`](./authoring.mdc); never **`as MyInterface`** on untrusted data. Prefer **`Result`** — [`result.mdc`](./result.mdc). |
+| **Exhaustive `switch`** | Discriminated unions and string unions. | Use **`never`** in **`default`** or **`assertNever`** helpers; relates to [JS-0383](https://deepsource.com/directory/javascript/issues/JS-0383). |
+| **Discriminated unions for state** | Mutually exclusive phases (idle / loading / success / error)—not **`isLoading` + optional `data?`**. | Prefer **`Result`** for operations; use **`status`** unions for UI/async state machines. |
+| **`Pick` / `Omit` / `Partial`** | UI props and DTOs derived from domain types—one source of truth. | **`Pick<CoreUser, 'email'>`** for cards; avoid duplicate interfaces that drift from API models. |
+| **`Readonly` / `ReadonlyArray`** | Immutable snapshots passed into render or validation. | Aligns with React props discipline (**[`reactjs.mdc`](../reactjs.mdc)**). |
+
+```ts
+// Bad DX: all fields optional; illegal states compile
+interface BadAsyncState {
+	isLoading: boolean;
+	data?: Payload;
+	error?: Error;
+}
+
+// Good DX: illegal states are unrepresentable
+type AsyncState =
+	| { status: 'idle' }
+	| { status: 'loading' }
+	| { status: 'success'; data: Payload }
+	| { status: 'failure'; error: Error };
+
+function render(state: AsyncState) {
+	if (state.status === 'success') {
+		return state.data; // narrowed
+	}
+}
+```
+
+```ts
+// Same idea as Result — prefer for expected failure branches
+type Result<T, E> =
+	| { ok: true; value: T }
+	| { ok: false; error: E };
+```
+
+```ts
+type WorkflowStep = 'start' | 'process' | 'approve';
+
+function assertNever(value: never): never {
+	throw new Error(`Unhandled case: ${String(value)}`);
+}
+
+function executeStep(step: WorkflowStep): string {
+	switch (step) {
+		case 'start':
+			return 'Initiating';
+		case 'process':
+			return 'Processing';
+		case 'approve':
+			return 'Approving';
+		default:
+			return assertNever(step); // fails compile when step union grows
+	}
+}
+```
+
+```ts
+interface CoreUser {
+	id: string;
+	email: string;
+	createdAt: string;
+	updatedAt: string;
+}
+
+type UserProfileCardProps = Pick<CoreUser, 'email'>;
+```
+
+```ts
+const ROUTES = {
+	HOME: '/',
+	DASHBOARD: '/dashboard',
+} as const;
+
+type AppRoute = (typeof ROUTES)[keyof typeof ROUTES];
+
+interface RouteConfig {
+	path: string;
+	allowedRoles: string[];
+}
+
+const routes = {
+	DASHBOARD: { path: '/dashboard', allowedRoles: ['admin'] as const },
+} satisfies Record<string, RouteConfig>;
+// routes.DASHBOARD.path stays literal '/dashboard', not string
+```
+
+```ts
+type Brand<K, T> = K & { readonly __brand: T };
+
+type UserId = Brand<string, 'UserId'>;
+type TenantId = Brand<string, 'TenantId'>;
+
+declare function loadUser(id: UserId): void;
+
+const tenant: TenantId = 'tenant_1' as TenantId;
+loadUser(tenant); // compile error — good
+```
+
+**`satisfies` vs annotation:** **`const x: Wide = { literal: 'a' }`** widens **`literal`** to **`string`**. **`const x = { literal: 'a' } satisfies Wide`** checks shape and keeps narrow literals.
+
+### 3. Runtime optimization (what survives `tsc`)
+
+TypeScript does not make runtime faster by itself; these patterns help V8 and bundlers:
+
+| Practice | Guidance |
+|----------|----------|
+| **`Map` / `Set`** | Prefer for **high-churn** key sets (indexes, registries, deduping) over plain objects used as dictionaries—clearer semantics and often better behavior for frequent add/delete. |
+| **Avoid accidental retention** | Large structures in module scope, closures over big graphs, and uncached repeated parsing hurt more than micro-optimizing syntax. Profile before **`for` vs `for…of`** debates. |
+| **Tree-shakeable modules** | Side-effect-free ESM, no standard **`enum`**, **`import type`** for types—see **`bundle-size.mdc`**. |
+| **Lazy boundaries** | Heavy optional features load in **apps** (`apps/*`), not in **`@screamform/core`** / **`@screamform/react`** critical paths unless the API requires it. |
+| **Stable hot-path registries** | **`Map`/`Set`** for session indexes, widget registries, dedupe sets—avoid `{}` dictionaries with frequent add/delete in loops. | Host/runtime caches; not required for static config loaded once. |
+| **Immutable snapshots** | Pass **readonly** views into render/validate; mutate only at explicit commit boundaries. | Reduces accidental shared mutation across React trees. |
+
+```ts
+type SessionId = string & { readonly __brand: 'SessionId' };
+
+interface LiveSession {
+	lastActive: number;
+	payload: Record<string, unknown>;
+}
+
+const sessions = new Map<SessionId, LiveSession>();
+```
+
+### 3b. Bundler-safe compilation (Vite, esbuild, Turbopack)
+
+Bundlers compile **one file at a time** without the full program graph. TypeScript must match that model or you get **slow builds**, **broken emits**, or **ghost imports**.
+
+| Flag / habit | Why |
+|--------------|-----|
+| **`isolatedModules`: `true`** | Forbids patterns that need cross-file analysis to emit correctly (e.g. standard **`enum`**, legacy **`namespace`** emit). |
+| **`verbatimModuleSyntax`: `true`** | Forces **`import type`** / **`export type`** so type-only symbols never become runtime import wrappers. |
+| **No standard `enum` in libraries** | Biome **`noEnum`**; use literal unions / **`as const`** — [`authoring.mdc`](./authoring.mdc). |
+| **`const enum`** | Inlined by **`tsc`** but **fragile** with **`isolatedModules`** and re-exports—avoid in **`@screamform/*`** public APIs. |
+| **Side-effect-free modules** | Top-level I/O or mutation blocks tree-shaking—keep in app entrypoints. |
+
+```ts
+import type { ValidationIssue } from '@screamform/core';
+import { screamForm } from '@screamform/core';
+```
+
+**Per-package:** enable **`isolatedModules`** in **`tsconfig.build.json`** / app **`tsconfig.json`** when Vite or esbuild consumes that package’s sources or **`dist`**.
+
+### 4. Untrusted data boundaries
+
+Do **not** satisfy the type checker with **`as MyType`** on external input.
+
+| Layer | Pattern |
+|-------|---------|
+| **`@screamform/core`** | **`Result<T, E>`**, validation helpers, **`unknown`** in—narrowed or errored out. Host owns HTTP/SDK specifics. |
+| **Host apps** | Schema validators (e.g. Zod, Valibot, Ajv) or hand-written guards; map failures to UI/errors. |
+| **Type guards** | **`function isUser(data: unknown): data is User`** with real runtime checks—not **`'id' in data`** alone on shallow objects when security matters. |
+
+```ts
+function isNonEmptyString(value: unknown): value is string {
+	return typeof value === 'string' && value.length > 0;
+}
+```
+
+Pair guards with **`Result`** at framework boundaries instead of throwing for expected validation failures (**`clean-code.mdc`**, [`result.mdc`](./result.mdc)).
+
+**Boundary mapping:** at the host edge, map external **`null`** (JSON, SQL) to **`undefined`** for app/state sentinels where the team standard applies; keep JSON Schema **`null`** as a **value** inside validation when the schema allows it (**`clean-code.mdc`** exceptions).
+
+```ts
+// Prefer narrowing over assertion for dynamic context bags
+function readContextValue(
+	details: Record<string, unknown>,
+	key: string,
+): unknown {
+	if (!Object.hasOwn(details, key)) {
+		return undefined;
+	}
+	return details[key];
+}
+```
+
+Do **not** use **`return details[key] as T`** on untrusted bags—parse or validate, then return **`Result`**.
+
+### 5. Architecture patterns (schema-driven UI & workflows)
+
+For modular forms, multi-step flows, and JSON Schema–driven UIs—the shape the host project targets—keep **types**, **validation**, and **rendering** decoupled.
+
+| Layer | Responsibility | Types |
+|-------|----------------|-------|
+| **`@screamform/core`** | Schema graph, **`$ref`** resolution, **`validate`**, **`Result`** outcomes | Framework-agnostic; **`unknown`** at edges; no React/DOM |
+| **`@screamform/react`** | Widget registry, field layout, hooks | Discriminated widget **`kind`**; props derived with **`Pick`/`Omit`** from shared field models |
+| **Host app** | Auth, tenancy, routing, API clients, design system chrome | Branded ids (**`TenantId`**); **`AsyncState`** / **`Result`** at boundaries |
+
+**Rules**
+
+- **Single source of truth:** JSON Schema (or shared TS schema types) drives validation; UI reads **resolved** runtime + **narrowed** props—not ad-hoc parallel type hierarchies.
+- **Context, not globals:** pass **execution context** (`Record<string, unknown>` or typed slices) into evaluators; avoid components reaching into ambient config singletons.
+- **Renderers stay dumb:** switch on **`kind` / `type`** with **`assertNever`** in **`default`** so new widget kinds fail compile until handled.
+- **Do not parse huge config graphs inside leaf components**—resolve once at **`screamForm`** / provider level; children receive plain props.
+
+```ts
+type WidgetKind = 'text' | 'checkbox' | 'date' | 'file';
+
+function renderWidget(kind: WidgetKind): React.ReactNode {
+	switch (kind) {
+		case 'text':
+			return null; /* … */
+		case 'checkbox':
+			return null;
+		case 'date':
+			return null;
+		case 'file':
+			return null;
+		default:
+			return assertNever(kind);
+	}
+}
+```
+
+### 6. Team checklist (optimization + DX)
+
+| Item | Status in this repo |
+|------|---------------------|
+| **`strict`: `true`** (and related flags) | **On** — see **Compiler options (baseline)** |
+| **No `any`** without escape hatch | Biome **`noExplicitAny`** **error**; prefer **`unknown`** |
+| **`import type` / `export type`** | **`verbatimModuleSyntax`** + Biome **`useImportType`** |
+| **No new standard `enum`** | **`style/noEnum`** **error**; literal unions / **`as const`** |
+| **`skipLibCheck`** | **On** at root |
+| **Scoped `include` / project references** | **Monorepo** `references` + per-package configs |
+| **Validate externals; no blind `as`** | [`result.mdc`](./result.mdc) + [`authoring.mdc`](./authoring.mdc) |
+| **Prefer `undefined` over `null` as “empty” sentinel** | App/state APIs; exceptions for JSON Schema **`null`**, React render-nothing—**`clean-code.mdc`** |
+| **`isolatedModules` on bundler-facing configs** | **`apps/demo-next`**, fixtures; extend to emit packages as needed |
+| **Discriminated unions / `Result` for state** | No **`isLoading` + optional fields** for exclusive phases |
+| **`assertNever` on closed switches** | Widget routers, workflow steps, string-union handlers |
+| **Branded ids at host boundary** | **`TenantId`**, **`UserId`**—not in core unless public contract |
+| **`Map`/`Set` in hot registries** | Operational caches, not static config |
+| **Derive UI types with `Pick`/`Omit`** | Avoid duplicate models that drift from domain types |
+
+**When types feel slow:** profile with **`tsc --extendedDiagnostics`** on the affected project; simplify the heaviest exported generic; replace hot **`&`** chains with **`interface`**; shard flat unions; ensure IDE uses the package **`tsconfig`**, not an accidental whole-repo program.
+
+**Further reading (external):** [TypeScript performance wiki](https://github.com/microsoft/TypeScript/wiki/Performance), [TypeScript 5.x release notes](https://www.typescriptlang.org/docs/handbook/release-notes/overview.html) (control-flow and narrowing improvements).
+
+---

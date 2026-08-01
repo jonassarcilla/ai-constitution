@@ -1,0 +1,173 @@
+---
+id: REACT-CH07-002
+priority: P1
+reference: "WCAG 2.2 AA | Windows Magnifier | macOS Zoom"
+description: "Trigger when testing zoom, reflow, fixed chrome, popovers, or low-vision magnification for React UI"
+globs: ["packages/react/**/*.{tsx,ts}", "apps/**/*.{tsx,ts}"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc). **Canonical a11y rules:** [`../a11y.mdc`](../a11y.mdc) (`A11Y-007`, `A11Y-012`).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-007-D](#react-007-d) | Screen magnifier and zoom verification |
+| [REACT-007-D-A](#react-007-d-a) | Implementation rules (layout, focus, overlays) |
+| [REACT-007-D-B](#react-007-d-b) | Manual magnification protocol |
+| [REACT-007-D-C](#react-007-d-c) | Storybook and automated checks |
+
+---
+
+#### REACT-007-D
+
+Low-vision users rely on **browser zoom**, **OS screen magnifiers**, and **increased text spacing** — not only screen readers. Automated axe/RTL checks do not prove that content stays visible, readable, and operable under magnification.
+
+**When manual magnification verification is required:**
+
+| Change type | Magnification pass |
+|-------------|-------------------|
+| Layout, grid, flex, overflow, `position: fixed` / `sticky` | **Required** before merge |
+| Popovers, tooltips, listboxes, dialogs, menus | **Required** |
+| Typography, spacing, token contrast | **Required** when visible text size or line height changes |
+| Pure logic / SR-only ARIA with no visual change | Optional |
+| Release candidate / major VSCode chrome change | **Required** (full Usage story) |
+
+Record pass/fail in the PR or test catalog note (`manualVerification`), same as [`REACT-007-B`](./a11y-testing.mdc#react-007-b).
+
+**WCAG mapping (Level AA):**
+
+| Criterion | Requirement |
+|-----------|-------------|
+| [WCAG-2.1-1.4.4](../compliance/wcag/V01-perceivable.mdc#wcag-2-1-1-4-4) | Text resizable to **200%** without loss of content or functionality |
+| [WCAG-2.1-1.4.10](../compliance/wcag/V01-perceivable.mdc#wcag-2-1-1-4-10) | **Reflow** at 320 CSS px width — no two-dimensional scrolling for vertical content |
+| [WCAG-2.1-1.4.12](../compliance/wcag/V01-perceivable.mdc#wcag-2-1-1-4-12) | User text-spacing overrides do not break layout |
+| [WCAG-2.2-2.5.8](../compliance/wcag/V02-operable.mdc#wcag-2-2-2-5-8) | Minimum **24×24 CSS px** target size (or equivalent spacing) |
+
+---
+
+#### REACT-007-D-A
+
+### Implementation rules
+
+Align with [`A11Y-007`](../a11y.mdc#a11y-007) (contrast, opaque surfaces, zoom) and [`A11Y-002`](../a11y.mdc#a11y-002) (focus visibility).
+
+#### Do
+
+| Pattern | Why |
+|---------|-----|
+| Use **relative units** (`rem`, `em`, `%`, `minmax`) for typography and spacing | Survives user agent and OS zoom |
+| Keep **focus rings** visible at 200% zoom (`focus-visible:ring-*`) | Magnifier users track focus by sight |
+| Use **design tokens** (`text-foreground`, `bg-background`) with §6.1 contrast | Magnification exposes low-contrast edges |
+| **`bg-background` + `isolate`** on stacked fields (§6.2) | Prevents axe obscured-background failures in scroll lists |
+| **Flip / clamp** popovers and listboxes when near viewport edges | Lens users may see only part of the viewport |
+| **`scroll-margin` / `scroll-padding`** on focused controls in scroll regions | Focused field stays in view when magnified |
+| Prefer **wrapping** labels and toolbars over single-line truncation for essential names | Truncation + zoom hides accessible names |
+
+#### Do not
+
+| Anti-pattern | Impact |
+|--------------|--------|
+| `overflow: hidden` on ancestors of focused controls without scroll-into-view | Focus moves but magnified region shows blank area |
+| Fixed chrome that covers focused widgets (no `scroll-padding-top`) | Dropdowns and inputs hide under activity bar / status bar |
+| `position: fixed` tooltips with no collision detection | Tooltip renders off-screen under lens |
+| **Horizontal scroll** as the only way to read primary content at 200% zoom | Fails 1.4.4 / 1.4.10 intent |
+| **Hover-only** essential UI with no keyboard path | Magnifier users may use keyboard + lens together |
+| `text-xs` / sub-12px copy for required labels or errors | Illegible when magnified from a small base size |
+| `transform: scale()` as the only “zoom” for interactive hit areas | Distorts layout; does not replace reflow |
+
+```tsx
+// ❌ WRONG — focused option can sit under fixed activity bar
+<div className="fixed top-0 …"><ActivityBar /></div>
+<div className="overflow-y-auto h-full">…listbox…</div>
+
+// ✅ RIGHT — reserve space; scroll focused item into view
+<div className="fixed top-0 …"><ActivityBar /></div>
+<main className="scroll-pt-[var(--activity-bar-height)] overflow-y-auto …">
+  {/* listbox scrolls option into view on aria-activedescendant change */}
+</main>
+```
+
+---
+
+#### REACT-007-D-B
+
+Manual protocol aligned with [`A11Y-012`](../a11y.mdc#a11y-012). Run on the component **Usage** Storybook story (or PR preview).
+
+### Minimum matrix
+
+| AT | Platform | When |
+|----|----------|------|
+| **Browser zoom 200%** | Any OS + Chrome or Firefox | Default for every required pass |
+| **Browser zoom 400%** or **320px viewport width** | Same | Reflow check (1.4.10) |
+| **Windows Magnifier** (lens or full-screen) | Windows | Required for VSCode shell / fixed chrome |
+| **macOS Zoom** (keyboard or hover text) | macOS | Required when shipping macOS builder UX |
+| **Increased text spacing** (bookmarklet or user stylesheet) | Any | Run when changing typography or field layout |
+
+Enable **follow focus** / **follow keyboard focus** in the OS magnifier when available.
+
+### Setup
+
+1. Open the Storybook **Usage** story at default desktop width (1280×720 or project default).
+2. Set browser zoom to **200%** (`Ctrl/Cmd` + `+` twice from 100%, or View → Zoom).
+3. For reflow: set viewport to **320px** wide (Storybook viewport addon or responsive mode) **or** zoom to **400%** at 1280px width.
+4. Optional: start **Windows Magnifier** (`Win` + `+`) or **macOS Zoom** (`Cmd` + `Option` + `=`).
+
+### Per-widget checklist
+
+| Step | Pass criteria |
+|------|----------------|
+| **Readable** | Labels, values, errors, and icons remain legible; no overlapping text |
+| **Reachable** | All interactive controls still visible without horizontal panning (vertical scroll OK) |
+| **Focus visible** | Focus ring fully visible at 200%; focused control not clipped by `overflow: hidden` |
+| **Follow focus** | With OS magnifier follow-focus on: lens centers on focused control after Tab |
+| **Overlays** | Open listbox, tooltip, dialog — content not clipped; can dismiss and return focus |
+| **Fixed chrome** | Activity bar, status bar, panels do not permanently cover focused fields |
+| **Target size** | Primary controls meet ~24×24 px minimum or have sufficient spacing (2.5.8) |
+| **Text spacing** | With 1.4.12 spacing applied, no text cut off and no control overlap |
+
+### VSCode quick scenarios
+
+| Component | What to verify at 200% |
+|-----------|------------------------|
+| `Button` | Label not truncated; focus ring visible; min hit area |
+| `Dropdown` | Listbox opens within viewport; active option scrolled into view |
+| `TextField` | Label + input + error stack without overlap; caret visible |
+| `ActivityBar` | Icons and labels readable; selected state visible |
+| `SuggestWidgetItem` | Icon, label, and detail line do not collide |
+| `Dialogs` | Title, body, actions visible; no off-screen primary button |
+| `VscodeShell` | Tab through bar → editor → status; nothing trapped under fixed regions |
+
+Record result in PR description or test catalog (`manualVerification`).
+
+---
+
+#### REACT-007-D-C
+
+### Storybook and automated checks
+
+| Layer | Tool | Scope |
+|-------|------|-------|
+| Viewport | Storybook viewport addon | 320px, 768px, 1280px breakpoints on Usage stories |
+| Runtime | axe / Storybook a11y | Contrast (§6.1); not a substitute for zoom |
+| Browser | Playwright `*.spec.tsx` | Optional viewport snapshots at 200% scale |
+| Unit | RTL | `scrollIntoView` / focus management behavior where implemented |
+
+### `@compliance` citations
+
+When adding automated coverage for magnification-related criteria, cite in test titles:
+
+- `WCAG-2.1-1.4.4:` — resize text / 200% zoom smoke (layout assertions)
+- `WCAG-2.1-1.4.10:` — reflow at narrow viewport (no `document.documentElement.scrollWidth` overflow for primary column)
+
+### ❌ BAD
+
+- Assuming Storybook desktop-only screenshot proves 200% usability.
+- Fixing truncation with `title` tooltip only — provide visible text or wrap.
+- `whitespace-nowrap` on toolbar labels without an accessible overflow strategy.
+
+### ✅ GOOD
+
+- Usage story includes at least one **narrow viewport** story or docs note pointing to §11 manual pass.
+- Composite widgets call `element.scrollIntoView({ block: 'nearest' })` when active option changes in a scroll container.

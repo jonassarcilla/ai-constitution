@@ -1,0 +1,56 @@
+---
+id: TEST-E2E-001
+priority: P1
+reference: "End-to-end testing — packages/react/vscode"
+description: "Trigger when writing app-level Playwright *.e2e.tsx journeys with E2E-* IDs and test.step checkpoints"
+globs: ["packages/react/vscode/**/*.e2e.{ts,tsx}"]
+alwaysApply: false
+---
+
+**Shard of:** [`testing.mdc`](./testing.mdc). **Index:** [`README.mdc`](./README.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [TEST-E2E-001](#test-e2e-001) | Scope |
+| [TEST-E2E-002](#test-e2e-002) | Steps required |
+| [TEST-E2E-003](#test-e2e-003) | PR checklist |
+
+---
+
+#### TEST-E2E-001
+
+E2E tests use `{Component}.e2e.tsx` — **app-level / template components only** (e.g. `VscodeShell`), not atoms or molecules.
+
+IDs: `E2E-{Domain}-*`. Tag: Playwright's native `{ tag: '@e2e' }` option (suite- or test-level) — not an `[@e2e]` suffix in the title, which renders a broken `e2e]` chip in reports.
+
+Run: `bun run test:e2e`. Playwright config uses longer timeout and dedicated `testMatch` for `*.e2e.*`.
+
+**Tier 3** — introduce when first app journey exists; defer for component-only libraries.
+
+---
+
+#### TEST-E2E-002
+
+**Require `test.step()`** for each manual-replay checkpoint. Code is the single source of truth for steps — do not list `steps[]` in metadata.
+
+```ts
+test.describe('VscodeShell app journey', { tag: '@e2e' }, () => {
+  test('E2E-VS-1.1-01: shell loads primary views', async ({ page }) => {
+    await test.step('Open shell story', async () => { ... });
+    await test.step('Activate Search from Activity Bar', async () => { ... });
+  });
+});
+```
+
+Tier 2+ reporters display step tree in HTML and catalog exports.
+
+---
+
+#### TEST-E2E-003
+
+- [ ] App-level component only?
+- [ ] `E2E-*` ID and native `{ tag: '@e2e' }` (no `[@e2e]` in the title)?
+- [ ] Every user-visible phase wrapped in `test.step()`?
+- [ ] Not colocated as `.spec.tsx`?

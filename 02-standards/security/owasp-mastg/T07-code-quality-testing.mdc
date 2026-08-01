@@ -1,0 +1,50 @@
+---
+id: MASTG-T07-001
+priority: P2
+reference: "OWASP MASTG | Code quality testing"
+description: "Trigger when testing React Native library code security (dormant until packages/react/native exists)"
+globs: ["packages/react/native/**"]
+alwaysApply: false
+---
+
+# MASTG-T07-001: Code quality testing
+
+**Canonical path:** `docs/defaults/02-standards/security/owasp-mastg/T07-code-quality-testing.mdc`. **MASVS:** [M07-code-quality.mdc](../owasp-masvs/M07-code-quality.mdc).
+
+---
+
+## Test index
+
+| ID | Summary |
+|----|---------|
+| [MASTG-TEST-0201](#mastg-test-0201) | Static scan for eval/Function |
+| [MASTG-TEST-0202](#mastg-test-0202) | Validation delegated to core |
+| [MASTG-TEST-0203](#mastg-test-0203) | No embedded WebView in widgets |
+
+---
+
+## 2. Test scenarios
+
+#### MASTG-TEST-0201
+
+Run static analysis on `packages/react/native` — no dynamic code execution APIs in published paths.
+
+---
+
+#### MASTG-TEST-0202
+
+Fuzz invalid payloads through RN widgets — errors must match `@screamform/core` validation, not ad-hoc RN checks.
+
+**Refs:** `WSTG-v42-INPV-01` · `v5.0.0-V2.2.1`
+
+---
+
+#### MASTG-TEST-0203
+
+Confirm default widgets do not instantiate WebView components.
+
+---
+
+## 3. Related
+
+- [MASTG index](./README.mdc)

@@ -1,0 +1,24 @@
+---
+id: CC-CH00-INT-001
+priority: P2
+reference: "Clean Code ch. 00"
+description: "Trigger when explaining why clean code matters to stakeholders"
+globs: ["packages/**", "apps/**"]
+alwaysApply: false
+---
+
+#### CC-CH00-INT-001
+
+*Section:* Introduction (single reference block for this chapter file).
+
+**Canonical path:** `docs/defaults/02-standards/clean-code/00-introduction.mdc`. Part of **[Clean Code](https://github.com/jbarroso/clean-code)** chapter notes (see also `docs/defaults/02-standards/clean-code.mdc`). Source book: `Clean Code_ A Handbook of Agile Software Craftsmanship - Robert C. Martin.pdf`.
+
+**Chapter:** Introduction
+
+---
+
+Measurement of code Quality: WTFs/Minute.
+
+Customers leaving in droves and managers breathing down our necks... Craftsmanship is the answer.
+
+Learning to write clean code is hard work. You must practice it yourself.

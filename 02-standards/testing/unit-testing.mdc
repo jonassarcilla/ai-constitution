@@ -1,0 +1,61 @@
+---
+id: TEST-UT-001
+priority: P1
+reference: "Unit testing — packages/react/vscode"
+description: "Trigger when writing isolated Vitest unit tests with UT-* catalog IDs in packages/react/vscode"
+globs: ["packages/react/vscode/**/*.test.{ts,tsx}", "!packages/react/vscode/**/*.security.test.{ts,tsx}", "!packages/react/vscode/**/*.compliance.test.{ts,tsx}"]
+alwaysApply: false
+---
+
+**Shard of:** [`testing.mdc`](./testing.mdc). **Index:** [`README.mdc`](./README.mdc).
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [TEST-UT-001](#test-ut-001) | Scope and file |
+| [TEST-UT-002](#test-ut-002) | ID and tagging |
+| [TEST-UT-003](#test-ut-003) | Assertions vs steps |
+| [TEST-UT-004](#test-ut-004) | PR checklist |
+
+---
+
+#### TEST-UT-001
+
+**Tier 0:** `*.test.tsx` with `UT-{Domain}-*` IDs and `[@ut]` tag.
+
+Unit tests validate isolated logic: tokens, props, render output, single-component state. Use Vitest + `@testing-library/react` + `happy-dom`.
+
+Do **not** use `step()` by default — direct render + assert is sufficient.
+
+---
+
+#### TEST-UT-002
+
+Title pattern:
+
+```ts
+it('UT-AB-1.1-01: exposes activity bar CSS variable names [@ut]', () => { ... });
+```
+
+**Tier 1+:** attach `meta` for Critical/Smoke cases via [`suite-meta.ts`](../../../packages/react/vscode/src/test/suite-meta.ts) constants.
+
+Run subset: `bun run test:unit` (`vitest run -t '@ut'`).
+
+---
+
+#### TEST-UT-003
+
+| Steps | Guidance |
+|-------|----------|
+| Default | No checkpoints — flat assertions |
+| Optional | `step()` from [`step.ts`](../../../packages/react/vscode/src/test/step.ts) only for rare multi-phase unit flows (Tier 2+) |
+
+---
+
+#### TEST-UT-004
+
+- [ ] `UT-*` ID matches domain and category?
+- [ ] `[@ut]` in title?
+- [ ] No browser/Playwright APIs?
+- [ ] Not placed in `.security.test` / `.compliance.test`?

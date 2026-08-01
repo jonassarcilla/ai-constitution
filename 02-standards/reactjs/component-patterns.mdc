@@ -1,0 +1,93 @@
+---
+id: REACT-CH03-001
+priority: P1
+reference: "React 19 function components"
+description: "Trigger when splitting smart/dumb components, choosing container vs presentational patterns, or adding image/icon surfaces with src + frame slot"
+globs: ["packages/react/**/*.{tsx,ts}", "apps/**/*.{tsx,ts}"]
+alwaysApply: false
+---
+
+**Shard of:** [`../reactjs.mdc`](../reactjs.mdc). **Index:** [`README.mdc`](./README.mdc).
+
+Use this together with [`ui-stages.mdc`](./ui-stages.mdc) (`REACT-008`) when deciding whether the component should be an Atom, Molecule, Organism, Template, or Page.
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [REACT-003](#react-003) | Component design |
+| [REACT-015](#react-015) | Image `src` + custom slot (`next/image`) |
+
+---
+
+#### REACT-003
+
+Use **function components + Hooks**. Separate **smart** (data/logic) and **dumb** (UI) components.
+
+### ✅ GOOD
+
+```tsx
+function ProductListContainer() {
+  const { products, isLoading } = useProducts();
+  if (isLoading) return <LoadingSpinner />;
+  return <ProductList products={products} />;
+}
+
+function ProductList({ products }) {
+  return (
+    <ul>
+      {products.map((p) => (
+        <ProductCard key={p.id} product={p} />
+      ))}
+    </ul>
+  );
+}
+```
+
+**the host project:** `ScreamField` is the smart field boundary; widgets are dumb. **Editor:** `ActivityBar` is dumb; app-level connectors are smart — see [`granular-rendering.mdc`](./granular-rendering.mdc).
+
+---
+
+#### REACT-015
+
+When a component renders a native **`<img>`** (or owns an icon/avatar image region), expose **both**:
+
+1. **Default image part** — typed `src` + `alt` on a compound subcomponent (e.g. `Component.Icon.Image`) that renders `<img>` with kit layout classes.
+2. **Optional frame slot** — a sibling compound subcomponent (e.g. `Component.Icon.Frame`) that accepts `children` so the host can inject an optimized renderer such as **`next/image`**.
+
+The kit stays **framework-agnostic**: **NEVER** import `next/image` (or other framework image primitives) inside `@screamform/react-vscode`. Host apps (`apps/*`) choose the renderer via the frame slot.
+
+### ✅ GOOD
+
+```tsx
+// Default: native <img> via src
+<ExtensionIcon theme="dark">
+  <ExtensionIcon.Image src={iconUrl} alt="Python extension" />
+</ExtensionIcon>
+
+// Host override: next/image (or any custom renderer) in the frame slot
+<ExtensionIcon>
+  <ExtensionIcon.Frame>
+    <Image src={iconUrl} alt="Python extension" width={40} height={40} />
+  </ExtensionIcon.Frame>
+</ExtensionIcon>
+```
+
+**the host project:** `ExtensionIcon`, `ExtensionHeader.Icon`, `SuggestWidgetItem.Icon`, and `SuggestWidgetIcon` follow this pattern. **Tests:** assert the frame slot renders custom image children. **Storybook:** include a story that demonstrates the custom slot (e.g. `CustomIconSlot`).
+
+### ❌ BAD
+
+```tsx
+// Image-only API — forces hosts to fall back to unoptimized <img> or fork the component
+function Avatar({ src, alt }: { src: string; alt: string }) {
+  return <img src={src} alt={alt} />;
+}
+
+// Framework coupling inside the published kit
+import Image from 'next/image';
+function ExtensionIcon({ src }: { src: string }) {
+  return <Image src={src} alt="" width={40} height={40} />;
+}
+```
+
+**Rule:** If you add or change a subcomponent that binds `src` on `<img>`, add or keep the paired **frame slot** unless the surface is explicitly decorative-only and never host-replaceable (document the exception in the component JSDoc).
