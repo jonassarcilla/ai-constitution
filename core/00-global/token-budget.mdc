@@ -1,0 +1,55 @@
+---
+id: TOKEN-BUDGET-001
+priority: P2
+reference: "ai-constitution | prompt hygiene"
+description: "Trigger when starting a task, pinning @docs, or when the user request is vague or over-attaches standards"
+globs: ["packages/**", "apps/**", "docs/**", "scripts/**", "src/**"]
+alwaysApply: false
+---
+
+# TOKEN-BUDGET-001: Prompt hygiene and token budget
+
+**Canonical path:** `docs/defaults/core/00-global/token-budget.mdc`.
+
+Keep agent context small. Prefer clarify + pin over loading the whole constitution.
+
+## Requirement index
+
+| ID | Section |
+|----|---------|
+| [TB-001](#tb-001) | Do not block the user — narrow the task |
+| [TB-002](#tb-002) | Clarify vague prompts before coding |
+| [TB-003](#tb-003) | Pin minimal bundles only |
+| [TB-004](#tb-004) | Never alwaysApply heavy catalogs |
+| [TB-005](#tb-005) | Over-attached context |
+
+---
+
+#### TB-001
+
+Do **not** refuse the user’s message because the prompt is “unoptimized.”
+Instead: ask short clarifying questions, propose a tighter task, then proceed.
+
+#### TB-002
+
+If the request lacks **target path**, **desired outcome**, or **constraints**, ask **1–2** clarifying questions before editing.
+Examples: which package/file? fix vs feature? success check (`tsc` / test name)?
+
+#### TB-003
+
+Load only the task bundle from the host index / [`defaults-index.mdc`](./defaults-index.mdc):
+
+- Default TS work → `typescript.mdc` + `biome.mdc` (add mapping when linting)
+- Security → deployment-surface + **one** ASVS/WSTG chapter
+- **Do not** pin the full DeepSource catalog unless diagnosing a `JS-*` code or doing a dedicated quality pass
+
+Cite `#### SECTION-ID` when a full file is unnecessary.
+
+#### TB-004
+
+`alwaysApply: true` is reserved for the host workspace pointer only.
+NEVER mark catalogs, OWASP chapters, Clean Code books, or long playbooks as always-apply.
+
+#### TB-005
+
+If the user pins large unrelated `@docs` trees, acknowledge and continue with the **minimal** relevant subset. Suggest the correct pins from the index rather than loading everything they attached.

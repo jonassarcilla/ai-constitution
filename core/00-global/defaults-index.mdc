@@ -1,7 +1,7 @@
 ---
 id: WS-DEFAULTS-INDEX
 priority: P1
-reference: "Shared defaults registry | cursor-docs-defaults"
+reference: "Shared defaults registry | ai-constitution"
 description: "Trigger when choosing which default @ standards to load; host overrides may extend or replace entries"
 globs: ["docs/defaults/**"]
 alwaysApply: false
@@ -35,8 +35,18 @@ Besides YAML `id` (file-level, e.g. `TS-001`), most rules use section IDs under 
 | `OBS-` | `observability.mdc` | `OBS-005` |
 | `BUNDLE-` | `bundle-size.mdc` | `BUNDLE-010` |
 | `GSF-ARCH-` | `sustainability/*.mdc` | `GSF-ARCH-acyclic-components` |
+| `TB-` | `00-global/token-budget.mdc` | `TB-003` |
 
 ---
+
+
+## Global (`docs/defaults/core/00-global/`)
+
+| ID | Priority | File | When to `@` |
+|----|----------|------|-------------|
+| `TOKEN-BUDGET-001` | P2 | [`token-budget.mdc`](./token-budget.mdc) | Vague prompts, over-pinning `@docs`, session context budget |
+| `WS-DEFAULTS-INDEX` | P1 | [`defaults-index.mdc`](./defaults-index.mdc) | Choosing which defaults to load |
+| `META` | P1 | [`meta-rules.mdc`](./meta-rules.mdc) | Playbook vs rules precedence |
 
 ## Standards (`docs/defaults/core/02-standards/`)
 
@@ -74,4 +84,5 @@ Pin via `@docs/defaults/core/02-standards/…` from the host repository.
 ```text
 Map XSS handling to @docs/defaults/core/02-standards/security/owasp-asvs/V01-encoding-and-sanitization.mdc (v5.0.0-V1.2.1).
 Review this PR with @docs/defaults/core/02-standards/code-review.mdc (CR-001).
+Vague ask — follow @docs/defaults/core/00-global/token-budget.mdc (TB-001–TB-005).
 ```

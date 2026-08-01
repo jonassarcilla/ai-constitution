@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.1] - 2026-08-01
+
+### Added
+- `core/00-global/token-budget.mdc` — prompt hygiene and token budget (TB-001–TB-005)
+
 ## [0.2.0] - 2026-08-01
 
 ### Changed
