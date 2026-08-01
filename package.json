@@ -1,9 +1,11 @@
 {
-  "name": "cursor-docs-defaults",
+  "name": "ai-constitution",
   "private": true,
   "type": "module",
   "scripts": {
     "sync:asvs-mdc": "node scripts/sync-asvs-mdc.mjs",
     "sync:wstg-mdc": "node scripts/sync-wstg-mdc.mjs"
-  }
+  },
+  "version": "0.1.0",
+  "description": "Shared AI agent constitution: engineering standards with Cursor/Claude/Codex adapters"
 }

@@ -1,4 +1,4 @@
-# cursor-docs-defaults
+# ai-constitution
 
 Reusable Cursor agent-rules pack (`.mdc` / `.md`) for TypeScript / React engineering standards: Clean Code, OWASP ASVS/WSTG, WCAG, Biome, and related shards.
 
@@ -26,7 +26,7 @@ examples/
 ## Install in a host repo
 
 ```bash
-git submodule add <defaults-repo-url> docs/defaults
+git submodule add git@github.com:jonassarcilla/ai-constitution.git docs/defaults
 git submodule update --init --recursive
 mkdir -p docs/overrides/00-global
 cp -R docs/defaults/examples/overrides-minimal/* docs/overrides/
@@ -62,3 +62,13 @@ Or add host `package.json` scripts that call those paths.
 ## Authoring
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) and [`templates/rule-blueprint.mdc`](./templates/rule-blueprint.mdc).
+
+## Versioning
+
+One semver for the whole pack. Hosts pin the submodule SHA or tag (e.g. `v0.1.0`).
+
+```bash
+git tag -a v0.1.0 -m "Initial release"
+git push origin main --tags
+```
+
