@@ -23,9 +23,11 @@ Before editing, match the change path to a row and **read** the pinned files (mi
 | `*.{ts,tsx}` under `packages/`, `apps/`, `scripts/` | `typescript.mdc` + `biome.mdc` (+ mapping if linting) |
 | `*.{tsx,jsx}` / React UI | `reactjs.mdc` + `a11y.mdc` |
 | `*.stories.*` / `.storybook/` | `storybook.mdc` |
+| Next App Router / `apps/**/next.config.*` | `nextjs.mdc` (+ `typescript.mdc` / `reactjs.mdc` / `a11y.mdc` as needed) |
 | `*.{test,spec}.*` / e2e | `testing/testing.mdc` |
 | Security (web) | `security/deployment-surface.mdc` + one ASVS/WSTG chapter |
 | `package.json` / lockfile | `security/dependency-governance.mdc` |
+| ISO 42001 / agent prompts / AIMS | `compliance/iso/42001-aims.mdc` (`AW-COMPLIANCE-AIMS`) |
 | Product package rules | matching `docs/overrides/03-packages/*` |
 
 Full table: [`applies-when.mdc`](../core/00-global/applies-when.mdc) (`AW-003`).

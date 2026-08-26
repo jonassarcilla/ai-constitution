@@ -1,0 +1,197 @@
+---
+id: COMPLIANCE-ISO-42001-001
+priority: P1
+reference: "ISO/IEC 42001 | Artificial Intelligence Management System (AIMS)"
+description: "Trigger when citing ISO 42001 controls for AI-assisted development, agent rules, or @compliance AIMS tests"
+globs: ["packages/**", "apps/**", "docs/**", "AGENT.md", "AGENTS.md", "CLAUDE.md", ".cursor/**"]
+alwaysApply: false
+---
+
+# COMPLIANCE-ISO-42001-001: ISO/IEC 42001 (AIMS)
+
+**Canonical path:** `docs/defaults/core/02-standards/compliance/iso/42001-aims.mdc`. **Index:** [README.mdc](./README.mdc).
+
+**SOA:** [compliance/SOA.md](../../../../compliance/SOA.md).
+
+**Scope:** Agent-facing controls for **AI-assisted software development** (coding agents, prompts, generated code). Not a full product-AI certification pack. Host SOA marks product-AI lifecycle controls N/A until the host ships AI systems.
+
+**Default triad:** ISO 27001 + SOC 2 + ISO 42001 are always in scope for `@compliance` (with WCAG / ISO/IEC 40500 for a11y).
+
+---
+
+## 1. Context and scope
+
+ISO/IEC 42001 is the management-system standard for Artificial Intelligence Management Systems (AIMS). In this pack we map **Annex A themes** that apply to coding agents and the codebase guideline spectrum (static analysis → architecture → agent rules).
+
+**@compliance tests:** cite `ISO-42001-A.{control}:` (or `ISO-42001-L1:` for quality-gate presence) in the `it` name.
+
+---
+
+## Requirement index
+
+| ID | Theme | Summary |
+|----|-------|---------|
+| [ISO-42001-A.7](#iso-42001-a-7) / [A.9](#iso-42001-a-9) | Data for AI / use of AI | No real PII, secrets, or live dumps in agent context |
+| [ISO-42001-A.3](#iso-42001-a-3) / [A.6](#iso-42001-a-6) | Organization / life cycle | Human oversight; treat AI output as untrusted |
+| [ISO-42001-A.6.2](#iso-42001-a-6-2) / [A.9.1](#iso-42001-a-9-1) | Life cycle / use | Security guardrails; no eval / injection patterns |
+| [ISO-42001-A.6.2.4](#iso-42001-a-6-2-4) | Determinism | Fail fast; no silent empty fallbacks |
+| [ISO-42001-A.6.2.8](#iso-42001-a-6-2-8) / [A.8](#iso-42001-a-8) | Traceability | Rationale for complex structural changes |
+| [ISO-42001-L1](#iso-42001-l1) | Quality gates | Lint/format/test audit scripts present in host CI |
+
+---
+
+## 2. Core constraints
+
+#### ISO-42001-A.7
+
+**ISO/IEC 42001:** Data for AI systems (theme)
+
+**Verify that:** Agent prompts, rules files, fixtures, and docs do not include real customer data, PII, or live database dumps.
+
+**the host project:**
+
+- Use mock structures and placeholder parameters only (`YOUR_API_KEY`, `***`, synthetic emails).
+- Policy: [compliance/policies/ai-agent-use.md](../../../../compliance/policies/ai-agent-use.md).
+
+**@compliance tests:** cite `ISO-42001-A.7:`.
+
+---
+
+#### ISO-42001-A.9
+
+**ISO/IEC 42001:** Use of AI systems (theme)
+
+**Verify that:** Production credentials (API keys, JWTs, tokens) are never injected into agent context or checked into rules/examples as real secrets.
+
+**the host project:**
+
+- Same guard as A.7; placeholders allowed when clearly non-secret.
+
+**@compliance tests:** cite `ISO-42001-A.9:`.
+
+---
+
+#### ISO-42001-A.3
+
+**ISO/IEC 42001:** Internal organization / accountability (theme)
+
+**Verify that:** AI-generated code is treated as an untrusted proposal; a human reviews before merge.
+
+**the host project:**
+
+- Document HITL in `AGENT.md` / host playbook and `ai-agent-use` policy.
+- For non-trivial generated implementations, provide types and tests to enable review.
+
+**@compliance tests:** cite `ISO-42001-A.3:`.
+
+---
+
+#### ISO-42001-A.6
+
+**ISO/IEC 42001:** AI system life cycle (theme)
+
+**Verify that:** There are no autonomous operational loops that merge or deploy agent output without human validation.
+
+**the host project:**
+
+- CI may run checks; merge/deploy remains human-gated.
+
+**@compliance tests:** cite `ISO-42001-A.6:` when asserting life-cycle / HITL policy text (often paired with A.3).
+
+---
+
+#### ISO-42001-A.6.2
+
+**ISO/IEC 42001:** AI system life cycle — development controls (theme)
+
+**Verify that:** AI assistance does not introduce unsafe dynamic evaluation or injection-prone patterns.
+
+**the host project:**
+
+- Disallow `eval(`, `new Function(` in published package source.
+- Prefer parameterization and strong typing; cross-ref ASVS and [ISO-A.8.28](./27001-annex-a.mdc).
+
+**@compliance tests:** cite `ISO-42001-A.6.2:`.
+
+---
+
+#### ISO-42001-A.9.1
+
+**ISO/IEC 42001:** Use of AI systems — security expectations (theme)
+
+**Verify that:** Defensive programming is enforced for agent-authored changes (same technical bar as A.6.2).
+
+**Cross-ref:** [OWASP ASVS](../../security/owasp-asvs/README.mdc), [ISO-A.8.28](./27001-annex-a.mdc).
+
+---
+
+#### ISO-42001-A.6.2.4
+
+**ISO/IEC 42001:** Deterministic / predictable failure handling (theme)
+
+**Verify that:** Error paths fail fast with explicit errors; agents must not swallow exceptions or return ambiguous empty fallbacks (`{}`, untyped defaults) in place of failure.
+
+**@compliance tests:** cite `ISO-42001-A.6.2.4:`.
+
+---
+
+#### ISO-42001-A.6.2.8
+
+**ISO/IEC 42001:** Traceability of AI-influenced decisions (theme)
+
+**Verify that:** Complex refactors, structural edits, or algorithmic changes include concise rationale (commit message, docstring, or ADR note).
+
+**Cross-ref:** [code-review.mdc](../../code-review.mdc).
+
+---
+
+#### ISO-42001-A.8
+
+**ISO/IEC 42001:** Information for interested parties / transparency (theme)
+
+**Verify that:** Org SOA and policies document applicable 42001 controls and evidence locations.
+
+**@compliance tests:** cite `ISO-42001-A.8:`.
+
+---
+
+#### ISO-42001-L1
+
+**Codebase layer L1 — quality gates**
+
+**Verify that:** Host exposes automated audit/compliance test scripts (e.g. `test:audit-compliance`) and CI runs them where the package is in scope.
+
+**Related:** [biome.mdc](../../biome.mdc), [testing/testing.mdc](../../testing/testing.mdc).
+
+**@compliance tests:** cite `ISO-42001-L1:`.
+
+---
+
+## 3. Codebase enforcement map (L1–L3)
+
+Prefer existing standards; this file does not duplicate their bodies.
+
+| Layer | PDF / AIMS intent | Pin / evidence |
+|-------|-------------------|----------------|
+| **L1** Tool-enforced | Lint, format, unused, CI gates | [`biome.mdc`](../../biome.mdc); host Biome + `test:audit-*` / workflows |
+| **L2** Pattern-enforced | Domain structure, typing, tests, immutability preference | [`typescript.mdc`](../../typescript.mdc); [`testing/testing.mdc`](../../testing/testing.mdc); [`clean-code.mdc`](../../clean-code.mdc); host screaming architecture / three-file overrides |
+| **L3** Agent-enforced | PII/secrets, HITL, security, fail-fast, traceability | This file + cursor `iso-42001` pointer + host `ai-agent-use` policy |
+
+---
+
+## 4. Negative constraints
+
+* NEVER inject live PII, production tokens, or raw customer dumps into prompts, `.cursor/rules`, or committed fixtures.
+* NEVER treat agent output as merge-ready without human review.
+* NEVER introduce `eval` / `new Function` / unsanitized dynamic HTML or query construction via agent changes.
+* DO NOT swallow errors or invent silent empty fallbacks for failure paths.
+* DO NOT use untyped escape hatches (`any`, unjustified `@ts-ignore`) in agent-generated code unless the user explicitly approves with review justification.
+
+---
+
+## 5. Related
+
+- [ISO 27001 Annex A](./27001-annex-a.mdc) — `ISO-A.8.28` secure coding
+- [SOC 2 CC8](../soc2/CC8-change-management.mdc) — change / secure development
+- [OWASP ASVS](../../security/owasp-asvs/README.mdc) — technical security for `@security`
+- [compliance/README.mdc](../README.mdc) — default frameworks index

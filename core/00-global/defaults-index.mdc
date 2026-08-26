@@ -25,13 +25,14 @@ Besides YAML `id` (file-level, e.g. `TS-001`), most rules use section IDs under 
 | `WSTG-v42-` | `security/owasp-wstg/W*.mdc` | `WSTG-v42-INPV-01` |
 | `MASVS-` | `security/owasp-masvs/M*.mdc` | `MASVS-PLATFORM-1` |
 | `MASTG-TEST-` | `security/owasp-mastg/T*.mdc` | `MASTG-TEST-0101` |
-| `WCAG-` / `ISO-` / `SOC2-` | `compliance/{wcag,iso,soc2}/*.mdc` | `WCAG-2.1-1.3.1` |
+| `WCAG-` / `ISO-` / `SOC2-` / `ISO-42001-` | `compliance/{wcag,iso,soc2}/*.mdc` | `WCAG-2.1-1.3.1`, `ISO-42001-A.7` |
 | `TS-` | `typescript.mdc` + `typescript/*.mdc` | `TS-011` |
 | `BIOME-` | `biome.mdc` | `BIOME-005` |
 | `CC-` | `clean-code.mdc` | `CC-007` |
 | `CR-` | `code-review.mdc` | `CR-004` |
 | `A11Y-` | `a11y.mdc` | `A11Y-004` |
 | `REACT-` | `reactjs.mdc`, `reactjs/*.mdc` | `REACT-003` |
+| `NEXT-` | `nextjs.mdc` | `NEXT-010` |
 | `OBS-` | `observability.mdc` | `OBS-005` |
 | `BUNDLE-` | `bundle-size.mdc` | `BUNDLE-010` |
 | `GSF-ARCH-` | `sustainability/*.mdc` | `GSF-ARCH-acyclic-components` |
@@ -70,8 +71,10 @@ Pin via `@docs/defaults/core/02-standards/…` from the host repository.
 | `SECURITY-SURFACE-001` | P1 | [`security/deployment-surface.mdc`](../02-standards/security/deployment-surface.mdc) | Web vs native surface |
 | `SECURITY-HOST-DEPLOY-001` | P1 | [`security/host-deploy-security.mdc`](../02-standards/security/host-deploy-security.mdc) | Host deploy hub |
 | `COMPLIANCE-ROOT` | P1 | [`compliance.mdc`](../02-standards/compliance.mdc) | Compliance router |
+| `COMPLIANCE-ISO-42001-001` | P1 | [`compliance/iso/42001-aims.mdc`](../02-standards/compliance/iso/42001-aims.mdc) | ISO/IEC 42001 AIMS / agent governance |
 | `A11Y-001` | P1 | [`a11y.mdc`](../02-standards/a11y.mdc) | Accessibility |
 | `REACT-001` | P1 | [`reactjs.mdc`](../02-standards/reactjs.mdc) | React router |
+| `NEXT-001` | P1 | [`nextjs.mdc`](../02-standards/nextjs.mdc) | Next.js App Router hosts |
 | `OBS-001` | P2 | [`observability.mdc`](../02-standards/observability.mdc) | Telemetry / spans |
 | `BUNDLE-001` | P2 | [`bundle-size.mdc`](../02-standards/bundle-size.mdc) | Bundle / tree-shaking |
 | `TW-001` | P2 | [`tailwindcss_v4.mdc`](../02-standards/tailwindcss_v4.mdc) | Tailwind v4 |

@@ -61,6 +61,7 @@ Pin paths are relative to a host that mounts this pack at `docs/defaults`. Prefe
 | `AW-A11Y` | UI components, Storybook a11y, WCAG reviews | `…/a11y.mdc`; WCAG chapters under `…/compliance/wcag/` as needed |
 | `AW-TW` | `**/*.{css,scss}`, Tailwind / `@theme` work | `…/tailwindcss_v4.mdc` |
 | `AW-SB` | `**/*.stories.*`, `.storybook/**` | `…/storybook.mdc` |
+| `AW-NEXT` | `apps/**` App Router / `next.config.*` / `middleware.ts`, Next host tasks | `…/nextjs.mdc`; add `typescript.mdc` + `reactjs.mdc` + `a11y.mdc` for UI; catalog / `eslint-deepsource` for `JS-*` |
 | `AW-TEST` | `**/*.{test,spec}.*`, e2e, testing tasks | `…/testing/testing.mdc` (+ shard for unit/e2e) |
 | `AW-BUNDLE` | Bundle size, tree-shaking, package entrypoints | `…/bundle-size.mdc` |
 | `AW-OBS` | Telemetry, spans, logging | `…/observability.mdc` |
@@ -71,6 +72,7 @@ Pin paths are relative to a host that mounts this pack at `docs/defaults`. Prefe
 | `AW-SEC-DEPLOY` | `apps/**`, `infra/**`, `**/.github/workflows/**`, CDK | `…/security/host-deploy-security.mdc` |
 | `AW-12F` | Deployable `apps/**` twelve-factor concerns | `…/twelve-factor.mdc` |
 | `AW-CC` | General craftsmanship / refactor | `…/clean-code.mdc` (summary; chapter only if needed) |
+| `AW-COMPLIANCE-AIMS` | Agent rules, prompts, LLM/AI paths, ISO 42001 / `@compliance` AIMS cites | `…/compliance/iso/42001-aims.mdc` (+ `compliance/README.mdc` when expanding SOA) |
 
 Product packages: also pin matching `docs/overrides/03-packages/*.mdc` when present.
 

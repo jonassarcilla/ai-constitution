@@ -23,10 +23,12 @@ Match the files you touch to a row, then read the minimal pins (do not load the 
 | Vague prompt / over-pinning | `docs/defaults/core/00-global/token-budget.mdc` |
 | `*.{ts,tsx}` | `typescript.mdc` + `biome.mdc` |
 | React / `*.tsx` UI | + `reactjs.mdc` + `a11y.mdc` |
+| Next App Router / `apps/**/next.config.*` | `nextjs.mdc` (+ TS / React / a11y as needed) |
 | Tests | `testing/testing.mdc` |
 | PR review | `code-review.mdc` |
 | Security (web) | `security/deployment-surface.mdc` + one ASVS/WSTG chapter |
 | Dependencies | `security/dependency-governance.mdc` |
+| ISO 42001 / agent prompts / AIMS | `compliance/iso/42001-aims.mdc` (`AW-COMPLIANCE-AIMS`) |
 
 Full registry: [`docs/defaults/core/00-global/applies-when.mdc`](../core/00-global/applies-when.mdc).
 

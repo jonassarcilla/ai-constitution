@@ -1,0 +1,560 @@
+---
+id: NEXT-001
+priority: P1
+reference: "Next.js App Router"
+description: "Trigger when editing App Router routes, layouts, Server/Client boundaries, data fetching, next.config, or next/* APIs in host apps"
+globs: ["apps/**/*.{ts,tsx}", "apps/**/next.config.*", "apps/**/middleware.ts"]
+alwaysApply: false
+---
+
+**Canonical path:** `docs/defaults/core/02-standards/nextjs.mdc`. Cursor may load the same file via symlink **[`.cursor/rules/nextjs.mdc`](../../../.cursor/rules/nextjs.mdc)**—edit either path; content should stay identical.
+
+# Next.js standards (App Router)
+
+Standards for host Next.js apps under `apps/*`. Do **not** treat publishable `packages/*` as Next surfaces. Prefer the **minimal** pin set in [NEXT-RTR-001](#next-rtr-001). Cross-link React / a11y / TypeScript / security leaves — do not restate them here.
+
+**Version caveat:** Next APIs change across majors. Read the installed guides under `node_modules/next/dist/docs/` (and heed deprecation notices) before writing App Router code that differs from training data.
+
+## Requirement index (reference IDs)
+
+Cite sections in prompts with `@file` plus an ID (e.g. `NEXT-010`).
+
+| ID | Section |
+|----|---------|
+| [NEXT-001](#next-001) | Scope / version caveat |
+| [NEXT-002](#next-002) | Feature-oriented `app/` layout |
+| [NEXT-003](#next-003) | Server Components first |
+| [NEXT-004](#next-004) | Data fetching |
+| [NEXT-005](#next-005) | Streaming (`loading.tsx`, Suspense) |
+| [NEXT-006](#next-006) | Performance (`next/image`, `next/font`, `next/dynamic`) |
+| [NEXT-007](#next-007) | Errors / not-found |
+| [NEXT-008](#next-008) | Navigation & client pitfalls |
+| [NEXT-009](#next-009) | Lint / tooling |
+| [NEXT-010](#next-010) | Dev-only security headers |
+| [NEXT-011](#next-011) | Separate `distDir` (`.next` vs `.next-dev`) |
+| [NEXT-012](#next-012) | Strict TypeScript + `@total-typescript/ts-reset` |
+| [NEXT-013](#next-013) | DeepSource TypeScript / `JS-*` |
+| [NEXT-RTR-001](#next-rtr-001) | Default `@` bundles |
+
+---
+
+## Scope / version caveat
+
+#### NEXT-001
+
+- Apply this standard to **host apps** (`apps/**` with App Router / `next.config`), not library packages.
+- Before non-trivial Next work, skim the version-matched docs in `node_modules/next/dist/docs/`.
+- Type `params` / `searchParams` as the installed Next version requires (often `Promise<…>` on recent majors).
+
+---
+
+## Feature-oriented `app/` layout
+
+#### NEXT-002
+
+Organize by **feature**, not by file type, for route cohesion.
+
+* **`app/`** — route segments (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `route.ts`).
+* **`components/`** — reusable UI not tied to a single route.
+* **`lib/`** — utilities, data access, integrations.
+* **`public/`** — static assets.
+
+### Correct
+
+```tsx
+// app/dashboard/page.tsx
+export default function DashboardPage() {
+	return <main>Dashboard</main>;
+}
+
+// app/dashboard/components/DashboardOverview.tsx
+export function DashboardOverview() {
+	return <section>Overview</section>;
+}
+```
+
+### Incorrect
+
+```tsx
+// Scattering one feature across unrelated top-level type folders
+// app/dashboard/page.tsx
+// components/dashboard/DashboardOverview.tsx
+// hooks/useDashboardData.ts
+```
+
+---
+
+## Server Components first
+
+#### NEXT-003
+
+Prioritize Server Components. Place `"use client"` at the **lowest** interactive leaf. Full React patterns: [`reactjs.mdc`](./reactjs.mdc).
+
+### Correct
+
+```tsx
+// app/products/[id]/page.tsx — Server Component by default
+import { AddToCartButton } from './components/AddToCartButton';
+import { getProductDetails } from '@/lib/api';
+
+export default async function ProductPage({
+	params,
+}: {
+	params: Promise<{ id: string }>;
+}) {
+	const { id } = await params;
+	const product = await getProductDetails(id);
+	return (
+		<div>
+			<h1>{product.name}</h1>
+			<AddToCartButton productId={product.id} />
+		</div>
+	);
+}
+```
+
+```tsx
+// app/products/[id]/components/AddToCartButton.tsx
+'use client';
+
+import { useState } from 'react';
+
+export function AddToCartButton({ productId }: { productId: string }) {
+	const [quantity, setQuantity] = useState(1);
+	return (
+		<button type="button" onClick={() => setQuantity(quantity + 1)}>
+			Add {quantity} of {productId}
+		</button>
+	);
+}
+```
+
+### Incorrect
+
+```tsx
+'use client'; // entire page forced client for a small interactive island
+
+export default function ProductPage() {
+	return <button type="button">Add to Cart</button>;
+}
+```
+
+---
+
+## Data fetching
+
+#### NEXT-004
+
+Fetch in Server Components (or a DAL in `lib/`). Use Route Handlers for client mutations / public HTTP APIs. Prefer `Promise.all` for independent fetches.
+
+### Correct
+
+```tsx
+import { getRecentOrders, getUserProfile } from '@/lib/api';
+
+export default async function DashboardPage() {
+	const [user, orders] = await Promise.all([
+		getUserProfile(),
+		getRecentOrders(),
+	]);
+	return (
+		<div>
+			<h2>Welcome, {user.name}</h2>
+			<ul>
+				{orders.map((order) => (
+					<li key={order.id}>{order.id}</li>
+				))}
+			</ul>
+		</div>
+	);
+}
+```
+
+```ts
+// app/api/cart/route.ts
+import { NextResponse } from 'next/server';
+import { addToCart } from '@/lib/cart';
+
+export async function POST(request: Request) {
+	const body: unknown = await request.json();
+	// narrow body before use — see NEXT-012 / ts-reset
+	if (
+		typeof body !== 'object' ||
+		body === null ||
+		!('productId' in body) ||
+		!('quantity' in body)
+	) {
+		return NextResponse.json({ error: 'Invalid body' }, { status: 400 });
+	}
+	const { productId, quantity } = body as {
+		productId: string;
+		quantity: number;
+	};
+	await addToCart(productId, quantity);
+	return NextResponse.json({ success: true });
+}
+```
+
+---
+
+## Streaming
+
+#### NEXT-005
+
+Use `loading.tsx` and `<Suspense>` for slow segments so shells paint early.
+
+```tsx
+// app/dashboard/loading.tsx
+export default function Loading() {
+	return <div>Loading dashboard…</div>;
+}
+```
+
+```tsx
+import { Suspense } from 'react';
+import { SlowComponent } from './components/SlowComponent';
+
+export default function DashboardPage() {
+	return (
+		<main>
+			<h1>Dashboard</h1>
+			<Suspense fallback={<div>Loading slow data…</div>}>
+				<SlowComponent />
+			</Suspense>
+		</main>
+	);
+}
+```
+
+---
+
+## Performance
+
+#### NEXT-006
+
+- Always use `next/image` for images (DeepSource **JS-W1015**).
+- Use `next/font` for fonts; **do not** prescribe a specific family (product-owned).
+- Use `next/dynamic` for heavy client-only islands.
+
+### Correct
+
+```tsx
+import Image from 'next/image';
+import profilePic from '@/public/profile.jpg';
+
+export function UserAvatar() {
+	return (
+		<Image
+			src={profilePic}
+			alt="User profile"
+			width={100}
+			height={100}
+			placeholder="blur"
+		/>
+	);
+}
+```
+
+### Incorrect
+
+```tsx
+export function UserAvatar() {
+	return (
+		// eslint-disable-next-line @next/next/no-img-element -- BAD: bypasses next/image
+		<img src="/profile.jpg" alt="User profile" width={100} height={100} />
+	);
+}
+```
+
+---
+
+## Errors / not-found
+
+#### NEXT-007
+
+Use route `error.tsx` (must be a Client Component), optional `global-error.tsx`, and `not-found.tsx`.
+
+```tsx
+// app/dashboard/error.tsx
+'use client';
+
+import { useEffect } from 'react';
+
+export default function Error({
+	error,
+	reset,
+}: {
+	error: Error & { digest?: string };
+	reset: () => void;
+}) {
+	useEffect(() => {
+		console.error(error);
+	}, [error]);
+
+	return (
+		<div>
+			<h2>Something went wrong in the dashboard</h2>
+			<button type="button" onClick={() => reset()}>
+				Try again
+			</button>
+		</div>
+	);
+}
+```
+
+---
+
+## Navigation & client pitfalls
+
+#### NEXT-008
+
+- Internal navigation: `next/link` (DeepSource **JS-W1014**), not raw `<a href>`.
+- Client Components **must not** be `async`.
+- Prefer App Router; do not revive pages-router-only patterns (**JS-E1002** / `next/document` misuse).
+
+### Correct
+
+```tsx
+import Link from 'next/link';
+
+export function Nav() {
+	return <Link href="/dashboard">Go to Dashboard</Link>;
+}
+```
+
+### Incorrect
+
+```tsx
+export function Nav() {
+	return <a href="/dashboard">Go to Dashboard</a>;
+}
+```
+
+```tsx
+'use client';
+
+// BAD: Client Components cannot be async
+export default async function MyClientComponent() {
+	return <div>Client UI</div>;
+}
+```
+
+---
+
+## Lint / tooling
+
+#### NEXT-009
+
+**Policy:** Biome is the **primary local** lint/format for Next apps (same as packages). Keep a **thin ESLint** layer for Next-specific rules and DeepSource parity — never Biome-only, never leave apps on create-next-app ESLint alone while packages use Biome.
+
+| Surface | Tooling |
+|---------|---------|
+| `packages/*` | Biome (+ `tsc`) — [`biome.mdc`](./biome.mdc) |
+| Next `apps/*` (day-to-day) | **Biome** via root `bun run lint` / app `lint` — format + shared rules |
+| Next `apps/*` (Next + DeepSource) | Thin `eslint-config-next` (`core-web-vitals` + `typescript`); app script e.g. `lint:eslint` — [NEXT-013](#next-013) |
+| All TS | `tsc --noEmit` (or host script) before claiming done |
+
+- Root Biome must **ignore** `.next` / `.next-dev` (and other Next build caches).
+- Do **not** drop committed `eslint.config.*` for Biome-only CI.
+- Do **not** duplicate every DeepSource rule in both tools; fix with Biome when the mapping exists, otherwise ESLint / catalog.
+
+---
+
+## Dev-only security headers
+
+#### NEXT-010
+
+Interim App Router hardening for `next dev` ([`CSP-EDGE-007`](./security/csp-edge-cdk.mdc)). Production / `next start` leaves browser security headers to CloudFront CDK `ResponseHeadersPolicy`. Cross-link [`INTEGRITY-002`](./security/integrity-checking.mdc) for `experimental.sri` — do not restate the full security chapters.
+
+- Gate `headers()` on `NODE_ENV === 'development'`; return `[]` otherwise.
+- Include CSP **Report-Only** baseline (`default-src 'self'`, `base-uri 'none'`, `object-src 'none'`, `frame-ancestors 'none'`, locked `script-src` / `style-src` / `connect-src` / `img-src` / `font-src`), plus `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`.
+- **Omit HSTS** on localhost / `http://`.
+- Enable `experimental.sri.algorithm: 'sha384'` on new Next hosts (production build SRI).
+- After edge CDK ships, do not invent a second production CSP path in `next.config`.
+
+```ts
+import type { NextConfig } from 'next';
+
+const securityHeaders = [
+	{
+		key: 'Content-Security-Policy-Report-Only',
+		value: [
+			"default-src 'self'",
+			"base-uri 'none'",
+			"object-src 'none'",
+			"frame-ancestors 'none'",
+			"script-src 'self'",
+			"style-src 'self'",
+			"connect-src 'self'",
+			"img-src 'self' data:",
+			"font-src 'self'",
+		].join('; '),
+	},
+	{ key: 'X-Content-Type-Options', value: 'nosniff' },
+	{ key: 'X-Frame-Options', value: 'DENY' },
+	{ key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+	{
+		key: 'Permissions-Policy',
+		value: 'camera=(), microphone=(), geolocation=()',
+	},
+] as const;
+
+const isDev = process.env.NODE_ENV === 'development';
+
+const nextConfig: NextConfig = {
+	distDir: isDev ? '.next-dev' : '.next',
+	experimental: {
+		sri: { algorithm: 'sha384' },
+	},
+	async headers() {
+		if (!isDev) {
+			return [];
+		}
+		return [{ source: '/:path*', headers: [...securityHeaders] }];
+	},
+};
+
+export default nextConfig;
+```
+
+---
+
+## Separate `distDir`
+
+#### NEXT-011
+
+Keep `next dev` and `next build` caches from clobbering each other:
+
+- **development** → `distDir: '.next-dev'`
+- **production** (`next build` / `next start`) → `distDir: '.next'`
+- Gitignore **both** `/.next/` and `/.next-dev/`
+- Align ESLint ignore lists and `tsconfig` generated-type includes with both dirs (or the active `distDir`)
+- Never commit either folder; never point `next start` at `.next-dev`
+
+---
+
+## Strict TypeScript + ts-reset
+
+#### NEXT-012
+
+Enhanced type safety for Next apps. Align with [`typescript/compiler.mdc`](./typescript/compiler.mdc) (`TS-006`); do not paste the full compiler chapter. Prefer extending a shared host baseline when one exists.
+
+### A. Baseline `compilerOptions`
+
+- `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, `verbatimModuleSyntax`
+- `isolatedModules`, `moduleResolution: "bundler"`
+- **`allowJs: false`**
+- Prefer `next.config.ts`; include generated types for `.next/types` and/or `.next-dev/types`
+
+### B. Enhanced app flags
+
+- `noImplicitReturns`, `forceConsistentCasingInFileNames`, `noUnusedLocals`, `noUnusedParameters`
+- Keep `skipLibCheck: true`
+- **`exactOptionalPropertyTypes`**: optional opt-in only (high churn with React/Next props); do not enable by default unless the host already adopts it monorepo-wide
+
+### C. `@total-typescript/ts-reset` (required)
+
+1. Add `@total-typescript/ts-reset` as a **devDependency** of the Next app (or workspace root if that is how deps are hoisted — the app must resolve it).
+2. Add `apps/<app>/reset.d.ts`:
+
+```ts
+import '@total-typescript/ts-reset';
+```
+
+3. Ensure `tsconfig` `include` covers `reset.d.ts`.
+4. Reset improves agent-facing types: `JSON.parse` → `unknown`, `.filter(Boolean)` narrowing, stricter `.includes` / `Set.has`, improved `fetch` JSON typing.
+5. Do not re-declare globals that undo ts-reset. Do **not** apply ts-reset to publishable `packages/*` from this rule (app-scoped unless a separate package standard opts in).
+
+### D. App Router typing discipline
+
+- Typed `params` / `searchParams`; typed Route Handler bodies; treat `JSON.parse` / `response.json()` as `unknown` then narrow
+- Prefer `import type`; no `as any` / double-cast bypasses ([`typescript.mdc`](./typescript.mdc) NEVER rules)
+- Keep the Next TypeScript plugin in `tsconfig`; run `tsc --noEmit` before claiming done
+
+```json
+{
+	"compilerOptions": {
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"noImplicitOverride": true,
+		"noFallthroughCasesInSwitch": true,
+		"verbatimModuleSyntax": true,
+		"isolatedModules": true,
+		"moduleResolution": "bundler",
+		"allowJs": false,
+		"noImplicitReturns": true,
+		"forceConsistentCasingInFileNames": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"skipLibCheck": true,
+		"plugins": [{ "name": "next" }]
+	},
+	"include": [
+		"next-env.d.ts",
+		"reset.d.ts",
+		"**/*.ts",
+		"**/*.tsx",
+		".next/types/**/*.ts",
+		".next-dev/types/**/*.ts"
+	]
+}
+```
+
+---
+
+## DeepSource TypeScript / `JS-*`
+
+#### NEXT-013
+
+Do **not** copy the 659-code catalog into this file. Next app work follows the same DeepSource stack as the monorepo.
+
+**Precedence:** user override → `tsc` → DeepSource catalog (`JS-*`) → Biome → TS shards → DeepSource CI (ESLint).
+
+**Pins:**
+
+- Policy: [`typescript/eslint-deepsource.mdc`](./typescript/eslint-deepsource.mdc) (`TS-004`, `TS-005`)
+- Lookup: [`typescript-deepsource-catalog.mdc`](./typescript-deepsource-catalog.mdc) (`TS-DS-CATALOG`)
+- Local map: [`biome-deepsource-mapping.mdc`](./biome-deepsource-mapping.mdc)
+
+**ESLint must stay DeepSource-compatible:**
+
+- Keep committed `eslint.config.*` (`eslint-config-next` + TypeScript) that DeepSource can run
+- Prefer type-aware rules when the host enables them (`parserOptions.project` / `projectService` aligned with app `tsconfig`)
+- Never weaken rules mapping to core codes (catalog remains SoT): **JS-0323** (`no-explicit-any`), **JS-0328** (floating promises), **JS-0295** / **JS-0372** (`@ts-` comments), **JS-C1003** (wildcard imports)
+
+**Next-flavored codes reinforcing other sections:**
+
+| Code | Reinforces |
+|------|------------|
+| **JS-W1014** | [NEXT-008](#next-008) — use `Link` |
+| **JS-W1015** | [NEXT-006](#next-006) — use `next/image` |
+| **JS-E1002** | Prefer App Router; avoid pages-only `next/document` misuse |
+
+Every good/bad snippet in this file must be DeepSource-clean (no `any`, no floating promises, named imports, `Link` / `next/image`).
+
+---
+
+## Default `@` bundles
+
+#### NEXT-RTR-001
+
+| Task | Pin |
+|------|-----|
+| General Next app UI | This file + [`typescript.mdc`](./typescript.mdc) + [`reactjs.mdc`](./reactjs.mdc) + [`a11y.mdc`](./a11y.mdc) |
+| `next.config` / headers / distDir | + [NEXT-010](#next-010)–[NEXT-011](#next-011) + [`security/csp-edge-cdk.mdc`](./security/csp-edge-cdk.mdc) / [`security/integrity-checking.mdc`](./security/integrity-checking.mdc) |
+| Strict tsconfig / ts-reset | + [`typescript/compiler.mdc`](./typescript/compiler.mdc) (`TS-006`) / [NEXT-012](#next-012) |
+| DeepSource / ESLint CI finding | + catalog (`TS-DS-CATALOG`) + [`typescript/eslint-deepsource.mdc`](./typescript/eslint-deepsource.mdc) + mapping ([NEXT-013](#next-013)) |
+| Deployable app concerns | + [`twelve-factor.mdc`](./twelve-factor.mdc) / [`security/host-deploy-security.mdc`](./security/host-deploy-security.mdc) as needed |
+
+---
+
+## Negative constraints
+
+* NEVER mark whole pages/layouts `"use client"` for a small interactive island.
+* NEVER use raw `<a>` for internal routes or `<img>` instead of `next/image`.
+* NEVER use async Client Components.
+* NEVER share one `distDir` between `next dev` and `next build`.
+* NEVER set production security headers only in `next.config` once CloudFront CDK is the source of truth; NEVER put HSTS on localhost.
+* NEVER ship Next apps with `allowJs: true` or without `@total-typescript/ts-reset` / enhanced strict flags in [NEXT-012](#next-012).
+* NEVER bypass DeepSource TS rules with `any`, floating promises, or Biome-only CI for Next hosts.
+* NEVER leave Next apps on ESLint-only local lint while packages use Biome; NEVER make Biome the sole CI judge for Next hosts.

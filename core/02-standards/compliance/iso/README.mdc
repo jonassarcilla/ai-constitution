@@ -1,8 +1,8 @@
 ---
 id: COMPLIANCE-ISO-INDEX
 priority: P1
-reference: "ISO/IEC 40500 | ISO/IEC 27001:2022"
-description: "Trigger when citing ISO accessibility or Annex A security controls for @compliance tests"
+reference: "ISO/IEC 40500 | ISO/IEC 27001:2022 | ISO/IEC 42001"
+description: "Trigger when citing ISO accessibility, Annex A security, or AIMS controls for @compliance tests"
 globs: ["packages/**", "apps/**"]
 alwaysApply: false
 ---
@@ -15,6 +15,7 @@ alwaysApply: false
 
 - `ISO-IEC-40500-{criterion}` — ISO/IEC 40500:2012 (WCAG-harmonized accessibility)
 - `ISO-A.{control}` — ISO 27001:2022 Annex A controls
+- `ISO-42001-A.{control}` / `ISO-42001-L1` — ISO/IEC 42001 AIMS (AI-assisted development)
 
 ## Topic index
 
@@ -22,10 +23,12 @@ alwaysApply: false
 |----|----------|------|
 | COMPLIANCE-ISO-40500-001 | ISO/IEC 40500 (accessibility) | [`IEC-40500-accessibility.mdc`](./IEC-40500-accessibility.mdc) |
 | COMPLIANCE-ISO-27001-A-001 | ISO 27001:2022 Annex A | [`27001-annex-a.mdc`](./27001-annex-a.mdc) |
+| COMPLIANCE-ISO-42001-001 | ISO/IEC 42001 (AIMS) | [`42001-aims.mdc`](./42001-aims.mdc) |
 
 ## Composer usage
 
 ```text
 Map accessibility ISO test to @docs/defaults/core/02-standards/compliance/iso/IEC-40500-accessibility.mdc (ISO-IEC-40500-1.3.1).
 Map secure coding to @docs/defaults/core/02-standards/compliance/iso/27001-annex-a.mdc (ISO-A.8.28).
+Map AI agent governance to @docs/defaults/core/02-standards/compliance/iso/42001-aims.mdc (ISO-42001-A.7).
 ```

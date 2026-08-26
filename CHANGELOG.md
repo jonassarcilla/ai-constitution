@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.4] - 2026-08-26
+
+### Added
+- `core/02-standards/compliance/iso/42001-aims.mdc` — ISO/IEC 42001 AIMS agent/codebase controls (`COMPLIANCE-ISO-42001-001`, `ISO-42001-A.*`, `ISO-42001-L1`)
+- `AW-COMPLIANCE-AIMS` row in `applies-when.mdc`; Cursor `iso-42001.mdc` pointer
+- Default org compliance triad documented: ISO 27001 + SOC 2 + ISO 42001 (plus WCAG / ISO/IEC 40500 a11y)
+
+## [0.2.3] - 2026-08-03
+
+### Added
+- `core/02-standards/nextjs.mdc` — Next.js App Router standards (`NEXT-001`–`NEXT-013`, `NEXT-RTR-001`): RSC, data fetching, perf, errors, lint, localhost security headers, `.next` / `.next-dev` distDir, enhanced strict TS + `@total-typescript/ts-reset`, DeepSource `JS-*` alignment
+- `AW-NEXT` row in `applies-when.mdc`; Cursor / Claude / Copilot / Codex adapter pins for Next hosts
+
 ## [0.2.2] - 2026-08-01
 
 ### Added
