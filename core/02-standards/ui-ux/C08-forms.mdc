@@ -1,0 +1,131 @@
+---
+id: UIUX-C08-001
+priority: P1
+reference: "Practical UI 2nd ed. | Ch 8 Forms"
+description: "Trigger when laying out fields, optional/required marks, dropdowns, hints, or validation"
+globs: ["packages/react/**/*.{tsx,ts,css}", "apps/**/*.{tsx,ts,css}"]
+alwaysApply: false
+---
+
+# UIUX-C08-001: Forms
+
+**Canonical path:** `docs/defaults/core/02-standards/ui-ux/C08-forms.mdc`. **Index:** [README.mdc](./README.mdc). **IDs:** `UIUX-C8.{n}`.
+
+## Requirement index
+
+| ID | Level | Summary |
+|----|-------|---------|
+| [UIUX-C8.1](#uiux-c8-1) | P1 | Single-column layout |
+| [UIUX-C8.2](#uiux-c8-2) | P2 | Minimise field count |
+| [UIUX-C8.3](#uiux-c8-3) | P1 | Mark required and optional |
+| [UIUX-C8.4](#uiux-c8-4) | P2 | Prefer opt-in over optional clutter |
+| [UIUX-C8.5](#uiux-c8-5) | P2 | Field width matches input |
+| [UIUX-C8.6](#uiux-c8-6) | P2 | Conventional field chrome |
+| [UIUX-C8.7](#uiux-c8-7) | P1 | Hints above; never placeholder-as-label |
+| [UIUX-C8.8](#uiux-c8-8) | P1 | Label close to its field |
+| [UIUX-C8.9](#uiux-c8-9) | P2 | Radios over short dropdowns |
+| [UIUX-C8.10](#uiux-c8-10) | P2 | Autocomplete over long dropdowns |
+| [UIUX-C8.11](#uiux-c8-11) | P2 | Steppers for small numeric ranges |
+| [UIUX-C8.12](#uiux-c8-12) | P2 | Checkbox/toggle for binary; positive phrasing |
+| [UIUX-C8.13](#uiux-c8-13) | P2 | Long forms in steps |
+| [UIUX-C8.14](#uiux-c8-14) | P2 | Group related fields under headings |
+| [UIUX-C8.15](#uiux-c8-15) | P1 | High-contrast field borders |
+| [UIUX-C8.16](#uiux-c8-16) | P2 | One chosen validation timing |
+
+## 2. Core constraints
+
+#### UIUX-C8.1
+
+**PUI:** `C8.1` (level **P1**)
+
+**Verify that:** Forms use a single column. Multi-column zigzags are not used on the default path.
+
+#### UIUX-C8.2
+
+**PUI:** `C8.2` (level **P2**)
+
+**Verify that:** Each field is justified; unused optional fields are removed.
+
+#### UIUX-C8.3
+
+**PUI:** `C8.3` (level **P1**) · **Also:** `A11Y-004`
+
+**Verify that:** Required and optional fields are both marked so users do not guess.
+
+#### UIUX-C8.4
+
+**PUI:** `C8.4` (level **P2**)
+
+**Verify that:** Extra data is collected via opt-in, not a pile of unmarked optional fields.
+
+#### UIUX-C8.5
+
+**PUI:** `C8.5` (level **P2**)
+
+**Verify that:** Field width matches expected input length (short for CVV/zip; full for address).
+
+#### UIUX-C8.6
+
+**PUI:** `C8.6` (level **P2**)
+
+**Verify that:** Field chrome is conventional. Novel input skins are not invented without a rationale.
+
+#### UIUX-C8.7
+
+**PUI:** `C8.7` (level **P1**) · **Also:** `A11Y-004`
+
+**Verify that:** A visible label remains. Hints sit above the field. Placeholder is not the only label.
+
+#### UIUX-C8.8
+
+**PUI:** `C8.8` (level **P1**)
+
+**Verify that:** Each label is visually grouped with its field (proximity).
+
+#### UIUX-C8.9
+
+**PUI:** `C8.9` (level **P2**)
+
+**Verify that:** A small comparable set of options uses radio buttons, not a dropdown.
+
+#### UIUX-C8.10
+
+**PUI:** `C8.10` (level **P2**)
+
+**Verify that:** Long lists (countries, orgs) use autocomplete/search, not an unscrolled native select of hundreds of items.
+
+#### UIUX-C8.11
+
+**PUI:** `C8.11` (level **P2**)
+
+**Verify that:** Small integer ranges use steppers instead of dropdowns.
+
+#### UIUX-C8.12
+
+**PUI:** `C8.12` (level **P2**)
+
+**Verify that:** Binary choices use a checkbox or toggle with positive phrasing (not “Don’t send…”).
+
+#### UIUX-C8.13
+
+**PUI:** `C8.13` (level **P2**)
+
+**Verify that:** Long forms are split into steps.
+
+#### UIUX-C8.14
+
+**PUI:** `C8.14` (level **P2**)
+
+**Verify that:** Related fields are grouped under headings.
+
+#### UIUX-C8.15
+
+**PUI:** `C8.15` (level **P1**) · **Also:** `UIUX-C3.1`
+
+**Verify that:** Field borders meet at least 3:1 contrast against the background.
+
+#### UIUX-C8.16
+
+**PUI:** `C8.16` (level **P2**)
+
+**Verify that:** The form uses one primary validation timing: on submit, on blur, or after a typing pause. Instant errors on the first keystroke are not used.

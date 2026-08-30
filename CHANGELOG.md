@@ -1,11 +1,17 @@
 # Changelog
 
+## [0.3.0] - 2026-08-30
+
+### Added
+- `core/02-standards/ui-ux/` — Practical UI 2nd ed. as citable `UIUX-C{n}.{m}` requirements (C01–C08)
+- Cursor pointer `cursor/rules/ui-ux.mdc`; `AW-UIUX` in `applies-when.mdc`
+
 ## [0.2.4] - 2026-08-26
 
 ### Added
 - `core/02-standards/compliance/iso/42001-aims.mdc` — ISO/IEC 42001 AIMS agent/codebase controls (`COMPLIANCE-ISO-42001-001`, `ISO-42001-A.*`, `ISO-42001-L1`)
 - `AW-COMPLIANCE-AIMS` row in `applies-when.mdc`; Cursor `iso-42001.mdc` pointer
-- Default org compliance triad documented: ISO 27001 + SOC 2 + ISO 42001 (plus WCAG / ISO/IEC 40500 a11y)
+- External compliance audit: ISO 27001 + SOC 2 + ISO 42001; internal: WCAG / ISO/IEC 40500
 
 ## [0.2.3] - 2026-08-03
 

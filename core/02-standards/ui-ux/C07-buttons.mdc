@@ -1,0 +1,89 @@
+---
+id: UIUX-C07-001
+priority: P1
+reference: "Practical UI 2nd ed. | Ch 7 Buttons"
+description: "Trigger when designing button weights, order, disabled state, labels, or hit targets"
+globs: ["packages/react/**/*.{tsx,ts,css}", "apps/**/*.{tsx,ts,css}"]
+alwaysApply: false
+---
+
+# UIUX-C07-001: Buttons
+
+**Canonical path:** `docs/defaults/core/02-standards/ui-ux/C07-buttons.mdc`. **Index:** [README.mdc](./README.mdc). **IDs:** `UIUX-C7.{n}`.
+
+## Requirement index
+
+| ID | Level | Summary |
+|----|-------|---------|
+| [UIUX-C7.1](#uiux-c7-1) | P1 | Three button weights |
+| [UIUX-C7.2](#uiux-c7-2) | P1 | One primary per view |
+| [UIUX-C7.3](#uiux-c7-3) | P1 | Secondary is outline, not grey fill |
+| [UIUX-C7.4](#uiux-c7-4) | P1 | Tertiary is underlined text |
+| [UIUX-C7.5](#uiux-c7-5) | P1 | Do not disable; validate on submit |
+| [UIUX-C7.6](#uiux-c7-6) | P2 | Order L→R, important first |
+| [UIUX-C7.7](#uiux-c7-7) | P1 | Verb + noun label |
+| [UIUX-C7.8](#uiux-c7-8) | P1 | Target at least 48×48 pt |
+| [UIUX-C7.9](#uiux-c7-9) | P2 | Balance icon and text |
+| [UIUX-C7.10](#uiux-c7-10) | P1 | Destructive is not primary styling |
+
+## 2. Core constraints
+
+#### UIUX-C7.1
+
+**PUI:** `C7.1` (level **P1**)
+
+**Verify that:** Actions use at most three weights: primary (filled brand + white label), secondary (brand outline + brand text), tertiary (underlined brand text). Hierarchy does not depend on colour alone.
+
+#### UIUX-C7.2
+
+**PUI:** `C7.2` (level **P1**)
+
+**Verify that:** A view has a single filled primary button for the most important action.
+
+#### UIUX-C7.3
+
+**PUI:** `C7.3` (level **P1**) · **Also:** `UIUX-C3.1`
+
+**Verify that:** Secondary buttons are not a second solid fill and are not light grey (reads as disabled). Shape contrast is at least 3:1; label contrast at least 4.5:1.
+
+#### UIUX-C7.4
+
+**PUI:** `C7.4` (level **P1**)
+
+**Verify that:** Tertiary actions look like links and are underlined so they remain distinguishable without colour.
+
+#### UIUX-C7.5
+
+**PUI:** `C7.5` (level **P1**)
+
+**Verify that:** Primary submit is not disabled while the form is incomplete. Validation runs on submit (or a documented blur/type strategy per `UIUX-C8.16`).
+
+#### UIUX-C7.6
+
+**PUI:** `C7.6` (level **P2**)
+
+**Verify that:** Button groups are ordered left to right from most to least important.
+
+#### UIUX-C7.7
+
+**PUI:** `C7.7` (level **P1**) · **Also:** `UIUX-C6.13`
+
+**Verify that:** Button text is a verb plus noun and is meaningful out of context (`Start workout`, not `OK` or `Submit`).
+
+#### UIUX-C7.8
+
+**PUI:** `C7.8` (level **P1**) · **Also:** `UIUX-C1.3`
+
+**Verify that:** Hit targets are at least 48×48 pt and at least 8 pt apart.
+
+#### UIUX-C7.9
+
+**PUI:** `C7.9` (level **P2**)
+
+**Verify that:** Icon-and-text pairs are padded so neither dominates. Icon-only buttons have an accessible name.
+
+#### UIUX-C7.10
+
+**PUI:** `C7.10` (level **P1**)
+
+**Verify that:** Destructive actions use extra friction and do not use primary filled styling.

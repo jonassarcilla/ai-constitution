@@ -1,0 +1,96 @@
+---
+id: UIUX-C05-001
+priority: P2
+reference: "Practical UI 2nd ed. | Ch 5 Typography"
+description: "Trigger when choosing typefaces, font sizes, line height, measure, or text alignment"
+globs: ["packages/react/**/*.{tsx,ts,css}", "apps/**/*.{tsx,ts,css}"]
+alwaysApply: false
+---
+
+# UIUX-C05-001: Typography
+
+**Canonical path:** `docs/defaults/core/02-standards/ui-ux/C05-typography.mdc`. **Index:** [README.mdc](./README.mdc). **IDs:** `UIUX-C5.{n}`.
+
+## Requirement index
+
+| ID | Level | Summary |
+|----|-------|---------|
+| [UIUX-C5.1](#uiux-c5-1) | P2 | Single sans-serif for UI |
+| [UIUX-C5.2](#uiux-c5-2) | P3 | Optional second face for headings only |
+| [UIUX-C5.3](#uiux-c5-3) | P1 | Regular and bold only |
+| [UIUX-C5.4](#uiux-c5-4) | P1 | Type scale |
+| [UIUX-C5.5](#uiux-c5-5) | P2 | Larger size for long body |
+| [UIUX-C5.6](#uiux-c5-6) | P1 | Body line-height at least 1.5 |
+| [UIUX-C5.7](#uiux-c5-7) | P2 | Tighter line-height as size grows |
+| [UIUX-C5.8](#uiux-c5-8) | P1 | Measure 40–80 characters |
+| [UIUX-C5.9](#uiux-c5-9) | P1 | Left-align LTR text |
+| [UIUX-C5.10](#uiux-c5-10) | P2 | Tighten tracking on large display type |
+| [UIUX-C5.11](#uiux-c5-11) | P1 | Text on photos stays legible |
+
+## 2. Core constraints
+
+#### UIUX-C5.1
+
+**PUI:** `C5.1` (level **P2**)
+
+**Verify that:** UI chrome and body use a single sans-serif family unless a documented exception exists.
+
+#### UIUX-C5.2
+
+**PUI:** `C5.2` (level **P3**)
+
+**Verify that:** A second typeface, if used, is limited to headings and does not replace the UI sans for body.
+
+#### UIUX-C5.3
+
+**PUI:** `C5.3` (level **P1**)
+
+**Verify that:** Only regular and bold weights are used. Hairline and black weights are not used for UI.
+
+#### UIUX-C5.4
+
+**PUI:** `C5.4` (level **P1**)
+
+**Verify that:** Font sizes come from a predefined type scale, not one-off pixel values.
+
+#### UIUX-C5.5
+
+**PUI:** `C5.5` (level **P2**)
+
+**Verify that:** Paragraph reading size is larger than dense chrome/meta size.
+
+#### UIUX-C5.6
+
+**PUI:** `C5.6` (level **P1**)
+
+**Verify that:** Long body text uses a line-height of at least 1.5.
+
+#### UIUX-C5.7
+
+**PUI:** `C5.7` (level **P2**)
+
+**Verify that:** Headings and large type use a tighter line-height than body.
+
+#### UIUX-C5.8
+
+**PUI:** `C5.8` (level **P1**)
+
+**Verify that:** Lines of body text stay between 40 and 80 characters including spaces.
+
+#### UIUX-C5.9
+
+**PUI:** `C5.9` (level **P1**)
+
+**Verify that:** LTR text is left-aligned. Centered body paragraphs are not used.
+
+#### UIUX-C5.10
+
+**PUI:** `C5.10` (level **P2**)
+
+**Verify that:** Letter-spacing is tightened on large display type and not opened on body.
+
+#### UIUX-C5.11
+
+**PUI:** `C5.11` (level **P1**) · **Also:** `UIUX-C3.1`
+
+**Verify that:** Text over images uses overlay, scrim, or placement so contrast still meets `UIUX-C3.1`.

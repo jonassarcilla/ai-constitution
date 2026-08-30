@@ -1,0 +1,96 @@
+---
+id: UIUX-C03-001
+priority: P1
+reference: "Practical UI 2nd ed. | Ch 3 Colour"
+description: "Trigger when choosing colour tokens, contrast, brand colour, status colour, or dark palette"
+globs: ["packages/react/**/*.{tsx,ts,css}", "apps/**/*.{tsx,ts,css}"]
+alwaysApply: false
+---
+
+# UIUX-C03-001: Colour
+
+**Canonical path:** `docs/defaults/core/02-standards/ui-ux/C03-colour.mdc`. **Index:** [README.mdc](./README.mdc). **IDs:** `UIUX-C3.{n}`.
+
+## Requirement index
+
+| ID | Level | Summary |
+|----|-------|---------|
+| [UIUX-C3.1](#uiux-c3-1) | P1 | Contrast 4.5:1 / 3:1 |
+| [UIUX-C3.2](#uiux-c3-2) | P1 | Meaning not by colour alone |
+| [UIUX-C3.3](#uiux-c3-3) | P2 | System colours for status |
+| [UIUX-C3.4](#uiux-c3-4) | P2 | Colour supports hierarchy |
+| [UIUX-C3.5](#uiux-c3-5) | P2 | Structure in black and white first |
+| [UIUX-C3.6](#uiux-c3-6) | P2 | One brand colour on interactives |
+| [UIUX-C3.7](#uiux-c3-7) | P2 | Palette with usage rules |
+| [UIUX-C3.8](#uiux-c3-8) | P3 | HSB steps; about five variations |
+| [UIUX-C3.9](#uiux-c3-9) | P2 | Name colours by usage |
+| [UIUX-C3.10](#uiux-c3-10) | P2 | Dark grey over pure black for body |
+| [UIUX-C3.11](#uiux-c3-11) | P3 | Transparent layers for equal prominence |
+
+## 2. Core constraints
+
+#### UIUX-C3.1
+
+**PUI:** `C3.1` (level **P1**) · **Also:** `WCAG-2.1-1.4.3`, `A11Y-007`
+
+**Verify that:** Small text (18px regular or smaller) has at least 4.5:1 contrast. Large text (18px+ bold or 24px+ regular) and UI chrome (borders, controls) have at least 3:1.
+
+#### UIUX-C3.2
+
+**PUI:** `C3.2` (level **P1**) · **Also:** `WCAG-2.1-1.4.1`
+
+**Verify that:** Status, errors, and selection use a non-colour cue (text, icon, or pattern) in addition to hue.
+
+#### UIUX-C3.3
+
+**PUI:** `C3.3` (level **P2**)
+
+**Verify that:** Status uses conventional system colours plus a non-colour cue.
+
+#### UIUX-C3.4
+
+**PUI:** `C3.4` (level **P2**)
+
+**Verify that:** Stronger chroma/contrast marks more important elements; the rest is muted.
+
+#### UIUX-C3.5
+
+**PUI:** `C3.5` (level **P2**)
+
+**Verify that:** Spacing, size, layout, and contrast work in greyscale before brand colour is added.
+
+#### UIUX-C3.6
+
+**PUI:** `C3.6` (level **P2**)
+
+**Verify that:** A single brand hue is applied to interactive elements, not to non-interactive headings.
+
+#### UIUX-C3.7
+
+**PUI:** `C3.7` (level **P2**)
+
+**Verify that:** A small named palette exists with rules for where each role is used.
+
+#### UIUX-C3.8
+
+**PUI:** `C3.8` (level **P3**)
+
+**Verify that:** Palette steps are generated systematically (e.g. HSB with locked hue). About five variations per role are preferred over one-off hexes.
+
+#### UIUX-C3.9
+
+**PUI:** `C3.9` (level **P2**)
+
+**Verify that:** Tokens are named by role (`text-strong`, `stroke-weak`, `fill-brand`), not `blue-3`.
+
+#### UIUX-C3.10
+
+**PUI:** `C3.10` (level **P2**)
+
+**Verify that:** Long body text uses dark grey, not pure `#000`, on light surfaces.
+
+#### UIUX-C3.11
+
+**PUI:** `C3.11` (level **P3**)
+
+**Verify that:** Hover/pressed overlays use transparent tints so prominence stays similar on different fills.

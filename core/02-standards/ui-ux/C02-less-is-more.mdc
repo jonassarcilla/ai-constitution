@@ -1,0 +1,75 @@
+---
+id: UIUX-C02-001
+priority: P2
+reference: "Practical UI 2nd ed. | Ch 2 Less is more"
+description: "Trigger when reducing clutter, progressive disclosure, or choice overload"
+globs: ["packages/react/**/*.{tsx,ts,css}", "apps/**/*.{tsx,ts,css}"]
+alwaysApply: false
+---
+
+# UIUX-C02-001: Less is more
+
+**Canonical path:** `docs/defaults/core/02-standards/ui-ux/C02-less-is-more.mdc`. **Index:** [README.mdc](./README.mdc). **IDs:** `UIUX-C2.{n}`.
+
+## Requirement index
+
+| ID | Level | Summary |
+|----|-------|---------|
+| [UIUX-C2.1](#uiux-c2-1) | P2 | Remove unnecessary information |
+| [UIUX-C2.2](#uiux-c2-2) | P2 | Remove unnecessary styles |
+| [UIUX-C2.3](#uiux-c2-3) | P2 | Underline in-body links only |
+| [UIUX-C2.4](#uiux-c2-4) | P2 | Progressive disclosure |
+| [UIUX-C2.5](#uiux-c2-5) | P1 | Minimal is not the same as simple |
+| [UIUX-C2.6](#uiux-c2-6) | P1 | Important content stays visible |
+| [UIUX-C2.7](#uiux-c2-7) | P2 | Smallest screen first |
+| [UIUX-C2.8](#uiux-c2-8) | P2 | Reduce choice |
+
+## 2. Core constraints
+
+#### UIUX-C2.1
+
+**PUI:** `C2.1` (level **P2**)
+
+**Verify that:** Copy, metadata, and chrome that do not help decide or act are removed.
+
+#### UIUX-C2.2
+
+**PUI:** `C2.2` (level **P2**)
+
+**Verify that:** Extra colours, weights, shadows, and decorations that do not encode hierarchy are removed.
+
+#### UIUX-C2.3
+
+**PUI:** `C2.3` (level **P2**)
+
+**Verify that:** Text links in body copy are underlined. Not every tappable control is underlined.
+
+#### UIUX-C2.4
+
+**PUI:** `C2.4` (level **P2**)
+
+**Verify that:** Secondary or rare detail is revealed on demand. Critical actions are not only in overflow menus.
+
+#### UIUX-C2.5
+
+**PUI:** `C2.5` (level **P1**)
+
+**Verify that:** Content required to complete the task is not deleted to achieve a sparse look.
+
+#### UIUX-C2.6
+
+**PUI:** `C2.6` (level **P1**)
+
+**Verify that:** Frequent or high-cost-if-missed actions are on-screen or one obvious control away.
+
+#### UIUX-C2.7
+
+**PUI:** `C2.7` (level **P2**)
+
+**Verify that:** Layout priority is set on the narrowest supported width, then scaled up.
+
+#### UIUX-C2.8
+
+**PUI:** `C2.8` (level **P2**)
+
+**Verify that:** Long undifferentiated choice lists are reduced, grouped, stepped, or given a recommended default.

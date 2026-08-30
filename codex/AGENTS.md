@@ -22,7 +22,7 @@ Match the files you touch to a row, then read the minimal pins (do not load the 
 |------|-----|
 | Vague prompt / over-pinning | `docs/defaults/core/00-global/token-budget.mdc` |
 | `*.{ts,tsx}` | `typescript.mdc` + `biome.mdc` |
-| React / `*.tsx` UI | + `reactjs.mdc` + `a11y.mdc` |
+| React / `*.tsx` UI | + `reactjs.mdc` + `a11y.mdc` + `ui-ux/README.mdc` (+ chapter when visual) |
 | Next App Router / `apps/**/next.config.*` | `nextjs.mdc` (+ TS / React / a11y as needed) |
 | Tests | `testing/testing.mdc` |
 | PR review | `code-review.mdc` |

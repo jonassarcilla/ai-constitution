@@ -1,0 +1,96 @@
+---
+id: UIUX-C01-001
+priority: P1
+reference: "Practical UI 2nd ed. | Ch 1 Fundamentals"
+description: "Trigger when deciding UI rationale, interaction cost, design-system tokens, or consistency"
+globs: ["packages/react/**/*.{tsx,ts,css}", "apps/**/*.{tsx,ts,css}"]
+alwaysApply: false
+---
+
+# UIUX-C01-001: Fundamentals
+
+**Canonical path:** `docs/defaults/core/02-standards/ui-ux/C01-fundamentals.mdc`. **Index:** [README.mdc](./README.mdc). **IDs:** `UIUX-C1.{n}`.
+
+## Requirement index
+
+| ID | Level | Summary |
+|----|-------|---------|
+| [UIUX-C1.1](#uiux-c1-1) | P1 | Minimise usability risk before testing |
+| [UIUX-C1.2](#uiux-c1-2) | P1 | Logical reason for every visible detail |
+| [UIUX-C1.3](#uiux-c1-3) | P1 | Minimise interaction cost |
+| [UIUX-C1.4](#uiux-c1-4) | P1 | Minimise cognitive load |
+| [UIUX-C1.5](#uiux-c1-5) | P2 | Use a predefined design system |
+| [UIUX-C1.6](#uiux-c1-6) | P1 | Meet WCAG 2.1 AA as the floor |
+| [UIUX-C1.7](#uiux-c1-7) | P2 | Prefer common design patterns |
+| [UIUX-C1.8](#uiux-c1-8) | P2 | Prioritise with the 80/20 rule |
+| [UIUX-C1.9](#uiux-c1-9) | P2 | Keep implementation cost in mind |
+| [UIUX-C1.10](#uiux-c1-10) | P1 | Be consistent |
+| [UIUX-C1.11](#uiux-c1-11) | P1 | Distinct interaction states |
+
+## 2. Core constraints
+
+#### UIUX-C1.1
+
+**PUI:** `C1.1` (level **P1**) · **Chapter:** Fundamentals
+
+**Verify that:** If a detail could confuse someone (contrast, unlabeled icons, colour-as-affordance), it is simplified before usability testing.
+
+#### UIUX-C1.2
+
+**PUI:** `C1.2` (level **P1**)
+
+**Verify that:** Each visible decision has a one-sentence usability rationale. “Looks nice” is not sufficient.
+
+#### UIUX-C1.3
+
+**PUI:** `C1.3` (level **P1**)
+
+**Verify that:** Interaction cost (clicks, typing, waiting, scrolling, looking, thinking, remembering) is reduced. Targets are at least 48×48 pt with at least 8 pt separation. **Also:** `UIUX-C7.8`.
+
+#### UIUX-C1.4
+
+**PUI:** `C1.4` (level **P1**)
+
+**Verify that:** Extra information, styles, and choices are removed, grouped, or disclosed so working memory is not overloaded.
+
+#### UIUX-C1.5
+
+**PUI:** `C1.5` (level **P2**)
+
+**Verify that:** Colour, type, spacing (8 pt increments), and components come from a predefined system with usage rules. Tokens are named by role, not raw hue.
+
+#### UIUX-C1.6
+
+**PUI:** `C1.6` (level **P1**) · **Also:** `A11Y-007`, WCAG 2.1 AA
+
+**Verify that:** The interface meets WCAG 2.1 level AA as the minimum accessibility floor.
+
+#### UIUX-C1.7
+
+**PUI:** `C1.7` (level **P2**)
+
+**Verify that:** Unfamiliar custom controls are not used when a common pattern exists.
+
+#### UIUX-C1.8
+
+**PUI:** `C1.8` (level **P2**)
+
+**Verify that:** Polish is concentrated on the minority of UI that drives most use.
+
+#### UIUX-C1.9
+
+**PUI:** `C1.9` (level **P2**)
+
+**Verify that:** Design choices account for build, maintenance, and accessibility cost.
+
+#### UIUX-C1.10
+
+**PUI:** `C1.10` (level **P1**)
+
+**Verify that:** The same affordance uses the same look (e.g. outline icons are not mixed with filled “selected” icons unless selected).
+
+#### UIUX-C1.11
+
+**PUI:** `C1.11` (level **P1**)
+
+**Verify that:** Default, hover, focus, active, disabled, selected, and error states are visually distinct without relying on colour alone.

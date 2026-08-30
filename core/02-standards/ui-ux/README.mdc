@@ -1,0 +1,38 @@
+---
+id: UIUX-ROOT
+priority: P2
+reference: "Practical UI 2nd ed. | Adham Dannaway"
+description: "Trigger when choosing a Practical UI chapter for colour, spacing, type, copy, buttons, or forms"
+globs: ["packages/react/**/*.{tsx,ts,css}", "apps/**/*.{tsx,ts,css}"]
+alwaysApply: false
+---
+
+# UIUX-ROOT: UI / UX (Practical UI)
+
+**Canonical path:** `docs/defaults/core/02-standards/ui-ux/README.mdc`. **Requirement IDs:** `UIUX-C{chapter}.{n}` (e.g. `UIUX-C3.2`). Edition is in each file’s YAML `reference`, not the ID.
+
+**Study depth** (worked examples) lives in `book-skills/practical-ui/`, not this pack.
+
+Cite: `@docs/defaults/core/02-standards/ui-ux/C03-colour.mdc` + `UIUX-C3.2`.
+
+Cross-link a11y/WCAG; do not duplicate those chapters.
+
+## Chapter index
+
+| ID | Chapter | File |
+|----|---------|------|
+| `UIUX-C01-001` | 1 Fundamentals | [`C01-fundamentals.mdc`](./C01-fundamentals.mdc) |
+| `UIUX-C02-001` | 2 Less is more | [`C02-less-is-more.mdc`](./C02-less-is-more.mdc) |
+| `UIUX-C03-001` | 3 Colour | [`C03-colour.mdc`](./C03-colour.mdc) |
+| `UIUX-C04-001` | 4 Layout and spacing | [`C04-layout-and-spacing.mdc`](./C04-layout-and-spacing.mdc) |
+| `UIUX-C05-001` | 5 Typography | [`C05-typography.mdc`](./C05-typography.mdc) |
+| `UIUX-C06-001` | 6 Copywriting | [`C06-copywriting.mdc`](./C06-copywriting.mdc) |
+| `UIUX-C07-001` | 7 Buttons | [`C07-buttons.mdc`](./C07-buttons.mdc) |
+| `UIUX-C08-001` | 8 Forms | [`C08-forms.mdc`](./C08-forms.mdc) |
+
+## Composer usage
+
+```text
+Check button hierarchy per @docs/defaults/core/02-standards/ui-ux/C07-buttons.mdc (UIUX-C7.1).
+Review contrast per @docs/defaults/core/02-standards/ui-ux/C03-colour.mdc (UIUX-C3.1).
+```

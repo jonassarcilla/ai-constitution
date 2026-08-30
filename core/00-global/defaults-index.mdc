@@ -31,6 +31,7 @@ Besides YAML `id` (file-level, e.g. `TS-001`), most rules use section IDs under 
 | `CC-` | `clean-code.mdc` | `CC-007` |
 | `CR-` | `code-review.mdc` | `CR-004` |
 | `A11Y-` | `a11y.mdc` | `A11Y-004` |
+| `UIUX-` | `ui-ux/*.mdc` | `UIUX-C3.2` |
 | `REACT-` | `reactjs.mdc`, `reactjs/*.mdc` | `REACT-003` |
 | `NEXT-` | `nextjs.mdc` | `NEXT-010` |
 | `OBS-` | `observability.mdc` | `OBS-005` |
@@ -73,6 +74,7 @@ Pin via `@docs/defaults/core/02-standards/…` from the host repository.
 | `COMPLIANCE-ROOT` | P1 | [`compliance.mdc`](../02-standards/compliance.mdc) | Compliance router |
 | `COMPLIANCE-ISO-42001-001` | P1 | [`compliance/iso/42001-aims.mdc`](../02-standards/compliance/iso/42001-aims.mdc) | ISO/IEC 42001 AIMS / agent governance |
 | `A11Y-001` | P1 | [`a11y.mdc`](../02-standards/a11y.mdc) | Accessibility |
+| `UIUX-ROOT` | P2 | [`ui-ux/README.mdc`](../02-standards/ui-ux/README.mdc) | Practical UI chapters (`UIUX-C{n}.{m}`) |
 | `REACT-001` | P1 | [`reactjs.mdc`](../02-standards/reactjs.mdc) | React router |
 | `NEXT-001` | P1 | [`nextjs.mdc`](../02-standards/nextjs.mdc) | Next.js App Router hosts |
 | `OBS-001` | P2 | [`observability.mdc`](../02-standards/observability.mdc) | Telemetry / spans |
@@ -91,4 +93,5 @@ Map XSS handling to @docs/defaults/core/02-standards/security/owasp-asvs/V01-enc
 Review this PR with @docs/defaults/core/02-standards/code-review.mdc (CR-001).
 Vague ask — follow @docs/defaults/core/00-global/token-budget.mdc (TB-001–TB-005).
 Path scoping — @docs/defaults/core/00-global/applies-when.mdc (AW-003); adapters translate WHEN → tool HOW.
+Check contrast per @docs/defaults/core/02-standards/ui-ux/C03-colour.mdc (UIUX-C3.1).
 ```

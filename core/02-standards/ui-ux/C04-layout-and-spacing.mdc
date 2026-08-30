@@ -1,0 +1,96 @@
+---
+id: UIUX-C04-001
+priority: P2
+reference: "Practical UI 2nd ed. | Ch 4 Layout and spacing"
+description: "Trigger when grouping elements, spacing, visual hierarchy, grids, or alignment"
+globs: ["packages/react/**/*.{tsx,ts,css}", "apps/**/*.{tsx,ts,css}"]
+alwaysApply: false
+---
+
+# UIUX-C04-001: Layout and spacing
+
+**Canonical path:** `docs/defaults/core/02-standards/ui-ux/C04-layout-and-spacing.mdc`. **Index:** [README.mdc](./README.mdc). **IDs:** `UIUX-C4.{n}`.
+
+## Requirement index
+
+| ID | Level | Summary |
+|----|-------|---------|
+| [UIUX-C4.1](#uiux-c4-1) | P1 | Group related elements |
+| [UIUX-C4.2](#uiux-c4-2) | P1 | Clear visual hierarchy (Squint Test) |
+| [UIUX-C4.3](#uiux-c4-3) | P2 | Depth as hierarchy, not decoration |
+| [UIUX-C4.4](#uiux-c4-4) | P2 | Box model; design in points @1x |
+| [UIUX-C4.5](#uiux-c4-5) | P1 | Spacing scale in 8 pt increments |
+| [UIUX-C4.6](#uiux-c4-6) | P2 | Space by relatedness |
+| [UIUX-C4.7](#uiux-c4-7) | P2 | Generous white space |
+| [UIUX-C4.8](#uiux-c4-8) | P2 | 12-column main layout |
+| [UIUX-C4.9](#uiux-c4-9) | P1 | One text alignment |
+| [UIUX-C4.10](#uiux-c4-10) | P2 | Related actions stay close |
+| [UIUX-C4.11](#uiux-c4-11) | P1 | Layout survives long strings and zoom |
+
+## 2. Core constraints
+
+#### UIUX-C4.1
+
+**PUI:** `C4.1` (level **P1**)
+
+**Verify that:** Related elements share a container, proximity, similarity, or a continuous alignment.
+
+#### UIUX-C4.2
+
+**PUI:** `C4.2` (level **P1**)
+
+**Verify that:** Information is ordered by importance using size, colour, contrast, spacing, position, and depth. The Squint Test still shows the primary action.
+
+#### UIUX-C4.3
+
+**PUI:** `C4.3` (level **P2**)
+
+**Verify that:** Elevation/shadow uses few levels and encodes hierarchy, not decoration.
+
+#### UIUX-C4.4
+
+**PUI:** `C4.4` (level **P2**)
+
+**Verify that:** Margin, border, and padding are applied deliberately (box model). Layout is specified in points at 1x.
+
+#### UIUX-C4.5
+
+**PUI:** `C4.5` (level **P1**)
+
+**Verify that:** Gaps come from a small scale in increments of 8 pt. Arbitrary one-off gaps are not used.
+
+#### UIUX-C4.6
+
+**PUI:** `C4.6` (level **P2**)
+
+**Verify that:** Closer spacing means more related; unrelated blocks are not given equal tight gaps.
+
+#### UIUX-C4.7
+
+**PUI:** `C4.7` (level **P2**)
+
+**Verify that:** The canvas is not packed solely to fill space.
+
+#### UIUX-C4.8
+
+**PUI:** `C4.8` (level **P2**)
+
+**Verify that:** The main layout aligns to a 12-column grid with consistent gutters.
+
+#### UIUX-C4.9
+
+**PUI:** `C4.9` (level **P1**)
+
+**Verify that:** A view does not mix left, center, and right alignments. LTR body text is left-aligned.
+
+#### UIUX-C4.10
+
+**PUI:** `C4.10` (level **P2**)
+
+**Verify that:** Actions sit next to the content they act on.
+
+#### UIUX-C4.11
+
+**PUI:** `C4.11` (level **P1**) · **Also:** `A11Y-012`
+
+**Verify that:** Long labels, larger type, and zoom do not clip primary actions or overflow the layout.

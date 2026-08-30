@@ -21,7 +21,7 @@ Before editing, match the change path to a row and **read** the pinned files (mi
 |----------------------|------|
 | Vague or huge `@docs` pins | `docs/defaults/core/00-global/token-budget.mdc` |
 | `*.{ts,tsx}` under `packages/`, `apps/`, `scripts/` | `typescript.mdc` + `biome.mdc` (+ mapping if linting) |
-| `*.{tsx,jsx}` / React UI | `reactjs.mdc` + `a11y.mdc` |
+| `*.{tsx,jsx}` / React UI | `reactjs.mdc` + `a11y.mdc` + `ui-ux/README.mdc` (+ `ui-ux/C0N-*.mdc` when visual) |
 | `*.stories.*` / `.storybook/` | `storybook.mdc` |
 | Next App Router / `apps/**/next.config.*` | `nextjs.mdc` (+ `typescript.mdc` / `reactjs.mdc` / `a11y.mdc` as needed) |
 | `*.{test,spec}.*` / e2e | `testing/testing.mdc` |

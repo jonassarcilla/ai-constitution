@@ -6,6 +6,6 @@
     "sync:asvs-mdc": "node core/scripts/sync-asvs-mdc.mjs",
     "sync:wstg-mdc": "node core/scripts/sync-wstg-mdc.mjs"
   },
-  "version": "0.2.4",
+  "version": "0.3.0",
   "description": "Shared AI agent constitution: engineering standards with Cursor/Claude/Codex adapters"
 }

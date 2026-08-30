@@ -1,0 +1,117 @@
+---
+id: UIUX-C06-001
+priority: P2
+reference: "Practical UI 2nd ed. | Ch 6 Copywriting"
+description: "Trigger when writing UI labels, buttons, errors, or scannable interface copy"
+globs: ["packages/react/**/*.{tsx,ts,css}", "apps/**/*.{tsx,ts,css}"]
+alwaysApply: false
+---
+
+# UIUX-C06-001: Copywriting
+
+**Canonical path:** `docs/defaults/core/02-standards/ui-ux/C06-copywriting.mdc`. **Index:** [README.mdc](./README.mdc). **IDs:** `UIUX-C6.{n}`.
+
+## Requirement index
+
+| ID | Level | Summary |
+|----|-------|---------|
+| [UIUX-C6.1](#uiux-c6-1) | P1 | Concise sentences |
+| [UIUX-C6.2](#uiux-c6-2) | P1 | Sentence case |
+| [UIUX-C6.3](#uiux-c6-3) | P1 | Plain language |
+| [UIUX-C6.4](#uiux-c6-4) | P2 | Front-load important words |
+| [UIUX-C6.5](#uiux-c6-5) | P2 | Inverted pyramid |
+| [UIUX-C6.6](#uiux-c6-6) | P2 | Limit abbreviations and ALL CAPS |
+| [UIUX-C6.7](#uiux-c6-7) | P2 | Descriptive headings and bullets |
+| [UIUX-C6.8](#uiux-c6-8) | P1 | No “my” on form labels |
+| [UIUX-C6.9](#uiux-c6-9) | P1 | Consistent vocabulary |
+| [UIUX-C6.10](#uiux-c6-10) | P2 | Numerals for numbers |
+| [UIUX-C6.11](#uiux-c6-11) | P2 | Skip needless full stops on short UI |
+| [UIUX-C6.12](#uiux-c6-12) | P2 | Parallel length on siblings |
+| [UIUX-C6.13](#uiux-c6-13) | P1 | Links name the destination |
+| [UIUX-C6.14](#uiux-c6-14) | P1 | Errors say what and how to fix |
+
+## 2. Core constraints
+
+#### UIUX-C6.1
+
+**PUI:** `C6.1` (level **P1**)
+
+**Verify that:** UI sentences stay under about 20 words. Filler (“please”, “sorry”, “oops”) is not used.
+
+#### UIUX-C6.2
+
+**PUI:** `C6.2` (level **P1**)
+
+**Verify that:** Interface strings use sentence case (first word and proper nouns only).
+
+#### UIUX-C6.3
+
+**PUI:** `C6.3` (level **P1**)
+
+**Verify that:** Jargon, slang, and unexplained acronyms are not used.
+
+#### UIUX-C6.4
+
+**PUI:** `C6.4` (level **P2**)
+
+**Verify that:** The most important words come first so scanners get the point.
+
+#### UIUX-C6.5
+
+**PUI:** `C6.5` (level **P2**)
+
+**Verify that:** Action or conclusion comes before supporting detail.
+
+#### UIUX-C6.6
+
+**PUI:** `C6.6` (level **P2**)
+
+**Verify that:** ALL CAPS and unexplained abbreviations are avoided in UI chrome.
+
+#### UIUX-C6.7
+
+**PUI:** `C6.7` (level **P2**)
+
+**Verify that:** Long copy is split with headings that describe the following block.
+
+#### UIUX-C6.8
+
+**PUI:** `C6.8` (level **P1**) · **Also:** `A11Y-004`
+
+**Verify that:** Form labels do not use “my” (“Email”, not “My email”).
+
+#### UIUX-C6.9
+
+**PUI:** `C6.9` (level **P1**)
+
+**Verify that:** The same action uses the same word across the product (e.g. one of Log in / Sign in).
+
+#### UIUX-C6.10
+
+**PUI:** `C6.10` (level **P2**)
+
+**Verify that:** Numbers in UI are numerals (`3`, not `three`).
+
+#### UIUX-C6.11
+
+**PUI:** `C6.11` (level **P2**)
+
+**Verify that:** Labels, buttons, and short strings do not use full stops that add noise.
+
+#### UIUX-C6.12
+
+**PUI:** `C6.12` (level **P2**)
+
+**Verify that:** Sibling nav, tabs, and cards have similar text length.
+
+#### UIUX-C6.13
+
+**PUI:** `C6.13` (level **P1**)
+
+**Verify that:** Link text describes the destination (“View pricing”, not “Click here”).
+
+#### UIUX-C6.14
+
+**PUI:** `C6.14` (level **P1**)
+
+**Verify that:** Error copy states what failed and how to fix it. Humour without a next step is not used.

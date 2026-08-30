@@ -57,11 +57,12 @@ Pin paths are relative to a host that mounts this pack at `docs/defaults`. Prefe
 | `AW-BUDGET` | Any vague or over-pinned prompt | `docs/defaults/core/00-global/token-budget.mdc` |
 | `AW-INDEX` | Choosing which standards to load | `docs/defaults/core/00-global/defaults-index.mdc` |
 | `AW-TS` | `**/*.{ts,tsx}`, `packages/**`, `apps/**`, `scripts/**/*.{ts,mjs}` | `…/typescript.mdc` + `…/biome.mdc`; add `biome-deepsource-mapping.mdc` when linting; catalog only for `JS-*` / quality pass |
-| `AW-REACT` | `**/*.{tsx,jsx}`, `packages/**/react/**`, React UI tasks | `…/reactjs.mdc` + `…/a11y.mdc` |
+| `AW-REACT` | `**/*.{tsx,jsx}`, `packages/**/react/**`, React UI tasks | `…/reactjs.mdc` + `…/a11y.mdc`; add `…/ui-ux/README.mdc` when the change is visual (spacing, colour, type, buttons, forms) |
+| `AW-UIUX` | Visual UI: spacing, colour, type, copy, buttons, forms | `…/ui-ux/README.mdc` then the matching `…/ui-ux/C0N-*.mdc` (`UIUX-C{n}.{m}`) |
 | `AW-A11Y` | UI components, Storybook a11y, WCAG reviews | `…/a11y.mdc`; WCAG chapters under `…/compliance/wcag/` as needed |
 | `AW-TW` | `**/*.{css,scss}`, Tailwind / `@theme` work | `…/tailwindcss_v4.mdc` |
 | `AW-SB` | `**/*.stories.*`, `.storybook/**` | `…/storybook.mdc` |
-| `AW-NEXT` | `apps/**` App Router / `next.config.*` / `middleware.ts`, Next host tasks | `…/nextjs.mdc`; add `typescript.mdc` + `reactjs.mdc` + `a11y.mdc` for UI; catalog / `eslint-deepsource` for `JS-*` |
+| `AW-NEXT` | `apps/**` App Router / `next.config.*` / `middleware.ts`, Next host tasks | `…/nextjs.mdc`; add `typescript.mdc` + `reactjs.mdc` + `a11y.mdc` for UI; add `ui-ux/README.mdc` when visual; catalog / `eslint-deepsource` for `JS-*` |
 | `AW-TEST` | `**/*.{test,spec}.*`, e2e, testing tasks | `…/testing/testing.mdc` (+ shard for unit/e2e) |
 | `AW-BUNDLE` | Bundle size, tree-shaking, package entrypoints | `…/bundle-size.mdc` |
 | `AW-OBS` | Telemetry, spans, logging | `…/observability.mdc` |
