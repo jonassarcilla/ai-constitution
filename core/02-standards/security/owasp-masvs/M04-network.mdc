@@ -1,0 +1,62 @@
+---
+id: MASVS-M04-001
+priority: P2
+reference: "OWASP MASVS v2 | MASVS-NETWORK"
+description: "Trigger when mobile host app configures network/TLS (dormant until apps/mobile exists)"
+globs: ["apps/mobile/**"]
+alwaysApply: false
+---
+
+# MASVS-M04-001: Network Communication
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-masvs/M04-network.mdc`. **Index:** [README.mdc](./README.mdc).
+
+**Official group:** [MASVS-NETWORK](https://mas.owasp.org/MASVS/MASVS-NETWORK/). **Scope:** `host` (library = `packages/react/native/**`; host = `apps/mobile/**`; shared = both / telemetry).
+
+**Never pin on web-only packages** — see [deployment-surface.mdc](../deployment-surface.mdc).
+
+---
+
+## Requirement index
+
+| ID | Summary |
+|----|---------|
+| [MASVS-NETWORK-1](#masvs-network-1) | The app secures all network traffic according to the current best practices. |
+| [MASVS-NETWORK-2](#masvs-network-2) | The app performs identity pinning for all remote endpoints under the developer's control. |
+
+---
+
+## 2. Core constraints
+
+#### MASVS-NETWORK-1
+
+**MASVS:** MASVS-NETWORK · **Default scope:** host
+
+**Verify that:** The app secures all network traffic according to the current best practices.
+
+Ensuring data privacy and integrity of any data in transit is critical for any app that communicates over the network. T
+
+**Product boundary:** Host apps submitting form data must use HTTPS with modern TLS. No cleartext exceptions for authenticated endpoints.
+
+**@security tests:** cite `MASVS-NETWORK-1:` when the RN or mobile host package exists.
+
+---
+
+#### MASVS-NETWORK-2
+
+**MASVS:** MASVS-NETWORK · **Default scope:** host
+
+**Verify that:** The app performs identity pinning for all remote endpoints under the developer's control.
+
+Instead of trusting all the default root CAs of the framework or device, this control will make sure that only very spec
+
+**Product boundary:** Certificate or public-key pinning is a host-app decision documented in SOA — not implemented inside the form library.
+
+**@security tests:** cite `MASVS-NETWORK-2:` when the RN or mobile host package exists.
+
+---
+
+## 3. Related
+
+- [MASVS index](./README.mdc) · [MASTG](../owasp-mastg/README.mdc)
+- [Deployment surface](../deployment-surface.mdc)

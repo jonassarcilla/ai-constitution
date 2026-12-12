@@ -13,7 +13,7 @@ This file is a **router stub**. WSTG content lives under [`security/owasp-wstg/`
 
 **Start here:** [`security/owasp-wstg/README.mdc`](./security/owasp-wstg/README.mdc) (`WSTG-INDEX`).
 
-**Test IDs:** `WSTG-v42-{CATEGORY}-{NN}` (e.g. `WSTG-v42-INPV-01`).
+**Test IDs:** `WSTG-v42-{CATEGORY}-{NN}` (e.g. `WSTG-v42-INJT-01`). Historical `WSTG-INPV` → [`W07-injection.mdc`](./security/owasp-wstg/W07-injection.mdc).
 
 **Regenerate chapters:** `node scripts/sync-wstg-mdc.mjs` (or `bun run sync:wstg-mdc`).
 
@@ -27,9 +27,10 @@ This file is a **router stub**. WSTG content lives under [`security/owasp-wstg/`
 | `WSTG-W04-ATHN-001` | [`W04-authentication-testing.mdc`](./security/owasp-wstg/W04-authentication-testing.mdc) |
 | `WSTG-W05-ATHZ-001` | [`W05-authorization-testing.mdc`](./security/owasp-wstg/W05-authorization-testing.mdc) |
 | `WSTG-W06-SESS-001` | [`W06-session-management-testing.mdc`](./security/owasp-wstg/W06-session-management-testing.mdc) |
-| `WSTG-W07-INPV-001` | [`W07-input-validation.mdc`](./security/owasp-wstg/W07-input-validation.mdc) |
+| `WSTG-W07-INJT-001` | [`W07-injection.mdc`](./security/owasp-wstg/W07-injection.mdc) |
 | `WSTG-W08-ERRH-001` | [`W08-error-handling.mdc`](./security/owasp-wstg/W08-error-handling.mdc) |
 | `WSTG-W09-CRYP-001` | [`W09-weak-cryptography.mdc`](./security/owasp-wstg/W09-weak-cryptography.mdc) |
 | `WSTG-W10-BUSL-001` | [`W10-business-logic.mdc`](./security/owasp-wstg/W10-business-logic.mdc) |
 | `WSTG-W11-CLNT-001` | [`W11-client-side-testing.mdc`](./security/owasp-wstg/W11-client-side-testing.mdc) |
 | `WSTG-W12-APIT-001` | [`W12-api-testing.mdc`](./security/owasp-wstg/W12-api-testing.mdc) |
+| `WSTG-W13-WASM-001` | [`W13-webassembly-testing.mdc`](./security/owasp-wstg/W13-webassembly-testing.mdc) |

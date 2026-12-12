@@ -23,15 +23,20 @@ Applies to **WSTG WSTG-APIT** (API Testing) when mapping pen-test or automated s
 
 ## Requirement index
 
-Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W12-api-testing.mdc` + `WSTG-v42-INPV-01`, or the file-level YAML `id`.
+Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W12-api-testing.mdc` + `WSTG-v42-APIT-01`, or the file-level YAML `id`.
 
 | ID | Default scope | Summary |
 |----|------------------|---------|
 | [WSTG-v42-APIT-01](#wstg-v42-apit-01) | host-app | API Reconnaissance |
 | [WSTG-v42-APIT-02](#wstg-v42-apit-02) | host-app | API Broken Object Level Authorization |
-| [WSTG-v42-APIT-03](#wstg-v42-apit-03) | host-app | Testing for Excessive Data Exposure |
-| [WSTG-v42-APIT-03](#wstg-v42-apit-03) | host-app | API Broken Function Level Authorization |
-| [WSTG-v42-APIT-99](#wstg-v42-apit-99) | host-app | Testing GraphQL |
+| [WSTG-v42-APIT-03](#wstg-v42-apit-03) | host-app | Excessive Data Exposure |
+| [WSTG-v42-APIT-04](#wstg-v42-apit-04) | host-app | API Broken Function Level Authorization |
+| [WSTG-v42-APIT-05](#wstg-v42-apit-05) | host-app | Testing API Authentication Mechanisms |
+| [WSTG-v42-APIT-06](#wstg-v42-apit-06) | host-app | API Rate Limiting and Resource Consumption |
+| [WSTG-v42-APIT-07](#wstg-v42-apit-07) | host-app | API Mass Assignment |
+| [WSTG-v42-APIT-08](#wstg-v42-apit-08) | host-app | GraphQL |
+| [WSTG-v42-APIT-09](#wstg-v42-apit-09) | host-app | Inbound Webhooks |
+| [WSTG-v42-APIT-10](#wstg-v42-apit-10) | host-app | gRPC |
 
 ---
 ## 2. Test scenarios
@@ -48,7 +53,7 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W12-api-t
 - Find all parameters for each endpoint supported by the backend server, documented or undocumented.
 - Discover interesting data related to APIs in HTML and JavaScript sent to clients.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/01-API_Reconnaissance
+**Reference:** https://wstg.owasp.org/latest/16-API_Testing/01-API_Reconnaissance
 
 ---
 
@@ -62,7 +67,7 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W12-api-t
 
 The objective of this test is to identify whether the API enforces proper **object-level authorization** checks, ensuring that users can only access and manipulate objects they are authorized to interact with.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/02-API_Broken_Object_Level_Authorization
+**Reference:** https://wstg.owasp.org/latest/16-API_Testing/02-Broken_Object_Level_Authorization
 
 ---
 
@@ -70,7 +75,7 @@ The objective of this test is to identify whether the API enforces proper **obje
 
 **WSTG:** `WSTG-APIT-03` · **Default scope:** host-app · **ASVS:** V4 (API and web service)
 
-**Test:** Testing for Excessive Data Exposure
+**Test:** Excessive Data Exposure
 
 **Objectives:**
 
@@ -78,13 +83,13 @@ The objective of this test is to identify whether the API enforces proper **obje
 - Detect sensitive fields returned in API responses such as password hashes, authentication tokens, internal object IDs, PII, or infrastructure details.
 - Determine whether the API relies on client-side filtering rather than server-side field selection to control data exposure.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/03-Testing_for_Excessive_Data_Exposure
+**Reference:** https://wstg.owasp.org/latest/16-API_Testing/03-Excessive_Data_Exposure
 
 ---
 
-#### WSTG-v42-APIT-03
+#### WSTG-v42-APIT-04
 
-**WSTG:** `WSTG-APIT-03` · **Default scope:** host-app · **ASVS:** V4 (API and web service)
+**WSTG:** `WSTG-APIT-04` · **Default scope:** host-app · **ASVS:** V4 (API and web service)
 
 **Test:** API Broken Function Level Authorization
 
@@ -92,15 +97,68 @@ The objective of this test is to identify whether the API enforces proper **obje
 
 The goal of this test is to determine if the API enforces **role or privilege-based access control** to restrict users from accessing or executing functions they are not authorized to use. This ensures that function-level security boundaries are properly enforced.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/04-API_Broken_Function_Level_Authorization
+**Reference:** https://wstg.owasp.org/latest/16-API_Testing/04-Broken_Function_Level_Authorization
 
 ---
 
-#### WSTG-v42-APIT-99
+#### WSTG-v42-APIT-05
 
-**WSTG:** `WSTG-APIT-99` · **Default scope:** host-app · **ASVS:** V4 (API and web service)
+**WSTG:** `WSTG-APIT-05` · **Default scope:** host-app · **ASVS:** V4 (API and web service)
 
-**Test:** Testing GraphQL
+**Test:** Testing API Authentication Mechanisms
+
+**Objectives:**
+
+- Assess whether API keys are scoped, rotated, and transmitted securely.
+- Determine whether bearer tokens are revocable after logout or credential change.
+- Verify that OAuth 2.0 token scope is enforced at the authorization server and the resource server.
+- Evaluate whether APIs that accept session cookies enforce CSRF defenses.
+- Test whether authentication is enforced for every HTTP method on an endpoint.
+- Confirm that OAuth token endpoints enforce rate limiting.
+
+**Reference:** https://wstg.owasp.org/latest/16-API_Testing/05-Testing_API_Authentication_Mechanisms
+
+---
+
+#### WSTG-v42-APIT-06
+
+**WSTG:** `WSTG-APIT-06` · **Default scope:** host-app · **ASVS:** V4 (API and web service)
+
+**Test:** API Rate Limiting and Resource Consumption
+
+**Objectives:**
+
+- Verify that per-client and per-endpoint rate limits are enforced.
+- Identify bypass techniques for existing rate limits.
+- Confirm that pagination, batch operations, and query complexity are bounded.
+- Verify that upload size, response size, and timeout controls exist.
+
+**Reference:** https://wstg.owasp.org/latest/16-API_Testing/06-Rate_Limiting_and_Resource_Consumption
+
+---
+
+#### WSTG-v42-APIT-07
+
+**WSTG:** `WSTG-APIT-07` · **Default scope:** host-app · **ASVS:** V4 (API and web service)
+
+**Test:** API Mass Assignment
+
+**Objectives:**
+
+- Identify API endpoints that accept structured input (JSON, XML, form-encoded) for object creation or modification.
+- Determine which object properties can be set through client-supplied data by comparing API responses across methods.
+- Confirm whether privileged or internal-only properties are accepted through REST-specific vectors (PUT vs PATCH, nested JSON, content-type switching).
+- Test GraphQL mutations for field-level authorization bypass.
+
+**Reference:** https://wstg.owasp.org/latest/16-API_Testing/07-Mass_Assignment
+
+---
+
+#### WSTG-v42-APIT-08
+
+**WSTG:** `WSTG-APIT-08` · **Default scope:** host-app · **ASVS:** V4 (API and web service)
+
+**Test:** GraphQL
 
 **Objectives:**
 
@@ -108,7 +166,41 @@ The goal of this test is to determine if the API enforces **role or privilege-ba
 - Validate all input fields against generic attacks.
 - Ensure that proper access controls are applied.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/99-Testing_GraphQL
+**Reference:** https://wstg.owasp.org/latest/16-API_Testing/08-GraphQL
+
+---
+
+#### WSTG-v42-APIT-09
+
+**WSTG:** `WSTG-APIT-09` · **Default scope:** host-app · **ASVS:** V4 (API and web service)
+
+**Test:** Inbound Webhooks
+
+**Objectives:**
+
+- Determine whether inbound webhook endpoints authenticate the sender.
+- Verify tenant, project, and object binding so a valid event for one customer cannot affect another.
+- Verify replay and duplicate-delivery handling.
+- Verify that revoked integrations stop accepting events and remain manageable only by authorized principals.
+
+**Reference:** https://wstg.owasp.org/latest/16-API_Testing/09-Inbound_Webhooks
+
+---
+
+#### WSTG-v42-APIT-10
+
+**WSTG:** `WSTG-APIT-10` · **Default scope:** host-app · **ASVS:** V4 (API and web service)
+
+**Test:** gRPC
+
+**Objectives:**
+
+- Identify gRPC and gRPC-Web endpoints and recover the service definitions.
+- Determine whether reflection and built-in services expose information that should not be public.
+- Assess whether authentication and authorization are enforced for every method, call type, and entry point.
+- Assess how the service handles unexpected message content, sizes, and errors.
+
+**Reference:** https://wstg.owasp.org/latest/16-API_Testing/10-gRPC
 
 ---
 

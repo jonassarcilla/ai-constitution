@@ -1,0 +1,88 @@
+---
+id: MASVS-M06-001
+priority: P1
+reference: "OWASP MASVS v2 | MASVS-CODE"
+description: "Trigger when React Native library code quality affects security (dormant until packages/react/native exists)"
+globs: ["packages/react/native/**"]
+alwaysApply: false
+---
+
+# MASVS-M06-001: Code Quality
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-masvs/M06-code-quality.mdc`. **Index:** [README.mdc](./README.mdc).
+
+**Official group:** [MASVS-CODE](https://mas.owasp.org/MASVS/MASVS-CODE/). **Scope:** `library` (library = `packages/react/native/**`; host = `apps/mobile/**`; shared = both / telemetry).
+
+**Never pin on web-only packages** — see [deployment-surface.mdc](../deployment-surface.mdc).
+
+---
+
+## Requirement index
+
+| ID | Summary |
+|----|---------|
+| [MASVS-CODE-1](#masvs-code-1) | The app requires an up-to-date platform version. |
+| [MASVS-CODE-2](#masvs-code-2) | The app has a mechanism for enforcing app updates. |
+| [MASVS-CODE-3](#masvs-code-3) | The app only uses software components without known vulnerabilities. |
+| [MASVS-CODE-4](#masvs-code-4) | The app validates and sanitizes all untrusted inputs. |
+
+---
+
+## 2. Core constraints
+
+#### MASVS-CODE-1
+
+**MASVS:** MASVS-CODE · **Default scope:** library
+
+**Verify that:** The app requires an up-to-date platform version.
+
+Every release of the mobile OS includes security patches and new security features. By supporting older versions, apps s
+
+**@security tests:** cite `MASVS-CODE-1:` when the RN or mobile host package exists.
+
+---
+
+#### MASVS-CODE-2
+
+**MASVS:** MASVS-CODE · **Default scope:** library
+
+**Verify that:** The app has a mechanism for enforcing app updates.
+
+Sometimes critical vulnerabilities are discovered in the app when it is already in production. This control ensures that
+
+**@security tests:** cite `MASVS-CODE-2:` when the RN or mobile host package exists.
+
+---
+
+#### MASVS-CODE-3
+
+**MASVS:** MASVS-CODE · **Default scope:** library
+
+**Verify that:** The app only uses software components without known vulnerabilities.
+
+To be truly secure, a full whitebox assessment should have been performed on all app components. However, as it usually 
+
+**Product boundary:** Scan dependencies in the RN package like any host (`dependency-governance.mdc`).
+
+**@security tests:** cite `MASVS-CODE-3:` when the RN or mobile host package exists.
+
+---
+
+#### MASVS-CODE-4
+
+**MASVS:** MASVS-CODE · **Default scope:** library
+
+**Verify that:** The app validates and sanitizes all untrusted inputs.
+
+Apps have many data entry points including the UI, IPC, the network, the file system, etc. This incoming data might have
+
+**Product boundary:** No `eval` / `new Function`. Import `@screamform/core` for validation. No WebView unless explicitly documented.
+
+**@security tests:** cite `MASVS-CODE-4:` when the RN or mobile host package exists.
+
+---
+
+## 3. Related
+
+- [MASVS index](./README.mdc) · [MASTG](../owasp-mastg/README.mdc)
+- [Deployment surface](../deployment-surface.mdc)

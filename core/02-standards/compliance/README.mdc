@@ -13,7 +13,7 @@ alwaysApply: false
 
 **Router stub:** [`../compliance.mdc`](../compliance.mdc) (`COMPLIANCE-ROOT`).
 
-**SOA:** [compliance/SOA.md](../../../compliance/SOA.md) · **Taxonomy:** [`packages/react/vscode/src/docs/audit-taxonomy.ts`](../../../packages/react/vscode/src/docs/audit-taxonomy.ts). **EAA register:** host `compliance/accessibility-regulatory-register.md` when present.
+**SOA / taxonomy (host artifacts, not this pack):** pin the host `compliance/SOA.md` for org applicability, and the host audit-taxonomy module (ScreamForm example: `packages/react/vscode/src/docs/audit-taxonomy.ts`) for `@compliance` / `@security` prefixes. **EAA register:** host `compliance/accessibility-regulatory-register.md` when present.
 
 ## Default frameworks (always in scope)
 

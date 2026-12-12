@@ -1,13 +1,13 @@
 ---
 id: WSTG-W10-BUSL-001
 priority: P2
-reference: "OWASP WSTG v4.2 | WSTG-BUSL Business Logic Testing"
+reference: "OWASP WSTG v4.2 | WSTG-BUSL Business Logic"
 description: "Trigger when testing business-logic flaws and workflow abuse"
 globs: ["packages/core/src/**","apps/**/src/**"]
 alwaysApply: false
 ---
 
-# WSTG-W10-BUSL-001: Business Logic Testing
+# WSTG-W10-BUSL-001: Business Logic
 
 **Canonical path:** `docs/defaults/core/02-standards/security/owasp-wstg/W10-business-logic.mdc`. **Index:** [README.mdc](./README.mdc). Test IDs use `WSTG-v42-{CATEGORY}-{NN}` per [OWASP WSTG referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
 
@@ -15,7 +15,7 @@ alwaysApply: false
 
 ## 1. Context and scope
 
-Applies to **WSTG WSTG-BUSL** (Business Logic Testing) when mapping pen-test or automated security checks to the upstream standard.
+Applies to **WSTG WSTG-BUSL** (Business Logic) when mapping pen-test or automated security checks to the upstream standard.
 
 **Default priority:** P2. **Default scope:** `library` — pin [deployment-surface.mdc](../deployment-surface.mdc) when unsure (mobile browser uses WSTG, not MASVS).
 
@@ -23,20 +23,21 @@ Applies to **WSTG WSTG-BUSL** (Business Logic Testing) when mapping pen-test or 
 
 ## Requirement index
 
-Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-business-logic.mdc` + `WSTG-v42-INPV-01`, or the file-level YAML `id`.
+Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-business-logic.mdc` + `WSTG-v42-BUSL-01`, or the file-level YAML `id`.
 
 | ID | Default scope | Summary |
 |----|------------------|---------|
-| [WSTG-v42-BUSL-01](#wstg-v42-busl-01) | library | Test Business Logic Data Validation |
-| [WSTG-v42-BUSL-02](#wstg-v42-busl-02) | library | Test Ability to Forge Requests |
-| [WSTG-v42-BUSL-03](#wstg-v42-busl-03) | library | Test Integrity Checks |
-| [WSTG-v42-BUSL-04](#wstg-v42-busl-04) | library | Test for Process Timing |
-| [WSTG-v42-BUSL-05](#wstg-v42-busl-05) | library | Test Number of Times a Function Can Be Used Limits |
-| [WSTG-v42-BUSL-06](#wstg-v42-busl-06) | library | Testing for the Circumvention of Work Flows |
-| [WSTG-v42-BUSL-07](#wstg-v42-busl-07) | library | Test Defenses Against Application Misuse |
-| [WSTG-v42-BUSL-08](#wstg-v42-busl-08) | library | Test Upload of Unexpected File Types |
-| [WSTG-v42-BUSL-09](#wstg-v42-busl-09) | library | Test Upload of Malicious Files |
-| [WSTG-v42-BUSL-10](#wstg-v42-busl-10) | library | Test Payment Functionality |
+| [WSTG-v42-BUSL-01](#wstg-v42-busl-01) | library | Business Logic Data Validation |
+| [WSTG-v42-BUSL-02](#wstg-v42-busl-02) | library | Ability to Forge Requests |
+| [WSTG-v42-BUSL-03](#wstg-v42-busl-03) | library | Integrity Checks |
+| [WSTG-v42-BUSL-04](#wstg-v42-busl-04) | library | Process Timing |
+| [WSTG-v42-BUSL-05](#wstg-v42-busl-05) | library | Number of Times a Function Can Be Used Limits |
+| [WSTG-v42-BUSL-06](#wstg-v42-busl-06) | library | Circumvention of Work Flows |
+| [WSTG-v42-BUSL-07](#wstg-v42-busl-07) | library | Defenses Against Application Misuse |
+| [WSTG-v42-BUSL-08](#wstg-v42-busl-08) | library | Upload of Unexpected File Types |
+| [WSTG-v42-BUSL-09](#wstg-v42-busl-09) | library | Upload of Malicious Files |
+| [WSTG-v42-BUSL-10](#wstg-v42-busl-10) | library | Payment Functionality |
+| [WSTG-v42-BUSL-11](#wstg-v42-busl-11) | library | Denial of Inventory |
 
 ---
 ## 2. Test scenarios
@@ -45,15 +46,16 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-busin
 
 **WSTG:** `WSTG-BUSL-01` · **Default scope:** library · **ASVS:** V2 (validation and business logic)
 
-**Test:** Test Business Logic Data Validation
+**Test:** Business Logic Data Validation
 
 **Objectives:**
 
 - Identify data injection points.
 - Validate that all checks are occurring on the backend and can't be bypassed.
 - Attempt to break the format of the expected data and analyze how the application is handling it.
+- Determine whether parameters that the frontend restricts (type, range, set of allowed values, or relationship to other fields) are restricted again on the server.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/01-Test_Business_Logic_Data_Validation
+**Reference:** https://wstg.owasp.org/latest/14-Business_Logic/01-Business_Logic_Data_Validation
 
 ---
 
@@ -61,14 +63,14 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-busin
 
 **WSTG:** `WSTG-BUSL-02` · **Default scope:** library · **ASVS:** V2 (validation and business logic)
 
-**Test:** Test Ability to Forge Requests
+**Test:** Ability to Forge Requests
 
 **Objectives:**
 
 - Review the project documentation looking for guessable, predictable, or hidden functionality of fields.
 - Insert logically valid data in order to bypass normal business logic workflow.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/02-Test_Ability_to_Forge_Requests
+**Reference:** https://wstg.owasp.org/latest/14-Business_Logic/02-Ability_to_Forge_Requests
 
 ---
 
@@ -76,7 +78,7 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-busin
 
 **WSTG:** `WSTG-BUSL-03` · **Default scope:** library · **ASVS:** V2 (validation and business logic)
 
-**Test:** Test Integrity Checks
+**Test:** Integrity Checks
 
 **Objectives:**
 
@@ -85,7 +87,7 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-busin
 - Determine who should be allowed to modify or read that data in each component.
 - Attempt to insert, update, or delete data values used by each component that should not be allowed per the business logic workflow.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/03-Test_Integrity_Checks
+**Reference:** https://wstg.owasp.org/latest/14-Business_Logic/03-Integrity_Checks
 
 ---
 
@@ -93,14 +95,14 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-busin
 
 **WSTG:** `WSTG-BUSL-04` · **Default scope:** library · **ASVS:** V2 (validation and business logic)
 
-**Test:** Test for Process Timing
+**Test:** Process Timing
 
 **Objectives:**
 
 - Review the project documentation for system functionality that may be impacted by time.
 - Develop and execute misuse cases.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/04-Test_for_Process_Timing
+**Reference:** https://wstg.owasp.org/latest/14-Business_Logic/04-Process_Timing
 
 ---
 
@@ -108,14 +110,14 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-busin
 
 **WSTG:** `WSTG-BUSL-05` · **Default scope:** library · **ASVS:** V2 (validation and business logic)
 
-**Test:** Test Number of Times a Function Can Be Used Limits
+**Test:** Number of Times a Function Can Be Used Limits
 
 **Objectives:**
 
 - Identify functions that must set limits to the times they can be called.
 - Assess if there is a logical limit set on the functions and if it is properly validated.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/05-Test_Number_of_Times_a_Function_Can_Be_Used_Limits
+**Reference:** https://wstg.owasp.org/latest/14-Business_Logic/05-Number_of_Times_a_Function_Can_Be_Used_Limits
 
 ---
 
@@ -123,14 +125,14 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-busin
 
 **WSTG:** `WSTG-BUSL-06` · **Default scope:** library · **ASVS:** V2 (validation and business logic)
 
-**Test:** Testing for the Circumvention of Work Flows
+**Test:** Circumvention of Work Flows
 
 **Objectives:**
 
 - Review the project documentation for methods to skip or go through steps in the application process in a different order from the intended business logic flow.
 - Develop a misuse case and try to circumvent every logic flow identified.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/06-Testing_for_the_Circumvention_of_Work_Flows
+**Reference:** https://wstg.owasp.org/latest/14-Business_Logic/06-Circumvention_of_Work_Flows
 
 ---
 
@@ -138,7 +140,7 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-busin
 
 **WSTG:** `WSTG-BUSL-07` · **Default scope:** library · **ASVS:** V2 (validation and business logic)
 
-**Test:** Test Defenses Against Application Misuse
+**Test:** Defenses Against Application Misuse
 
 **Objectives:**
 
@@ -146,7 +148,7 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-busin
 - Review which tests had a different functionality based on aggressive input.
 - Understand the defenses in place and verify if they are enough to protect the system against bypassing techniques.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/07-Test_Defenses_Against_Application_Misuse
+**Reference:** https://wstg.owasp.org/latest/14-Business_Logic/07-Defenses_Against_Application_Misuse
 
 ---
 
@@ -154,15 +156,19 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-busin
 
 **WSTG:** `WSTG-BUSL-08` · **Default scope:** library · **ASVS:** V2 (validation and business logic)
 
-**Test:** Test Upload of Unexpected File Types
+**Test:** Upload of Unexpected File Types
 
 **Objectives:**
 
+- Verify that temporary file references remain bound to the uploading user, original field, and validated file type.
+- Determine whether expired or missing upload metadata causes the application to reject the reference or safely revalidate the underlying file.
+- Check whether references can be reused in fields with different validation requirements or by users who do not own the files.
+- Verify that file delivery does not allow untrusted content to execute under the application's origin.
 - Review the project documentation for file types that are rejected by the system.
 - Verify that the unwelcomed file types are rejected and handled safely.
 - Verify that file batch uploads are secure and do not allow any bypass against the set security measures.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/08-Test_Upload_of_Unexpected_File_Types
+**Reference:** https://wstg.owasp.org/latest/14-Business_Logic/08-Upload_of_Unexpected_File_Types
 
 ---
 
@@ -170,7 +176,7 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-busin
 
 **WSTG:** `WSTG-BUSL-09` · **Default scope:** library · **ASVS:** V2 (validation and business logic)
 
-**Test:** Test Upload of Malicious Files
+**Test:** Upload of Malicious Files
 
 **Objectives:**
 
@@ -181,7 +187,7 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-busin
 - Obtain or create a set of malicious files for testing.
 - Try to upload the malicious files to the application and determine whether it is accepted and processed.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/09-Test_Upload_of_Malicious_Files
+**Reference:** https://wstg.owasp.org/latest/14-Business_Logic/09-Upload_of_Malicious_Files
 
 ---
 
@@ -189,15 +195,32 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W10-busin
 
 **WSTG:** `WSTG-BUSL-10` · **Default scope:** library · **ASVS:** V2 (validation and business logic)
 
-**Test:** Test Payment Functionality
+**Test:** Payment Functionality
 
 **Objectives:**
 
 - Determine whether the business logic for the e-commerce functionality is robust.
 - Understand how the payment functionality works.
 - Determine whether the payment functionality is secure.
+- Determine whether concurrent requests can bypass limits, reuse single-use values or reach states the workflow should not allow.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/10-Test-Payment-Functionality
+**Reference:** https://wstg.owasp.org/latest/14-Business_Logic/10-Payment_Functionality
+
+---
+
+#### WSTG-v42-BUSL-11
+
+**WSTG:** `WSTG-BUSL-11` · **Default scope:** library · **ASVS:** V2 (validation and business logic)
+
+**Test:** Denial of Inventory
+
+**Objectives:**
+
+- Identify which actions remove business resources from availability.
+- Verify eligibility and aggregate allocation limits across reservation states and booking paths.
+- Demonstrate the effect on another eligible customer and verify recovery.
+
+**Reference:** https://wstg.owasp.org/latest/14-Business_Logic/11-Denial_of_Inventory
 
 ---
 

@@ -1,0 +1,86 @@
+---
+id: MASVS-M07-001
+priority: P2
+reference: "OWASP MASVS v2 | MASVS-RESILIENCE"
+description: "Trigger when mobile host app resilience controls apply (dormant until apps/mobile exists)"
+globs: ["apps/mobile/**"]
+alwaysApply: false
+---
+
+# MASVS-M07-001: Resilience Against Reverse Engineering and Tampering
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-masvs/M07-resilience.mdc`. **Index:** [README.mdc](./README.mdc).
+
+**Official group:** [MASVS-RESILIENCE](https://mas.owasp.org/MASVS/MASVS-RESILIENCE/). **Scope:** `host` (library = `packages/react/native/**`; host = `apps/mobile/**`; shared = both / telemetry).
+
+**Never pin on web-only packages** — see [deployment-surface.mdc](../deployment-surface.mdc).
+
+---
+
+## Requirement index
+
+| ID | Summary |
+|----|---------|
+| [MASVS-RESILIENCE-1](#masvs-resilience-1) | The app validates the integrity of the platform. |
+| [MASVS-RESILIENCE-2](#masvs-resilience-2) | The app implements anti-tampering mechanisms. |
+| [MASVS-RESILIENCE-3](#masvs-resilience-3) | The app implements anti-static analysis mechanisms. |
+| [MASVS-RESILIENCE-4](#masvs-resilience-4) | The app implements anti-dynamic analysis techniques. |
+
+---
+
+## 2. Core constraints
+
+#### MASVS-RESILIENCE-1
+
+**MASVS:** MASVS-RESILIENCE · **Default scope:** host
+
+**Verify that:** The app validates the integrity of the platform.
+
+Running on a platform that has been tampered with can be very dangerous for apps, as this may disable certain security f
+
+**Product boundary:** Root/jailbreak policy is **host app only**. Not required in the form library.
+
+**@security tests:** cite `MASVS-RESILIENCE-1:` when the RN or mobile host package exists.
+
+---
+
+#### MASVS-RESILIENCE-2
+
+**MASVS:** MASVS-RESILIENCE · **Default scope:** host
+
+**Verify that:** The app implements anti-tampering mechanisms.
+
+Apps run on a user-controlled device, and without proper protections it's relatively easy to run a modified version loca
+
+**@security tests:** cite `MASVS-RESILIENCE-2:` when the RN or mobile host package exists.
+
+---
+
+#### MASVS-RESILIENCE-3
+
+**MASVS:** MASVS-RESILIENCE · **Default scope:** host
+
+**Verify that:** The app implements anti-static analysis mechanisms.
+
+Understanding the internals of an app is typically the first step towards tampering with it (either dynamically, or stat
+
+**@security tests:** cite `MASVS-RESILIENCE-3:` when the RN or mobile host package exists.
+
+---
+
+#### MASVS-RESILIENCE-4
+
+**MASVS:** MASVS-RESILIENCE · **Default scope:** host
+
+**Verify that:** The app implements anti-dynamic analysis techniques.
+
+Sometimes pure static analysis is very difficult and time consuming so it typically goes hand in hand with dynamic analy
+
+**@security tests:** cite `MASVS-RESILIENCE-4:` when the RN or mobile host package exists.
+
+---
+
+## 3. Related
+
+- [MASVS index](./README.mdc) · [MASTG](../owasp-mastg/README.mdc)
+- [Deployment surface](../deployment-surface.mdc)

@@ -310,4 +310,3 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-asvs/V03-web-f
 
 - [ASVS index](./README.mdc)
 - [OWASP ASVS v5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0)
-- the host project host-deploy implementation: [host-deploy-security.mdc](../host-deploy-security.mdc) · [csp-edge-cdk.mdc](../csp-edge-cdk.mdc) · [integrity-checking.mdc](../integrity-checking.mdc) (`v5.0.0-V3.4.*`, `v5.0.0-V3.6.1`)

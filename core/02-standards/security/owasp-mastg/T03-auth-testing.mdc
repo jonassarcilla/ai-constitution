@@ -1,0 +1,62 @@
+---
+id: MASTG-T03-001
+priority: P2
+reference: "OWASP MASTG | MASVS-AUTH"
+description: "Trigger when testing mobile host authentication (dormant until apps/mobile exists)"
+globs: ["apps/mobile/**"]
+alwaysApply: false
+---
+
+# MASTG-T03-001: MASVS-AUTH testing
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-mastg/T03-auth-testing.mdc`. **MASVS:** [M03-auth.mdc](../owasp-masvs/M03-auth.mdc). **Index:** [README.mdc](./README.mdc).
+
+**Status:** Indexed from [OWASP MASTG tests](https://mas.owasp.org/MASTG/tests/). Globs stay dormant until `packages/react/native/` or `apps/mobile/` exist.
+
+---
+
+## Test index
+
+| ID | Platform | Upstream |
+|----|----------|----------|
+| [MASTG-TEST-0017](#mastg-test-0017) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-AUTH/MASTG-TEST-0017.md) |
+| [MASTG-TEST-0018](#mastg-test-0018) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-AUTH/MASTG-TEST-0018.md) |
+| [MASTG-TEST-0064](#mastg-test-0064) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-AUTH/MASTG-TEST-0064.md) |
+
+---
+
+## 2. Test scenarios
+
+#### MASTG-TEST-0017
+
+**MASTG:** MASVS-AUTH · **Platform:** android · **Default scope:** host
+
+Map this procedure to [M03-auth.mdc](../owasp-masvs/M03-auth.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-AUTH/MASTG-TEST-0017.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-AUTH/MASTG-TEST-0017.md)
+
+---
+
+#### MASTG-TEST-0018
+
+**MASTG:** MASVS-AUTH · **Platform:** android · **Default scope:** host
+
+Map this procedure to [M03-auth.mdc](../owasp-masvs/M03-auth.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-AUTH/MASTG-TEST-0018.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-AUTH/MASTG-TEST-0018.md)
+
+---
+
+#### MASTG-TEST-0064
+
+**MASTG:** MASVS-AUTH · **Platform:** ios · **Default scope:** host
+
+Map this procedure to [M03-auth.mdc](../owasp-masvs/M03-auth.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-AUTH/MASTG-TEST-0064.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-AUTH/MASTG-TEST-0064.md)
+
+---
+
+## 3. Related
+
+- [MASTG index](./README.mdc) · [MASVS MASVS-AUTH](../owasp-masvs/M03-auth.mdc)

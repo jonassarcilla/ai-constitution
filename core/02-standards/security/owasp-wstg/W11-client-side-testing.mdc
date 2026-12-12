@@ -1,13 +1,13 @@
 ---
 id: WSTG-W11-CLNT-001
 priority: P1
-reference: "OWASP WSTG v4.2 | WSTG-CLNT Client-side Testing"
+reference: "OWASP WSTG v4.2 | WSTG-CLNT Client-side"
 description: "Trigger when testing DOM XSS, client-side storage, CORS, and browser security"
 globs: ["packages/react/*/src/**","apps/**/src/**"]
 alwaysApply: false
 ---
 
-# WSTG-W11-CLNT-001: Client-side Testing
+# WSTG-W11-CLNT-001: Client-side
 
 **Canonical path:** `docs/defaults/core/02-standards/security/owasp-wstg/W11-client-side-testing.mdc`. **Index:** [README.mdc](./README.mdc). Test IDs use `WSTG-v42-{CATEGORY}-{NN}` per [OWASP WSTG referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
 
@@ -15,7 +15,7 @@ alwaysApply: false
 
 ## 1. Context and scope
 
-Applies to **WSTG WSTG-CLNT** (Client-side Testing) when mapping pen-test or automated security checks to the upstream standard.
+Applies to **WSTG WSTG-CLNT** (Client-side) when mapping pen-test or automated security checks to the upstream standard.
 
 **Default priority:** P1. **Default scope:** `library` — pin [deployment-surface.mdc](../deployment-surface.mdc) when unsure (mobile browser uses WSTG, not MASVS).
 
@@ -23,25 +23,30 @@ Applies to **WSTG WSTG-CLNT** (Client-side Testing) when mapping pen-test or aut
 
 ## Requirement index
 
-Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W11-client-side-testing.mdc` + `WSTG-v42-INPV-01`, or the file-level YAML `id`.
+Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W11-client-side-testing.mdc` + `WSTG-v42-CLNT-01`, or the file-level YAML `id`.
 
 | ID | Default scope | Summary |
 |----|------------------|---------|
-| [WSTG-v42-CLNT-01](#wstg-v42-clnt-01) | library | Testing for DOM-Based Cross Site Scripting |
-| [WSTG-v42-CLNT-02](#wstg-v42-clnt-02) | library | Testing for JavaScript Execution |
-| [WSTG-v42-CLNT-03](#wstg-v42-clnt-03) | library | Testing for HTML Injection |
-| [WSTG-v42-CLNT-04](#wstg-v42-clnt-04) | library | Testing for Client-side URL Redirect |
-| [WSTG-v42-CLNT-05](#wstg-v42-clnt-05) | library | Testing for CSS Injection |
-| [WSTG-v42-CLNT-06](#wstg-v42-clnt-06) | library | Testing for Client-side Resource Manipulation |
-| [WSTG-v42-CLNT-07](#wstg-v42-clnt-07) | library | Testing Cross Origin Resource Sharing |
-| [WSTG-v42-CLNT-08](#wstg-v42-clnt-08) | library | Testing for Cross Site Flashing |
-| [WSTG-v42-CLNT-09](#wstg-v42-clnt-09) | library | Testing for Clickjacking |
-| [WSTG-v42-CLNT-10](#wstg-v42-clnt-10) | library | Testing WebSockets |
-| [WSTG-v42-CLNT-11](#wstg-v42-clnt-11) | library | Testing Web Messaging |
-| [WSTG-v42-CLNT-12](#wstg-v42-clnt-12) | library | Testing Browser Storage |
-| [WSTG-v42-CLNT-13](#wstg-v42-clnt-13) | library | Testing for Cross Site Script Inclusion |
-| [WSTG-v42-CLNT-14](#wstg-v42-clnt-14) | library | Testing for Reverse Tabnabbing |
-| [WSTG-v42-CLNT-15](#wstg-v42-clnt-15) | library | Testing for Client-side Template Injection |
+| [WSTG-v42-CLNT-01](#wstg-v42-clnt-01) | library | Cross Site Scripting |
+| [WSTG-v42-CLNT-02](#wstg-v42-clnt-02) | library | JavaScript Execution |
+| [WSTG-v42-CLNT-03](#wstg-v42-clnt-03) | library | HTML Injection |
+| [WSTG-v42-CLNT-04](#wstg-v42-clnt-04) | library | Client-side URL Redirect |
+| [WSTG-v42-CLNT-05](#wstg-v42-clnt-05) | library | CSS Injection |
+| [WSTG-v42-CLNT-06](#wstg-v42-clnt-06) | library | Client-side Resource Manipulation |
+| [WSTG-v42-CLNT-07](#wstg-v42-clnt-07) | library | Cross Origin Resource Sharing |
+| [WSTG-v42-CLNT-08](#wstg-v42-clnt-08) | library | Clickjacking |
+| [WSTG-v42-CLNT-09](#wstg-v42-clnt-09) | library | WebSockets |
+| [WSTG-v42-CLNT-10](#wstg-v42-clnt-10) | library | Web Messaging |
+| [WSTG-v42-CLNT-11](#wstg-v42-clnt-11) | library | Browser Storage |
+| [WSTG-v42-CLNT-12](#wstg-v42-clnt-12) | library | Cross Site Script Inclusion |
+| [WSTG-v42-CLNT-13](#wstg-v42-clnt-13) | library | Reverse Tabnabbing |
+| [WSTG-v42-CLNT-14](#wstg-v42-clnt-14) | library | Client-side Template Injection |
+| [WSTG-v42-CLNT-15](#wstg-v42-clnt-15) | library | DOM Clobbering |
+| [WSTG-v42-CLNT-16](#wstg-v42-clnt-16) | library | Cross-Site Leaks |
+| [WSTG-v42-CLNT-17](#wstg-v42-clnt-17) | library | Client-side Path Traversal |
+| [WSTG-v42-CLNT-18](#wstg-v42-clnt-18) | library | Service Workers |
+| [WSTG-v42-CLNT-19](#wstg-v42-clnt-19) | library | DNS Rebinding |
+| [WSTG-v42-CLNT-20](#wstg-v42-clnt-20) | library | Server-Sent Events |
 
 ---
 ## 2. Test scenarios
@@ -50,14 +55,15 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W11-clien
 
 **WSTG:** `WSTG-CLNT-01` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing for DOM-Based Cross Site Scripting
+**Test:** Cross Site Scripting
 
 **Objectives:**
 
-- Identify DOM sinks.
-- Build payloads that pertain to every sink type.
+- Identify input that is reflected in responses, stored and later returned to users, or read by client-side code from a DOM source.
+- Assess the input accepted and the encoding or sanitization applied for each output context.
+- Identify DOM sinks and build payloads that pertain to each sink type.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/01-Testing_for_DOM-based_Cross_Site_Scripting
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/01-Cross_Site_Scripting
 
 ---
 
@@ -65,13 +71,13 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W11-clien
 
 **WSTG:** `WSTG-CLNT-02` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing for JavaScript Execution
+**Test:** JavaScript Execution
 
 **Objectives:**
 
 Identify sinks and possible JavaScript injection points.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/02-Testing_for_JavaScript_Execution
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/02-JavaScript_Execution
 
 ---
 
@@ -79,13 +85,16 @@ Identify sinks and possible JavaScript injection points.
 
 **WSTG:** `WSTG-CLNT-03` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing for HTML Injection
+**Test:** HTML Injection
 
 **Objectives:**
 
-Identify HTML injection points and assess the severity of the injected content.
+- Identify HTML injection points and assess the severity of the injected content.
+- Assess what injected markup can do when script execution is blocked, for example by a Content Security Policy.
+- Determine whether same-origin HTML Injection can undermine CSRF defenses that rely exclusively on HTTP Origin validation.
+- Assess whether XSS can initiate authenticated state-changing requests without additional interaction after script execution.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/03-Testing_for_HTML_Injection
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/03-HTML_Injection
 
 ---
 
@@ -93,14 +102,14 @@ Identify HTML injection points and assess the severity of the injected content.
 
 **WSTG:** `WSTG-CLNT-04` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing for Client-side URL Redirect
+**Test:** Client-side URL Redirect
 
 **Objectives:**
 
 - Identify injection points that handle URLs or paths.
 - Assess the locations that the system could redirect to.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/04-Testing_for_Client-side_URL_Redirect
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/04-Client-side_URL_Redirect
 
 ---
 
@@ -108,14 +117,14 @@ Identify HTML injection points and assess the severity of the injected content.
 
 **WSTG:** `WSTG-CLNT-05` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing for CSS Injection
+**Test:** CSS Injection
 
 **Objectives:**
 
 - Identify CSS injection points.
 - Assess the impact of the injection.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/05-Testing_for_CSS_Injection
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/05-CSS_Injection
 
 ---
 
@@ -123,14 +132,14 @@ Identify HTML injection points and assess the severity of the injected content.
 
 **WSTG:** `WSTG-CLNT-06` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing for Client-side Resource Manipulation
+**Test:** Client-side Resource Manipulation
 
 **Objectives:**
 
 - Identify sinks with weak input validation.
 - Assess the impact of the resource manipulation.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/06-Testing_for_Client-side_Resource_Manipulation
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/06-Client-side_Resource_Manipulation
 
 ---
 
@@ -138,14 +147,14 @@ Identify HTML injection points and assess the severity of the injected content.
 
 **WSTG:** `WSTG-CLNT-07` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing Cross Origin Resource Sharing
+**Test:** Cross Origin Resource Sharing
 
 **Objectives:**
 
 - Identify endpoints that implement CORS.
 - Ensure that the CORS configuration is secure or harmless.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/07-Testing_Cross_Origin_Resource_Sharing
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/07-Cross_Origin_Resource_Sharing
 
 ---
 
@@ -153,14 +162,13 @@ Identify HTML injection points and assess the severity of the injected content.
 
 **WSTG:** `WSTG-CLNT-08` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing for Cross Site Flashing
+**Test:** Clickjacking
 
 **Objectives:**
 
-- Decompile and analyze the application's code.
-- Assess sinks inputs and unsafe method usages.
+Assess application vulnerability to clickjacking attacks.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/08-Testing_for_Cross_Site_Flashing
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/08-Clickjacking
 
 ---
 
@@ -168,13 +176,16 @@ Identify HTML injection points and assess the severity of the injected content.
 
 **WSTG:** `WSTG-CLNT-09` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing for Clickjacking
+**Test:** WebSockets
 
 **Objectives:**
 
-Assess application vulnerability to clickjacking attacks.
+- Identify the usage of WebSockets.
+- Assess its implementation by using the same tests on normal HTTP channels.
+- Verify that authentication and authorization are enforced for the handshake and for every subsequent frame, subscription, and pushed event.
+- Verify that Origin allowlisting uses exact scheme, host, and port comparison.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/09-Testing_for_Clickjacking
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/09-WebSockets
 
 ---
 
@@ -182,14 +193,14 @@ Assess application vulnerability to clickjacking attacks.
 
 **WSTG:** `WSTG-CLNT-10` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing WebSockets
+**Test:** Web Messaging
 
 **Objectives:**
 
-- Identify the usage of WebSockets.
-- Assess its implementation by using the same tests on normal HTTP channels.
+- Assess the security of the message's origin.
+- Validate that it's using safe methods and validating its input.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/10-Testing_WebSockets
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/10-Web_Messaging
 
 ---
 
@@ -197,14 +208,14 @@ Assess application vulnerability to clickjacking attacks.
 
 **WSTG:** `WSTG-CLNT-11` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing Web Messaging
+**Test:** Browser Storage
 
 **Objectives:**
 
-- Assess the security of the message's origin.
-- Validate that it's using safe methods and validating its input.
+- Determine whether the site is storing sensitive data in client-side storage.
+- The code handling of the storage objects should be examined for possibilities of injection attacks, such as utilizing unvalidated input or vulnerable libraries.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/11-Testing_Web_Messaging
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/11-Browser_Storage
 
 ---
 
@@ -212,14 +223,14 @@ Assess application vulnerability to clickjacking attacks.
 
 **WSTG:** `WSTG-CLNT-12` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing Browser Storage
+**Test:** Cross Site Script Inclusion
 
 **Objectives:**
 
-- Determine whether the site is storing sensitive data in client-side storage.
-- The code handling of the storage objects should be examined for possibilities of injection attacks, such as utilizing unvalidated input or vulnerable libraries.
+- Locate sensitive data across the system.
+- Assess the leakage of sensitive data through various techniques.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/12-Testing_Browser_Storage
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/12-Cross_Site_Script_Inclusion
 
 ---
 
@@ -227,14 +238,14 @@ Assess application vulnerability to clickjacking attacks.
 
 **WSTG:** `WSTG-CLNT-13` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing for Cross Site Script Inclusion
+**Test:** Reverse Tabnabbing
 
 **Objectives:**
 
-- Locate sensitive data across the system.
-- Assess the leakage of sensitive data through various techniques.
+- Identify links and `window.open()` calls that open a new tab or window without `noopener`.
+- Assess whether a page opened from the application can change the location of the original page through `window.opener`.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/13-Testing_for_Cross_Site_Script_Inclusion
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/13-Reverse_Tabnabbing
 
 ---
 
@@ -242,21 +253,7 @@ Assess application vulnerability to clickjacking attacks.
 
 **WSTG:** `WSTG-CLNT-14` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
 
-**Test:** Testing for Reverse Tabnabbing
-
-**Objectives:**
-
-See upstream reference.
-
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/14-Testing_for_Reverse_Tabnabbing
-
----
-
-#### WSTG-v42-CLNT-15
-
-**WSTG:** `WSTG-CLNT-15` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
-
-**Test:** Testing for Client-side Template Injection
+**Test:** Client-side Template Injection
 
 **Objectives:**
 
@@ -264,7 +261,105 @@ See upstream reference.
 - Detect injection points where user input is reflected into the DOM and processed by the template engine.
 - Assess if the injection allows for arbitrary JavaScript execution (XSS) via the template syntax.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/15-Testing_for_Client-Side_Template_Injection
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/14-Client-Side_Template_Injection
+
+---
+
+#### WSTG-v42-CLNT-15
+
+**WSTG:** `WSTG-CLNT-15` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
+
+**Test:** DOM Clobbering
+
+**Objectives:**
+
+- Identify injection points where user-supplied HTML keeps its `id` or `name` attributes.
+- Identify scripts that read global variables, `document` properties, or form properties that may be undefined, and pass them to sensitive operations.
+- Assess whether clobbering those references changes the behavior of the application.
+
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/15-DOM_Clobbering
+
+---
+
+#### WSTG-v42-CLNT-16
+
+**WSTG:** `WSTG-CLNT-16` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
+
+**Test:** Cross-Site Leaks
+
+**Objectives:**
+
+- Identify responses that change with the authenticated user's state or data.
+- Determine whether a cross-site page can observe those differences through browser side channels.
+- Assess whether the application uses the browser defenses that stop cross-site requests or remove the side channels.
+
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/16-Cross_Site_Leaks
+
+---
+
+#### WSTG-v42-CLNT-17
+
+**WSTG:** `WSTG-CLNT-17` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
+
+**Test:** Client-side Path Traversal
+
+**Objectives:**
+
+- Identify inputs that reach the path of a client-side request.
+- Determine which unintended endpoints, methods, and actions those inputs can reach.
+- Assess the impact, including bypass of anti-CSRF defenses and escalation to Cross Site Scripting.
+
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/17-Client-side_Path_Traversal
+
+---
+
+#### WSTG-v42-CLNT-18
+
+**WSTG:** `WSTG-CLNT-18` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
+
+**Test:** Service Workers
+
+**Objectives:**
+
+- Identify the service workers an application registers and the scope each one controls.
+- Determine whether an attacker can influence which script is registered, its scope, or the scripts it loads.
+- Assess whether the worker's cache and fetch handling can expose or substitute sensitive responses.
+- Determine whether a worker keeps running after logout or after a vulnerability is fixed.
+
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/18-Service_Workers
+
+---
+
+#### WSTG-v42-CLNT-19
+
+**WSTG:** `WSTG-CLNT-19` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
+
+**Test:** DNS Rebinding
+
+**Objectives:**
+
+- Identify services in scope that are reachable only from the local machine or an internal network and are used from a browser.
+- Determine whether those services accept requests with an unexpected `Host` header and without authentication.
+- Determine whether server-side URL fetching can be redirected to internal addresses by changing DNS answers between validation and use.
+
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/19-DNS_Rebinding
+
+---
+
+#### WSTG-v42-CLNT-20
+
+**WSTG:** `WSTG-CLNT-20` · **Default scope:** library · **ASVS:** V1 (encoding), V3 (web frontend)
+
+**Test:** Server-Sent Events
+
+**Objectives:**
+
+- Identify the use of Server-Sent Events and how each stream is authenticated.
+- Determine whether a stream can be read from another origin or by another user.
+- Verify that authorization is enforced when the stream is opened, for every event it sends, and after the user's access changes.
+- Assess whether user-controlled data can inject fields or events into the stream, or script into the page that consumes it.
+
+**Reference:** https://wstg.owasp.org/latest/15-Client-side/20-Server-Sent_Events
 
 ---
 

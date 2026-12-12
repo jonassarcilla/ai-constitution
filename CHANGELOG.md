@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.1] - 2026-12-12
+
+### Added
+- `sync:masvs-mdc` / `sync:mastg-mdc` — full **MASVS v2** eight groups + **MASTG** `MASTG-TEST-*` chapters (official index numbering: M02 crypto, M04 network, M05 platform, M06 code, M07 resilience)
+- [`core/scripts/OWASP-PIN-UPGRADE.md`](core/scripts/OWASP-PIN-UPGRADE.md) — ASVS/WSTG **edition** bump runbook (not this patch)
+
+### Changed
+- Regenerated **WSTG v4.2** chapters from the current checklist (`WSTG-INJT`, `WSTG-WASM`); `W07-input-validation.mdc` is an alias to `W07-injection.mdc`
+- Regenerated **ASVS v5.0.0** chapters at the current pin (no ID prefix change)
+- MASVS/MASTG leftover filenames (`M04-platform-interaction.mdc`, `T04-platform-testing.mdc`, …) are **alias stubs**
+- `compliance/README.mdc` SOA/taxonomy wording is host-neutral (host SOA + audit-taxonomy, ScreamForm as example)
+
+### Notes
+- `[0.2.4]` “internal: WCAG / ISO/IEC 40500” is **superseded** by the **0.4.0** stack (`WCAG-2.2-*` · EN 301 549 v4.1.1 · EUAA; ISO/IEC 40500 dropped).
+
 ## [0.4.0] - 2026-12-12
 
 ### Breaking
@@ -33,7 +48,7 @@
 ### Added
 - `core/02-standards/compliance/iso/42001-aims.mdc` — ISO/IEC 42001 AIMS agent/codebase controls (`COMPLIANCE-ISO-42001-001`, `ISO-42001-A.*`, `ISO-42001-L1`)
 - `AW-COMPLIANCE-AIMS` row in `applies-when.mdc`; Cursor `iso-42001.mdc` pointer
-- External compliance audit: ISO 27001 + SOC 2 + ISO 42001; internal: WCAG / ISO/IEC 40500
+- External compliance audit: ISO 27001 + SOC 2 + ISO 42001; internal: WCAG / ISO/IEC 40500 *(superseded by **0.4.0**: WCAG 2.2 · EN 301 549 v4.1.1 · EUAA; ISO/IEC 40500 removed)*
 
 ## [0.2.3] - 2026-08-03
 

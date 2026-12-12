@@ -1,0 +1,293 @@
+---
+id: MASTG-T05-001
+priority: P2
+reference: "OWASP MASTG | MASVS-PLATFORM"
+description: "Trigger when testing platform IPC, WebView, and UI leakage (dormant until RN/mobile exists)"
+globs: ["packages/react/native/**","apps/mobile/**"]
+alwaysApply: false
+---
+
+# MASTG-T05-001: MASVS-PLATFORM testing
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-mastg/T05-platform-testing.mdc`. **MASVS:** [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc). **Index:** [README.mdc](./README.mdc).
+
+**Status:** Indexed from [OWASP MASTG tests](https://mas.owasp.org/MASTG/tests/). Globs stay dormant until `packages/react/native/` or `apps/mobile/` exist.
+
+---
+
+## Test index
+
+| ID | Platform | Upstream |
+|----|----------|----------|
+| [MASTG-TEST-0007](#mastg-test-0007) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0007.md) |
+| [MASTG-TEST-0008](#mastg-test-0008) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0008.md) |
+| [MASTG-TEST-0010](#mastg-test-0010) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0010.md) |
+| [MASTG-TEST-0024](#mastg-test-0024) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0024.md) |
+| [MASTG-TEST-0028](#mastg-test-0028) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0028.md) |
+| [MASTG-TEST-0029](#mastg-test-0029) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0029.md) |
+| [MASTG-TEST-0030](#mastg-test-0030) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0030.md) |
+| [MASTG-TEST-0031](#mastg-test-0031) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0031.md) |
+| [MASTG-TEST-0032](#mastg-test-0032) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0032.md) |
+| [MASTG-TEST-0033](#mastg-test-0033) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0033.md) |
+| [MASTG-TEST-0035](#mastg-test-0035) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0035.md) |
+| [MASTG-TEST-0037](#mastg-test-0037) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0037.md) |
+| [MASTG-TEST-0056](#mastg-test-0056) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0056.md) |
+| [MASTG-TEST-0057](#mastg-test-0057) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0057.md) |
+| [MASTG-TEST-0059](#mastg-test-0059) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0059.md) |
+| [MASTG-TEST-0069](#mastg-test-0069) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0069.md) |
+| [MASTG-TEST-0070](#mastg-test-0070) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0070.md) |
+| [MASTG-TEST-0071](#mastg-test-0071) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0071.md) |
+| [MASTG-TEST-0072](#mastg-test-0072) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0072.md) |
+| [MASTG-TEST-0073](#mastg-test-0073) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0073.md) |
+| [MASTG-TEST-0075](#mastg-test-0075) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0075.md) |
+| [MASTG-TEST-0076](#mastg-test-0076) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0076.md) |
+| [MASTG-TEST-0077](#mastg-test-0077) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0077.md) |
+| [MASTG-TEST-0078](#mastg-test-0078) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0078.md) |
+
+---
+
+## 2. Test scenarios
+
+#### MASTG-TEST-0007
+
+**MASTG:** MASVS-PLATFORM · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-PLATFORM/MASTG-TEST-0007.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0007.md)
+
+---
+
+#### MASTG-TEST-0008
+
+**MASTG:** MASVS-PLATFORM · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-PLATFORM/MASTG-TEST-0008.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0008.md)
+
+---
+
+#### MASTG-TEST-0010
+
+**MASTG:** MASVS-PLATFORM · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-PLATFORM/MASTG-TEST-0010.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0010.md)
+
+---
+
+#### MASTG-TEST-0024
+
+**MASTG:** MASVS-PLATFORM · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-PLATFORM/MASTG-TEST-0024.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0024.md)
+
+---
+
+#### MASTG-TEST-0028
+
+**MASTG:** MASVS-PLATFORM · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-PLATFORM/MASTG-TEST-0028.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0028.md)
+
+---
+
+#### MASTG-TEST-0029
+
+**MASTG:** MASVS-PLATFORM · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-PLATFORM/MASTG-TEST-0029.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0029.md)
+
+---
+
+#### MASTG-TEST-0030
+
+**MASTG:** MASVS-PLATFORM · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-PLATFORM/MASTG-TEST-0030.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0030.md)
+
+---
+
+#### MASTG-TEST-0031
+
+**MASTG:** MASVS-PLATFORM · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-PLATFORM/MASTG-TEST-0031.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0031.md)
+
+---
+
+#### MASTG-TEST-0032
+
+**MASTG:** MASVS-PLATFORM · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-PLATFORM/MASTG-TEST-0032.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0032.md)
+
+---
+
+#### MASTG-TEST-0033
+
+**MASTG:** MASVS-PLATFORM · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-PLATFORM/MASTG-TEST-0033.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0033.md)
+
+---
+
+#### MASTG-TEST-0035
+
+**MASTG:** MASVS-PLATFORM · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-PLATFORM/MASTG-TEST-0035.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0035.md)
+
+---
+
+#### MASTG-TEST-0037
+
+**MASTG:** MASVS-PLATFORM · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-PLATFORM/MASTG-TEST-0037.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-PLATFORM/MASTG-TEST-0037.md)
+
+---
+
+#### MASTG-TEST-0056
+
+**MASTG:** MASVS-PLATFORM · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-PLATFORM/MASTG-TEST-0056.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0056.md)
+
+---
+
+#### MASTG-TEST-0057
+
+**MASTG:** MASVS-PLATFORM · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-PLATFORM/MASTG-TEST-0057.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0057.md)
+
+---
+
+#### MASTG-TEST-0059
+
+**MASTG:** MASVS-PLATFORM · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-PLATFORM/MASTG-TEST-0059.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0059.md)
+
+---
+
+#### MASTG-TEST-0069
+
+**MASTG:** MASVS-PLATFORM · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-PLATFORM/MASTG-TEST-0069.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0069.md)
+
+---
+
+#### MASTG-TEST-0070
+
+**MASTG:** MASVS-PLATFORM · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-PLATFORM/MASTG-TEST-0070.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0070.md)
+
+---
+
+#### MASTG-TEST-0071
+
+**MASTG:** MASVS-PLATFORM · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-PLATFORM/MASTG-TEST-0071.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0071.md)
+
+---
+
+#### MASTG-TEST-0072
+
+**MASTG:** MASVS-PLATFORM · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-PLATFORM/MASTG-TEST-0072.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0072.md)
+
+---
+
+#### MASTG-TEST-0073
+
+**MASTG:** MASVS-PLATFORM · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-PLATFORM/MASTG-TEST-0073.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0073.md)
+
+---
+
+#### MASTG-TEST-0075
+
+**MASTG:** MASVS-PLATFORM · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-PLATFORM/MASTG-TEST-0075.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0075.md)
+
+---
+
+#### MASTG-TEST-0076
+
+**MASTG:** MASVS-PLATFORM · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-PLATFORM/MASTG-TEST-0076.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0076.md)
+
+---
+
+#### MASTG-TEST-0077
+
+**MASTG:** MASVS-PLATFORM · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-PLATFORM/MASTG-TEST-0077.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0077.md)
+
+---
+
+#### MASTG-TEST-0078
+
+**MASTG:** MASVS-PLATFORM · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M05-platform-interaction.mdc](../owasp-masvs/M05-platform-interaction.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-PLATFORM/MASTG-TEST-0078.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-PLATFORM/MASTG-TEST-0078.md)
+
+---
+
+## 3. Related
+
+- [MASTG index](./README.mdc) · [MASVS MASVS-PLATFORM](../owasp-masvs/M05-platform-interaction.mdc)

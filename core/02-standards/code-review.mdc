@@ -199,7 +199,7 @@ For **N1–N7** and **T1–T9**, use the subsection title from ch. 17 as the fin
 | Stack | Also load |
 |-------|-----------|
 | **the host project (default here)** | `typescript.mdc`, `biome.mdc`, `reactjs.mdc`, `a11y.mdc` (UI), `bundle-size.mdc` (exports/build), `sustainability.mdc` (green coding / `@sustainability`), `owasp-asvs.mdc` (auth/secrets/API), `deployment-surface.mdc` (web vs native) |
-| **Web security testing** | `WSTG-INDEX` or chapter (e.g. `WSTG-W07-INPV-001`, `WSTG-W11-CLNT-001`) |
+| **Web security testing** | `WSTG-INDEX` or chapter (e.g. `WSTG-W07-INJT-001`, `WSTG-W11-CLNT-001`) |
 | **React Native** (when package exists) | `REACT-NATIVE-PKG-001`, `MASVS-INDEX` (library chapters M01/M04/M08) |
 | **Form / builder perf** | `reactjs/granular-rendering.mdc` (`REACT-GR-*`) when diff touches `usethe host project`, `ScreamField`, `apps/*` chrome, or `editor/*` |
 | **Other languages** | Project linter config + idiomatic conventions; ignore Java-only smells (J1–J3) |

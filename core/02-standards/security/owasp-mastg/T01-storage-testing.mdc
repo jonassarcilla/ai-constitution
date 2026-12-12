@@ -1,25 +1,38 @@
 ---
 id: MASTG-T01-001
 priority: P2
-reference: "OWASP MASTG | Storage testing"
+reference: "OWASP MASTG | MASVS-STORAGE"
 description: "Trigger when testing React Native storage security (dormant until packages/react/native exists)"
-globs: ["packages/react/native/**", "apps/mobile/**"]
+globs: ["packages/react/native/**","apps/mobile/**"]
 alwaysApply: false
 ---
 
-# MASTG-T01-001: Storage testing
+# MASTG-T01-001: MASVS-STORAGE testing
 
-**Canonical path:** `docs/defaults/core/02-standards/security/owasp-mastg/T01-storage-testing.mdc`. **MASVS:** [M01-storage.mdc](../owasp-masvs/M01-storage.mdc). **Status:** Dormant stub — expand when RN package ships.
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-mastg/T01-storage-testing.mdc`. **MASVS:** [M01-storage.mdc](../owasp-masvs/M01-storage.mdc). **Index:** [README.mdc](./README.mdc).
+
+**Status:** Indexed from [OWASP MASTG tests](https://mas.owasp.org/MASTG/tests/). Globs stay dormant until `packages/react/native/` or `apps/mobile/` exist.
 
 ---
 
 ## Test index
 
-| ID | Summary |
-|----|---------|
-| [MASTG-TEST-0001](#mastg-test-0001) | Verify no secrets in AsyncStorage from library |
-| [MASTG-TEST-0002](#mastg-test-0002) | Verify form drafts not persisted by default |
-| [MASTG-TEST-0003](#mastg-test-0003) | Host Keychain/Keystore for sensitive persistence |
+| ID | Platform | Upstream |
+|----|----------|----------|
+| [MASTG-TEST-0001](#mastg-test-0001) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0001.md) |
+| [MASTG-TEST-0003](#mastg-test-0003) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0003.md) |
+| [MASTG-TEST-0004](#mastg-test-0004) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0004.md) |
+| [MASTG-TEST-0005](#mastg-test-0005) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0005.md) |
+| [MASTG-TEST-0006](#mastg-test-0006) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0006.md) |
+| [MASTG-TEST-0009](#mastg-test-0009) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0009.md) |
+| [MASTG-TEST-0011](#mastg-test-0011) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0011.md) |
+| [MASTG-TEST-0012](#mastg-test-0012) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0012.md) |
+| [MASTG-TEST-0052](#mastg-test-0052) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-STORAGE/MASTG-TEST-0052.md) |
+| [MASTG-TEST-0053](#mastg-test-0053) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-STORAGE/MASTG-TEST-0053.md) |
+| [MASTG-TEST-0054](#mastg-test-0054) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-STORAGE/MASTG-TEST-0054.md) |
+| [MASTG-TEST-0055](#mastg-test-0055) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-STORAGE/MASTG-TEST-0055.md) |
+| [MASTG-TEST-0058](#mastg-test-0058) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-STORAGE/MASTG-TEST-0058.md) |
+| [MASTG-TEST-0060](#mastg-test-0060) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-STORAGE/MASTG-TEST-0060.md) |
 
 ---
 
@@ -27,30 +40,144 @@ alwaysApply: false
 
 #### MASTG-TEST-0001
 
-**MASTG:** Storage · **Platform:** Android / iOS · **Default scope:** library
+**MASTG:** MASVS-STORAGE · **Platform:** android · **Default scope:** library
 
-Inspect app data directories after using form widgets — library code must not write tokens or passwords to unencrypted storage.
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
 
-**Refs:** [MASVS-STORAGE-1](../owasp-masvs/M01-storage.mdc)
-
----
-
-#### MASTG-TEST-0002
-
-**MASTG:** Storage · **Default scope:** library
-
-Submit a form with sensitive values, background the app, restart — field values must not reappear from library-managed persistence.
+**Upstream:** [tests/android/MASVS-STORAGE/MASTG-TEST-0001.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0001.md)
 
 ---
 
 #### MASTG-TEST-0003
 
-**MASTG:** Storage · **Default scope:** host-app
+**MASTG:** MASVS-STORAGE · **Platform:** android · **Default scope:** library
 
-When host enables save-draft, verify data uses Keychain (iOS) or EncryptedSharedPreferences/Keystore (Android).
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-STORAGE/MASTG-TEST-0003.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0003.md)
+
+---
+
+#### MASTG-TEST-0004
+
+**MASTG:** MASVS-STORAGE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-STORAGE/MASTG-TEST-0004.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0004.md)
+
+---
+
+#### MASTG-TEST-0005
+
+**MASTG:** MASVS-STORAGE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-STORAGE/MASTG-TEST-0005.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0005.md)
+
+---
+
+#### MASTG-TEST-0006
+
+**MASTG:** MASVS-STORAGE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-STORAGE/MASTG-TEST-0006.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0006.md)
+
+---
+
+#### MASTG-TEST-0009
+
+**MASTG:** MASVS-STORAGE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-STORAGE/MASTG-TEST-0009.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0009.md)
+
+---
+
+#### MASTG-TEST-0011
+
+**MASTG:** MASVS-STORAGE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-STORAGE/MASTG-TEST-0011.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0011.md)
+
+---
+
+#### MASTG-TEST-0012
+
+**MASTG:** MASVS-STORAGE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-STORAGE/MASTG-TEST-0012.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-STORAGE/MASTG-TEST-0012.md)
+
+---
+
+#### MASTG-TEST-0052
+
+**MASTG:** MASVS-STORAGE · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-STORAGE/MASTG-TEST-0052.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-STORAGE/MASTG-TEST-0052.md)
+
+---
+
+#### MASTG-TEST-0053
+
+**MASTG:** MASVS-STORAGE · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-STORAGE/MASTG-TEST-0053.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-STORAGE/MASTG-TEST-0053.md)
+
+---
+
+#### MASTG-TEST-0054
+
+**MASTG:** MASVS-STORAGE · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-STORAGE/MASTG-TEST-0054.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-STORAGE/MASTG-TEST-0054.md)
+
+---
+
+#### MASTG-TEST-0055
+
+**MASTG:** MASVS-STORAGE · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-STORAGE/MASTG-TEST-0055.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-STORAGE/MASTG-TEST-0055.md)
+
+---
+
+#### MASTG-TEST-0058
+
+**MASTG:** MASVS-STORAGE · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-STORAGE/MASTG-TEST-0058.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-STORAGE/MASTG-TEST-0058.md)
+
+---
+
+#### MASTG-TEST-0060
+
+**MASTG:** MASVS-STORAGE · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M01-storage.mdc](../owasp-masvs/M01-storage.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-STORAGE/MASTG-TEST-0060.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-STORAGE/MASTG-TEST-0060.md)
 
 ---
 
 ## 3. Related
 
-- [MASTG index](./README.mdc) · [OWASP MASTG data storage tests](https://mas.owasp.org/MASTG/tests/)
+- [MASTG index](./README.mdc) · [MASVS MASVS-STORAGE](../owasp-masvs/M01-storage.mdc)

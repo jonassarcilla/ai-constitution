@@ -1,0 +1,183 @@
+---
+id: MASTG-T06-001
+priority: P2
+reference: "OWASP MASTG | MASVS-CODE"
+description: "Trigger when testing mobile code quality and input handling"
+globs: ["packages/react/native/**","apps/mobile/**"]
+alwaysApply: false
+---
+
+# MASTG-T06-001: MASVS-CODE testing
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-mastg/T06-code-quality-testing.mdc`. **MASVS:** [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc). **Index:** [README.mdc](./README.mdc).
+
+**Status:** Indexed from [OWASP MASTG tests](https://mas.owasp.org/MASTG/tests/). Globs stay dormant until `packages/react/native/` or `apps/mobile/` exist.
+
+---
+
+## Test index
+
+| ID | Platform | Upstream |
+|----|----------|----------|
+| [MASTG-TEST-0002](#mastg-test-0002) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0002.md) |
+| [MASTG-TEST-0025](#mastg-test-0025) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0025.md) |
+| [MASTG-TEST-0026](#mastg-test-0026) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0026.md) |
+| [MASTG-TEST-0027](#mastg-test-0027) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0027.md) |
+| [MASTG-TEST-0034](#mastg-test-0034) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0034.md) |
+| [MASTG-TEST-0036](#mastg-test-0036) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0036.md) |
+| [MASTG-TEST-0042](#mastg-test-0042) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0042.md) |
+| [MASTG-TEST-0043](#mastg-test-0043) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0043.md) |
+| [MASTG-TEST-0044](#mastg-test-0044) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0044.md) |
+| [MASTG-TEST-0079](#mastg-test-0079) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CODE/MASTG-TEST-0079.md) |
+| [MASTG-TEST-0080](#mastg-test-0080) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CODE/MASTG-TEST-0080.md) |
+| [MASTG-TEST-0085](#mastg-test-0085) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CODE/MASTG-TEST-0085.md) |
+| [MASTG-TEST-0086](#mastg-test-0086) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CODE/MASTG-TEST-0086.md) |
+| [MASTG-TEST-0087](#mastg-test-0087) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CODE/MASTG-TEST-0087.md) |
+
+---
+
+## 2. Test scenarios
+
+#### MASTG-TEST-0002
+
+**MASTG:** MASVS-CODE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-CODE/MASTG-TEST-0002.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0002.md)
+
+---
+
+#### MASTG-TEST-0025
+
+**MASTG:** MASVS-CODE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-CODE/MASTG-TEST-0025.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0025.md)
+
+---
+
+#### MASTG-TEST-0026
+
+**MASTG:** MASVS-CODE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-CODE/MASTG-TEST-0026.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0026.md)
+
+---
+
+#### MASTG-TEST-0027
+
+**MASTG:** MASVS-CODE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-CODE/MASTG-TEST-0027.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0027.md)
+
+---
+
+#### MASTG-TEST-0034
+
+**MASTG:** MASVS-CODE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-CODE/MASTG-TEST-0034.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0034.md)
+
+---
+
+#### MASTG-TEST-0036
+
+**MASTG:** MASVS-CODE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-CODE/MASTG-TEST-0036.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0036.md)
+
+---
+
+#### MASTG-TEST-0042
+
+**MASTG:** MASVS-CODE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-CODE/MASTG-TEST-0042.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0042.md)
+
+---
+
+#### MASTG-TEST-0043
+
+**MASTG:** MASVS-CODE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-CODE/MASTG-TEST-0043.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0043.md)
+
+---
+
+#### MASTG-TEST-0044
+
+**MASTG:** MASVS-CODE · **Platform:** android · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-CODE/MASTG-TEST-0044.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CODE/MASTG-TEST-0044.md)
+
+---
+
+#### MASTG-TEST-0079
+
+**MASTG:** MASVS-CODE · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-CODE/MASTG-TEST-0079.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CODE/MASTG-TEST-0079.md)
+
+---
+
+#### MASTG-TEST-0080
+
+**MASTG:** MASVS-CODE · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-CODE/MASTG-TEST-0080.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CODE/MASTG-TEST-0080.md)
+
+---
+
+#### MASTG-TEST-0085
+
+**MASTG:** MASVS-CODE · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-CODE/MASTG-TEST-0085.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CODE/MASTG-TEST-0085.md)
+
+---
+
+#### MASTG-TEST-0086
+
+**MASTG:** MASVS-CODE · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-CODE/MASTG-TEST-0086.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CODE/MASTG-TEST-0086.md)
+
+---
+
+#### MASTG-TEST-0087
+
+**MASTG:** MASVS-CODE · **Platform:** ios · **Default scope:** library
+
+Map this procedure to [M06-code-quality.mdc](../owasp-masvs/M06-code-quality.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-CODE/MASTG-TEST-0087.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CODE/MASTG-TEST-0087.md)
+
+---
+
+## 3. Related
+
+- [MASTG index](./README.mdc) · [MASVS MASVS-CODE](../owasp-masvs/M06-code-quality.mdc)

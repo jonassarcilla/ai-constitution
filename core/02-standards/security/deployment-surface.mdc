@@ -54,8 +54,8 @@ Shared controls (input validation, sensitive fields) cite **ASVS V2** from `@scr
 
 ```text
 Review Toggle in mobile Safari — pin @docs/defaults/core/02-standards/security/owasp-asvs/V03-web-frontend-security.mdc (v5.0.0-V3.2.2), NOT MASVS.
-Map form fuzz test — @docs/defaults/core/02-standards/security/owasp-wstg/W07-input-validation.mdc (WSTG-v42-INPV-01).
-React Native TextInput (when package exists) — @docs/03-packages/react-native.mdc + @docs/defaults/core/02-standards/security/owasp-masvs/M04-platform-interaction.mdc.
+Map form fuzz test — @docs/defaults/core/02-standards/security/owasp-wstg/W07-injection.mdc (WSTG-v42-INJT-01).
+React Native TextInput (when package exists) — @docs/03-packages/react-native.mdc + @docs/defaults/core/02-standards/security/owasp-masvs/M05-platform-interaction.mdc.
 ```
 
 ---
@@ -64,4 +64,4 @@ React Native TextInput (when package exists) — @docs/03-packages/react-native.
 
 - [Security standards hub](./README.mdc)
 - [ASVS index](./owasp-asvs/README.mdc) · [WSTG index](./owasp-wstg/README.mdc)
-- [MASVS index](./owasp-masvs/README.mdc) (dormant) · [MASTG index](./owasp-mastg/README.mdc) (dormant)
+- [MASVS index](./owasp-masvs/README.mdc) (indexed; globs dormant) · [MASTG index](./owasp-mastg/README.mdc) (indexed; globs dormant)

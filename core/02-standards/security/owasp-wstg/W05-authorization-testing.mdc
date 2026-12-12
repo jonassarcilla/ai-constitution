@@ -1,13 +1,13 @@
 ---
 id: WSTG-W05-ATHZ-001
 priority: P2
-reference: "OWASP WSTG v4.2 | WSTG-ATHZ Authorization Testing"
+reference: "OWASP WSTG v4.2 | WSTG-ATHZ Authorization"
 description: "Trigger when testing access control, IDOR, and privilege escalation"
 globs: ["apps/**/src/**"]
 alwaysApply: false
 ---
 
-# WSTG-W05-ATHZ-001: Authorization Testing
+# WSTG-W05-ATHZ-001: Authorization
 
 **Canonical path:** `docs/defaults/core/02-standards/security/owasp-wstg/W05-authorization-testing.mdc`. **Index:** [README.mdc](./README.mdc). Test IDs use `WSTG-v42-{CATEGORY}-{NN}` per [OWASP WSTG referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
 
@@ -15,7 +15,7 @@ alwaysApply: false
 
 ## 1. Context and scope
 
-Applies to **WSTG WSTG-ATHZ** (Authorization Testing) when mapping pen-test or automated security checks to the upstream standard.
+Applies to **WSTG WSTG-ATHZ** (Authorization) when mapping pen-test or automated security checks to the upstream standard.
 
 **Default priority:** P2. **Default scope:** `host-app` — pin [deployment-surface.mdc](../deployment-surface.mdc) when unsure (mobile browser uses WSTG, not MASVS).
 
@@ -23,15 +23,15 @@ Applies to **WSTG WSTG-ATHZ** (Authorization Testing) when mapping pen-test or a
 
 ## Requirement index
 
-Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W05-authorization-testing.mdc` + `WSTG-v42-INPV-01`, or the file-level YAML `id`.
+Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W05-authorization-testing.mdc` + `WSTG-v42-ATHZ-01`, or the file-level YAML `id`.
 
 | ID | Default scope | Summary |
 |----|------------------|---------|
-| [WSTG-v42-ATHZ-01](#wstg-v42-athz-01) | host-app | Testing Directory Traversal File Include |
-| [WSTG-v42-ATHZ-02](#wstg-v42-athz-02) | host-app | Testing for Bypassing Authorization Schema |
-| [WSTG-v42-ATHZ-03](#wstg-v42-athz-03) | host-app | Testing for Privilege Escalation |
-| [WSTG-v42-ATHZ-04](#wstg-v42-athz-04) | host-app | Testing for Insecure Direct Object References |
-| [WSTG-v42-ATHZ-05](#wstg-v42-athz-05) | host-app | Testing for OAuth Weaknesses |
+| [WSTG-v42-ATHZ-01](#wstg-v42-athz-01) | host-app | Directory Traversal and File Include |
+| [WSTG-v42-ATHZ-02](#wstg-v42-athz-02) | host-app | Bypassing Authorization Schema |
+| [WSTG-v42-ATHZ-03](#wstg-v42-athz-03) | host-app | Privilege Escalation |
+| [WSTG-v42-ATHZ-04](#wstg-v42-athz-04) | host-app | Insecure Direct Object References |
+| [WSTG-v42-ATHZ-05](#wstg-v42-athz-05) | host-app | OAuth Weaknesses |
 
 ---
 ## 2. Test scenarios
@@ -40,14 +40,14 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W05-autho
 
 **WSTG:** `WSTG-ATHZ-01` · **Default scope:** host-app · **ASVS:** V8 (authorization)
 
-**Test:** Testing Directory Traversal File Include
+**Test:** Directory Traversal and File Include
 
 **Objectives:**
 
 - Identify injection points that pertain to path traversal.
 - Assess bypassing techniques and identify the extent of path traversal.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/01-Testing_Directory_Traversal_File_Include
+**Reference:** https://wstg.owasp.org/latest/09-Authorization/01-Directory_Traversal_File_Include
 
 ---
 
@@ -55,13 +55,13 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W05-autho
 
 **WSTG:** `WSTG-ATHZ-02` · **Default scope:** host-app · **ASVS:** V8 (authorization)
 
-**Test:** Testing for Bypassing Authorization Schema
+**Test:** Bypassing Authorization Schema
 
 **Objectives:**
 
 Assess if unauthenticated, horizontal, or vertical access is possible.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/02-Testing_for_Bypassing_Authorization_Schema
+**Reference:** https://wstg.owasp.org/latest/09-Authorization/02-Bypassing_Authorization_Schema
 
 ---
 
@@ -69,14 +69,14 @@ Assess if unauthenticated, horizontal, or vertical access is possible.
 
 **WSTG:** `WSTG-ATHZ-03` · **Default scope:** host-app · **ASVS:** V8 (authorization)
 
-**Test:** Testing for Privilege Escalation
+**Test:** Privilege Escalation
 
 **Objectives:**
 
 - Identify injection points related to privilege manipulation.
 - Fuzz or otherwise attempt to bypass security measures.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/03-Testing_for_Privilege_Escalation
+**Reference:** https://wstg.owasp.org/latest/09-Authorization/03-Privilege_Escalation
 
 ---
 
@@ -84,14 +84,14 @@ Assess if unauthenticated, horizontal, or vertical access is possible.
 
 **WSTG:** `WSTG-ATHZ-04` · **Default scope:** host-app · **ASVS:** V8 (authorization)
 
-**Test:** Testing for Insecure Direct Object References
+**Test:** Insecure Direct Object References
 
 **Objectives:**
 
 - Identify points where object references may occur.
 - Assess the access control measures and if they're vulnerable to IDOR.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/04-Testing_for_Insecure_Direct_Object_References
+**Reference:** https://wstg.owasp.org/latest/09-Authorization/04-Insecure_Direct_Object_References
 
 ---
 
@@ -99,13 +99,13 @@ Assess if unauthenticated, horizontal, or vertical access is possible.
 
 **WSTG:** `WSTG-ATHZ-05` · **Default scope:** host-app · **ASVS:** V8 (authorization)
 
-**Test:** Testing for OAuth Weaknesses
+**Test:** OAuth Weaknesses
 
 **Objectives:**
 
 Determine if OAuth2 implementation is vulnerable or using a deprecated or custom implementation.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/05-Testing_for_OAuth_Weaknesses
+**Reference:** https://wstg.owasp.org/latest/09-Authorization/05-OAuth_Weaknesses
 
 ---
 

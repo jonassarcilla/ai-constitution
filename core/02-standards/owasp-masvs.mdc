@@ -13,18 +13,21 @@ This file is a **router stub**. MASVS content lives under [`security/owasp-masvs
 
 **Start here:** [`security/owasp-masvs/README.mdc`](./security/owasp-masvs/README.mdc) (`MASVS-INDEX`).
 
-**Status:** **Dormant** until `packages/react/native/` or `apps/mobile/` contain files.
+**Status:** Full MASVS v2 **index** (all eight groups). Product enforcement stays **library subset vs host SOA**.
 
 **Never pin on web-only packages** — see [`deployment-surface.mdc`](./security/deployment-surface.mdc).
+
+**Regenerate:** `node scripts/sync-masvs-mdc.mjs` (or `bun run sync:masvs-mdc`).
 
 ## Chapters
 
 | ID | File |
 |----|------|
 | `MASVS-M01-001` | [`M01-storage.mdc`](./security/owasp-masvs/M01-storage.mdc) |
+| `MASVS-M02-001` | [`M02-crypto.mdc`](./security/owasp-masvs/M02-crypto.mdc) |
 | `MASVS-M03-001` | [`M03-auth.mdc`](./security/owasp-masvs/M03-auth.mdc) |
-| `MASVS-M04-001` | [`M04-platform-interaction.mdc`](./security/owasp-masvs/M04-platform-interaction.mdc) |
-| `MASVS-M05-001` | [`M05-network.mdc`](./security/owasp-masvs/M05-network.mdc) |
-| `MASVS-M06-001` | [`M06-resilience.mdc`](./security/owasp-masvs/M06-resilience.mdc) |
-| `MASVS-M07-001` | [`M07-code-quality.mdc`](./security/owasp-masvs/M07-code-quality.mdc) |
+| `MASVS-M04-001` | [`M04-network.mdc`](./security/owasp-masvs/M04-network.mdc) |
+| `MASVS-M05-001` | [`M05-platform-interaction.mdc`](./security/owasp-masvs/M05-platform-interaction.mdc) |
+| `MASVS-M06-001` | [`M06-code-quality.mdc`](./security/owasp-masvs/M06-code-quality.mdc) |
+| `MASVS-M07-001` | [`M07-resilience.mdc`](./security/owasp-masvs/M07-resilience.mdc) |
 | `MASVS-M08-001` | [`M08-privacy.mdc`](./security/owasp-masvs/M08-privacy.mdc) |

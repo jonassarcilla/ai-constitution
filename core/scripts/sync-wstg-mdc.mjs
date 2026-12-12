@@ -100,6 +100,31 @@ const CHAPTER_META = {
 		screamformScope: 'library',
 		asvsChapters: 'V2 (validation and business logic)',
 	},
+	'WSTG-INJT': {
+		num: '07',
+		slug: 'injection',
+		yamlId: 'WSTG-W07-INJT-001',
+		priority: 'P1',
+		globs: [
+			'packages/core/src/**',
+			'packages/react/*/src/**',
+			'apps/**/src/**',
+		],
+		description:
+			'Trigger when testing injection (XSS, SQLi, command, SSTI, SSRF) and related input attacks',
+		screamformScope: 'library',
+		asvsChapters: 'V1 (encoding), V2 (validation)',
+	},
+	'WSTG-WASM': {
+		num: '13',
+		slug: 'webassembly-testing',
+		yamlId: 'WSTG-W13-WASM-001',
+		priority: 'P3',
+		globs: ['apps/**/src/**', 'packages/**/**/*.wasm'],
+		description: 'Trigger when testing WebAssembly modules in host apps',
+		screamformScope: 'host-app',
+		asvsChapters: 'V15 (architecture)',
+	},
 	'WSTG-ERRH': {
 		num: '08',
 		slug: 'error-handling',
@@ -154,7 +179,7 @@ const CHAPTER_META = {
 };
 
 function citeId(testId) {
-	// WSTG-INPV-01 -> WSTG-v42-INPV-01
+	// WSTG-INJT-01 -> WSTG-v42-INJT-01
 	const match = /^WSTG-([A-Z0-9]+)-(\d+)$/.exec(testId);
 	if (!match) {
 		return testId;
@@ -249,7 +274,7 @@ Applies to **WSTG ${categoryId}** (${categoryName}) when mapping pen-test or aut
 
 ## Requirement index
 
-Cite in prompts: \`@${canonical}\` + \`WSTG-v42-INPV-01\`, or the file-level YAML \`id\`.
+Cite in prompts: \`@${canonical}\` + \`${citeId(tests[0]?.id || 'WSTG-INFO-01')}\`, or the file-level YAML \`id\`.
 
 | ID | Default scope | Summary |
 |----|------------------|---------|
@@ -288,7 +313,7 @@ alwaysApply: false
 
 **Source:** [OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/) v${WSTG_VERSION}. **Regenerate:** \`node scripts/sync-wstg-mdc.mjs\` (or \`bun run sync:wstg-mdc\`).
 
-**Test IDs:** \`WSTG-v42-{CATEGORY}-{NN}\` (e.g. \`WSTG-v42-INPV-01\`) — see [referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
+**Test IDs:** \`WSTG-v42-{CATEGORY}-{NN}\` (e.g. \`WSTG-v42-INJT-01\`) — see [referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
 
 **Layering:** WSTG describes *how to test*; pair with [ASVS](./owasp-asvs/README.mdc) for *what must be verified*. Mobile browser = WSTG + ASVS, not MASVS — see [deployment-surface.mdc](../deployment-surface.mdc).
 
@@ -301,7 +326,7 @@ ${rows}
 ## Composer usage
 
 \`\`\`text
-Map form injection test to @docs/defaults/core/02-standards/security/owasp-wstg/W07-input-validation.mdc (WSTG-v42-INPV-01).
+Map form injection test to @docs/defaults/core/02-standards/security/owasp-wstg/W07-injection.mdc (WSTG-v42-INJT-01).
 Map DOM XSS test to @docs/defaults/core/02-standards/security/owasp-wstg/W11-client-side-testing.mdc (WSTG-v42-CLNT-01).
 \`\`\`
 `;
@@ -329,7 +354,7 @@ This file is a **router stub**. WSTG content lives under [\`security/owasp-wstg/
 
 **Start here:** [\`security/owasp-wstg/README.mdc\`](./security/owasp-wstg/README.mdc) (\`WSTG-INDEX\`).
 
-**Test IDs:** \`WSTG-v42-{CATEGORY}-{NN}\` (e.g. \`WSTG-v42-INPV-01\`).
+**Test IDs:** \`WSTG-v42-{CATEGORY}-{NN}\` (e.g. \`WSTG-v42-INJT-01\`).
 
 **Regenerate chapters:** \`node scripts/sync-wstg-mdc.mjs\` (or \`bun run sync:wstg-mdc\`).
 

@@ -9,18 +9,24 @@ alwaysApply: false
 
 # MASTG-INDEX: OWASP Mobile Application Security Testing Guide
 
-**Source:** [OWASP MASTG](https://mas.owasp.org/MASTG/). **Status:** **Dormant** — expand when `packages/react/native/` ships.
+**Source:** [OWASP MASTG](https://mas.owasp.org/MASTG/). **Regenerate:** `node scripts/sync-mastg-mdc.mjs` (or `bun run sync:mastg-mdc`).
 
-**Pairs with:** [MASVS](../owasp-masvs/README.mdc) (what to verify) · [MASTG tests on mas.owasp.org](https://mas.owasp.org/MASTG/tests/)
+**Pairs with:** [MASVS](../owasp-masvs/README.mdc) (what to verify) · [MASTG tests](https://mas.owasp.org/MASTG/tests/)
 
-## Chapter index (stubs)
+**Test IDs:** `MASTG-TEST-*` (and `MASTG-TEST-BETA-*` when present).
 
-| ID | Topic | MASVS chapter | File |
-|----|-------|---------------|------|
-| `MASTG-T01-001` | Storage testing | M01 | [`T01-storage-testing.mdc`](./T01-storage-testing.mdc) |
-| `MASTG-T04-001` | Platform interaction | M04 | [`T04-platform-testing.mdc`](./T04-platform-testing.mdc) |
-| `MASTG-T07-001` | Code quality | M07 | [`T07-code-quality-testing.mdc`](./T07-code-quality-testing.mdc) |
-| `MASTG-T08-001` | Privacy | M08 | [`T08-privacy-testing.mdc`](./T08-privacy-testing.mdc) |
+## Chapter index
+
+| ID | MASVS group | Scope | Tests | File |
+|----|-------------|-------|-------|------|
+| `MASTG-T01-001` | MASVS-STORAGE | library | 14 | [`T01-storage-testing.mdc`](./T01-storage-testing.mdc) |
+| `MASTG-T02-001` | MASVS-CRYPTO | host | 7 | [`T02-crypto-testing.mdc`](./T02-crypto-testing.mdc) |
+| `MASTG-T03-001` | MASVS-AUTH | host | 3 | [`T03-auth-testing.mdc`](./T03-auth-testing.mdc) |
+| `MASTG-T04-001` | MASVS-NETWORK | host | 9 | [`T04-network-testing.mdc`](./T04-network-testing.mdc) |
+| `MASTG-T05-001` | MASVS-PLATFORM | library | 24 | [`T05-platform-testing.mdc`](./T05-platform-testing.mdc) |
+| `MASTG-T06-001` | MASVS-CODE | library | 14 | [`T06-code-quality-testing.mdc`](./T06-code-quality-testing.mdc) |
+| `MASTG-T07-001` | MASVS-RESILIENCE | host | 21 | [`T07-resilience-testing.mdc`](./T07-resilience-testing.mdc) |
+| `MASTG-T08-001` | MASVS-PRIVACY | shared | 0 (upstream gap) | [`T08-privacy-testing.mdc`](./T08-privacy-testing.mdc) |
 
 ## Composer usage
 

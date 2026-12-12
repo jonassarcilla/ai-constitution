@@ -1,45 +1,12 @@
 ---
-id: MASVS-M06-001
+id: MASVS-M06-RESILIENCE-ALIAS
 priority: P2
-reference: "OWASP MASVS v2 | MASVS-RESILIENCE"
-description: "Trigger when mobile host app resilience controls apply (dormant until apps/mobile exists)"
+reference: "OWASP MASVS v2 | alias"
+description: "Alias — resilience moved to M07-resilience.mdc"
 globs: ["apps/mobile/**"]
 alwaysApply: false
 ---
 
-# MASVS-M06-001: Resilience
+# Alias: resilience
 
-**Canonical path:** `docs/defaults/core/02-standards/security/owasp-masvs/M06-resilience.mdc`. **Status:** Dormant — **host app only** (jailbreak/root, tampering, obfuscation).
-
----
-
-## Requirement index
-
-| ID | Summary |
-|----|---------|
-| [MASVS-RESILIENCE-1](#masvs-resilience-1) | Root/jailbreak policy in host app |
-| [MASVS-RESILIENCE-2](#masvs-resilience-2) | Not required in form library |
-
----
-
-## 2. Core constraints
-
-#### MASVS-RESILIENCE-1
-
-**MASVS:** MASVS-RESILIENCE · **Default scope:** host-app
-
-Anti-tampering, root detection, and binary hardening are **host app** responsibilities per [MASVS v2](https://mas.owasp.org/MASVS/).
-
----
-
-#### MASVS-RESILIENCE-2
-
-**MASVS:** MASVS-RESILIENCE · **Default scope:** library boundary
-
-`@screamform/react-native` must not claim MASVS resilience compliance — document that hosts enforce device-trust policies.
-
----
-
-## 3. Related
-
-- [MASVS index](./README.mdc) · [MASTG index](../owasp-mastg/README.mdc)
+**Cite** [`M07-resilience.mdc`](./M07-resilience.mdc) (`MASVS-RESILIENCE-*`).

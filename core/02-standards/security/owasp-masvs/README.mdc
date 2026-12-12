@@ -9,29 +9,32 @@ alwaysApply: false
 
 # MASVS-INDEX: OWASP Mobile Application Security Verification Standard
 
-**Source:** [OWASP MASVS v2](https://mas.owasp.org/MASVS/). **Status:** **Dormant** — rules apply when `packages/react/native/` or `apps/mobile/` contain files.
+**Source:** [OWASP MASVS v2](https://mas.owasp.org/MASVS/). **Regenerate:** `node scripts/sync-masvs-mdc.mjs` (or `bun run sync:masvs-mdc`).
+
+**Status:** Rules are **indexed and citable**. Globs stay dormant until `packages/react/native/` or `apps/mobile/` contain files.
 
 **Never pin on web-only packages** — mobile browser uses [ASVS](./owasp-asvs/README.mdc) + [WSTG](./owasp-wstg/README.mdc). See [deployment-surface.mdc](../deployment-surface.mdc).
 
 ## Chapter index
 
-| ID | Chapter | Scope | File |
-|----|---------|-------|------|
-| `MASVS-M01-001` | M01 Storage | React Native library | [`M01-storage.mdc`](./M01-storage.mdc) |
-| `MASVS-M04-001` | M04 Platform interaction | React Native library | [`M04-platform-interaction.mdc`](./M04-platform-interaction.mdc) |
-| `MASVS-M07-001` | M07 Code quality | React Native library | [`M07-code-quality.mdc`](./M07-code-quality.mdc) |
-| `MASVS-M08-001` | M08 Privacy | Library + telemetry | [`M08-privacy.mdc`](./M08-privacy.mdc) |
-| `MASVS-M03-001` | M03 Authentication | Host app only | [`M03-auth.mdc`](./M03-auth.mdc) |
-| `MASVS-M05-001` | M05 Network | Host app only | [`M05-network.mdc`](./M05-network.mdc) |
-| `MASVS-M06-001` | M06 Resilience | Host app only | [`M06-resilience.mdc`](./M06-resilience.mdc) |
+| ID | Group | Scope | Controls | File |
+|----|-------|-------|----------|------|
+| `MASVS-M01-001` | MASVS-STORAGE Storage | library | 2 | [`M01-storage.mdc`](./M01-storage.mdc) |
+| `MASVS-M02-001` | MASVS-CRYPTO Cryptography | host | 2 | [`M02-crypto.mdc`](./M02-crypto.mdc) |
+| `MASVS-M03-001` | MASVS-AUTH Authentication and Authorization | host | 3 | [`M03-auth.mdc`](./M03-auth.mdc) |
+| `MASVS-M04-001` | MASVS-NETWORK Network Communication | host | 2 | [`M04-network.mdc`](./M04-network.mdc) |
+| `MASVS-M05-001` | MASVS-PLATFORM Platform Interaction | library | 3 | [`M05-platform-interaction.mdc`](./M05-platform-interaction.mdc) |
+| `MASVS-M06-001` | MASVS-CODE Code Quality | library | 4 | [`M06-code-quality.mdc`](./M06-code-quality.mdc) |
+| `MASVS-M07-001` | MASVS-RESILIENCE Resilience Against Reverse Engineering and Tampering | host | 4 | [`M07-resilience.mdc`](./M07-resilience.mdc) |
+| `MASVS-M08-001` | MASVS-PRIVACY Privacy | shared | 4 | [`M08-privacy.mdc`](./M08-privacy.mdc) |
 
 ## Activation
 
-1. **Library PRs** (`packages/react/native/**`): pin M01, M04, M07, M08 + ASVS V2 via `@screamform/core`.
-2. **Host app PRs** (`apps/mobile/**`): pin full index + [MASTG](../owasp-mastg/README.mdc).
+1. **Library PRs** (`packages/react/native/**`): pin **library/shared** chapters (STORAGE, PLATFORM, CODE, PRIVACY) + ASVS V2 via `@screamform/core`.
+2. **Host app PRs** (`apps/mobile/**`): pin **full index** + [MASTG](../owasp-mastg/README.mdc). Certification evidence lives in host `compliance/SOA.md`, not in the UI kit.
 
 ## Composer usage
 
 ```text
-React Native password field — @docs/defaults/core/02-standards/security/owasp-masvs/M04-platform-interaction.mdc (MASVS-PLATFORM-1).
+React Native password field — @docs/defaults/core/02-standards/security/owasp-masvs/M05-platform-interaction.mdc (MASVS-PLATFORM-1).
 ```

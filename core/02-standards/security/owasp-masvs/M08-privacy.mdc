@@ -3,13 +3,17 @@ id: MASVS-M08-001
 priority: P1
 reference: "OWASP MASVS v2 | MASVS-PRIVACY"
 description: "Trigger when React Native or telemetry paths could leak PII (dormant until packages/react/native exists)"
-globs: ["packages/react/native/**", "packages/telemetry-ts/**"]
+globs: ["packages/react/native/**","packages/telemetry-ts/**"]
 alwaysApply: false
 ---
 
 # MASVS-M08-001: Privacy
 
-**Canonical path:** `docs/defaults/core/02-standards/security/owasp-masvs/M08-privacy.mdc`. **Status:** Dormant for RN; telemetry globs active for `@screamform/telemetry-ts`.
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-masvs/M08-privacy.mdc`. **Index:** [README.mdc](./README.mdc).
+
+**Official group:** [MASVS-PRIVACY](https://mas.owasp.org/MASVS/MASVS-PRIVACY/). **Scope:** `shared` (library = `packages/react/native/**`; host = `apps/mobile/**`; shared = both / telemetry).
+
+**Never pin on web-only packages** — see [deployment-surface.mdc](../deployment-surface.mdc).
 
 ---
 
@@ -17,9 +21,10 @@ alwaysApply: false
 
 | ID | Summary |
 |----|---------|
-| [MASVS-PRIVACY-1](#masvs-privacy-1) | No field values in logs or analytics |
-| [MASVS-PRIVACY-2](#masvs-privacy-2) | Scrub PII from telemetry spans |
-| [MASVS-PRIVACY-3](#masvs-privacy-3) | No screenshots of sensitive fields in debug tooling |
+| [MASVS-PRIVACY-1](#masvs-privacy-1) | The app minimizes access to sensitive data and resources. |
+| [MASVS-PRIVACY-2](#masvs-privacy-2) | The app prevents identification of the user. |
+| [MASVS-PRIVACY-3](#masvs-privacy-3) | The app is transparent about data collection and usage. |
+| [MASVS-PRIVACY-4](#masvs-privacy-4) | The app offers user control over their data. |
 
 ---
 
@@ -27,30 +32,57 @@ alwaysApply: false
 
 #### MASVS-PRIVACY-1
 
-**MASVS:** MASVS-PRIVACY · **Default scope:** library
+**MASVS:** MASVS-PRIVACY · **Default scope:** shared
 
-Never log, print, or send form field values (especially passwords, tokens, government IDs) to console, crash reporters, or analytics from library code.
+**Verify that:** The app minimizes access to sensitive data and resources.
 
-**Refs:** `v5.0.0-V16.3.1` · [observability.mdc](../../observability.mdc)
+Apps should only request access to the data they absolutely need for their functionality and always with informed consen
+
+**Product boundary:** No field values in logs or analytics from library widgets.
+
+**@security tests:** cite `MASVS-PRIVACY-1:` when the RN or mobile host package exists.
 
 ---
 
 #### MASVS-PRIVACY-2
 
-**MASVS:** MASVS-PRIVACY · **Default scope:** library + telemetry
+**MASVS:** MASVS-PRIVACY · **Default scope:** shared
 
-Telemetry attributes must not include raw user input. Use path keys and event names only.
+**Verify that:** The app prevents identification of the user.
+
+Protecting user identity is crucial. This control emphasizes the use of unlinkability techniques like data abstraction, 
+
+**Product boundary:** Scrub PII from telemetry spans (`@screamform/telemetry-ts`).
+
+**@security tests:** cite `MASVS-PRIVACY-2:` when the RN or mobile host package exists.
 
 ---
 
 #### MASVS-PRIVACY-3
 
-**MASVS:** MASVS-PRIVACY · **Default scope:** library
+**MASVS:** MASVS-PRIVACY · **Default scope:** shared
 
-Debug/story tooling for sensitive widgets must not capture screenshots with filled values by default.
+**Verify that:** The app is transparent about data collection and usage.
+
+Users have the right to know how their data is being used. This control ensures that apps provide clear information abou
+
+**@security tests:** cite `MASVS-PRIVACY-3:` when the RN or mobile host package exists.
+
+---
+
+#### MASVS-PRIVACY-4
+
+**MASVS:** MASVS-PRIVACY · **Default scope:** shared
+
+**Verify that:** The app offers user control over their data.
+
+Users should have control over their data. This control ensures that apps provide mechanisms for users to manage, delete
+
+**@security tests:** cite `MASVS-PRIVACY-4:` when the RN or mobile host package exists.
 
 ---
 
 ## 3. Related
 
-- [MASVS index](./README.mdc) · [MASTG privacy tests](../owasp-mastg/T08-privacy-testing.mdc)
+- [MASVS index](./README.mdc) · [MASTG](../owasp-mastg/README.mdc)
+- [Deployment surface](../deployment-surface.mdc)

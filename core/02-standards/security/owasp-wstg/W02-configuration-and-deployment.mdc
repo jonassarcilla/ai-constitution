@@ -1,13 +1,13 @@
 ---
 id: WSTG-W02-CONF-001
 priority: P3
-reference: "OWASP WSTG v4.2 | WSTG-CONF Configuration and Deployment Management Testing"
+reference: "OWASP WSTG v4.2 | WSTG-CONF Configuration and Deployment Management"
 description: "Trigger when testing deployment config, headers, and platform hardening"
 globs: ["apps/**/src/**","**/*.json","**/*.yaml","**/*.yml"]
 alwaysApply: false
 ---
 
-# WSTG-W02-CONF-001: Configuration and Deployment Management Testing
+# WSTG-W02-CONF-001: Configuration and Deployment Management
 
 **Canonical path:** `docs/defaults/core/02-standards/security/owasp-wstg/W02-configuration-and-deployment.mdc`. **Index:** [README.mdc](./README.mdc). Test IDs use `WSTG-v42-{CATEGORY}-{NN}` per [OWASP WSTG referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
 
@@ -15,7 +15,7 @@ alwaysApply: false
 
 ## 1. Context and scope
 
-Applies to **WSTG WSTG-CONF** (Configuration and Deployment Management Testing) when mapping pen-test or automated security checks to the upstream standard.
+Applies to **WSTG WSTG-CONF** (Configuration and Deployment Management) when mapping pen-test or automated security checks to the upstream standard.
 
 **Default priority:** P3. **Default scope:** `host-app` — pin [deployment-surface.mdc](../deployment-surface.mdc) when unsure (mobile browser uses WSTG, not MASVS).
 
@@ -23,23 +23,24 @@ Applies to **WSTG WSTG-CONF** (Configuration and Deployment Management Testing) 
 
 ## Requirement index
 
-Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W02-configuration-and-deployment.mdc` + `WSTG-v42-INPV-01`, or the file-level YAML `id`.
+Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W02-configuration-and-deployment.mdc` + `WSTG-v42-CONF-01`, or the file-level YAML `id`.
 
 | ID | Default scope | Summary |
 |----|------------------|---------|
-| [WSTG-v42-CONF-01](#wstg-v42-conf-01) | host-app | Test Network Infrastructure Configuration |
-| [WSTG-v42-CONF-02](#wstg-v42-conf-02) | host-app | Test Application Platform Configuration |
-| [WSTG-v42-CONF-03](#wstg-v42-conf-03) | host-app | Test File Extensions Handling for Sensitive Information |
-| [WSTG-v42-CONF-04](#wstg-v42-conf-04) | host-app | Review Old Backup and Unreferenced Files for Sensitive Information |
-| [WSTG-v42-CONF-05](#wstg-v42-conf-05) | host-app | Enumerate Infrastructure and Application Admin Interfaces |
-| [WSTG-v42-CONF-06](#wstg-v42-conf-06) | host-app | Test HTTP Methods |
-| [WSTG-v42-CONF-07](#wstg-v42-conf-07) | host-app | Test HTTP Strict Transport Security |
-| [WSTG-v42-CONF-09](#wstg-v42-conf-09) | host-app | Test File Permission |
-| [WSTG-v42-CONF-10](#wstg-v42-conf-10) | host-app | Test for Subdomain Takeover |
-| [WSTG-v42-CONF-11](#wstg-v42-conf-11) | host-app | Test Cloud Storage |
-| [WSTG-v42-CONF-12](#wstg-v42-conf-12) | host-app | Testing for Content Security Policy |
-| [WSTG-v42-CONF-13](#wstg-v42-conf-13) | host-app | Test Path Confusion |
-| [WSTG-v42-CONF-14](#wstg-v42-conf-14) | host-app | Test Other HTTP Security Header Misconfigurations |
+| [WSTG-v42-CONF-01](#wstg-v42-conf-01) | host-app | Network Infrastructure Configuration |
+| [WSTG-v42-CONF-02](#wstg-v42-conf-02) | host-app | Application Platform Configuration |
+| [WSTG-v42-CONF-03](#wstg-v42-conf-03) | host-app | Review Old Backup and Unreferenced Files for Sensitive Information |
+| [WSTG-v42-CONF-04](#wstg-v42-conf-04) | host-app | Enumerate Infrastructure and Application Admin Interfaces |
+| [WSTG-v42-CONF-05](#wstg-v42-conf-05) | host-app | HTTP Methods |
+| [WSTG-v42-CONF-06](#wstg-v42-conf-06) | host-app | HTTP Strict Transport Security |
+| [WSTG-v42-CONF-07](#wstg-v42-conf-07) | host-app | File Permissions |
+| [WSTG-v42-CONF-08](#wstg-v42-conf-08) | host-app | Subdomain Takeover |
+| [WSTG-v42-CONF-09](#wstg-v42-conf-09) | host-app | Cloud Storage |
+| [WSTG-v42-CONF-10](#wstg-v42-conf-10) | host-app | Content Security Policy |
+| [WSTG-v42-CONF-11](#wstg-v42-conf-11) | host-app | Path Confusion |
+| [WSTG-v42-CONF-12](#wstg-v42-conf-12) | host-app | Additional Browser Security Controls |
+| [WSTG-v42-CONF-13](#wstg-v42-conf-13) | host-app | Feature Flag Security Bypass |
+| [WSTG-v42-CONF-14](#wstg-v42-conf-14) | host-app | Web Cache Poisoning |
 
 ---
 ## 2. Test scenarios
@@ -48,14 +49,15 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W02-confi
 
 **WSTG:** `WSTG-CONF-01` · **Default scope:** host-app · **ASVS:** V13 (configuration)
 
-**Test:** Test Network Infrastructure Configuration
+**Test:** Network Infrastructure Configuration
 
 **Objectives:**
 
 - Review the applications' configurations set across the network and validate that they are not vulnerable.
 - Validate that used frameworks and systems are secure and not susceptible to known vulnerabilities due to unmaintained software or default settings and credentials.
+- Where the infrastructure is cloud-hosted or containerized, review network isolation controls (security groups/NSGs, VPC/subnet layout, load balancer/CDN configuration, service mesh policies, Kubernetes `NetworkPolicy`) for unintended exposure or overly permissive rules.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/01-Test_Network_Infrastructure_Configuration
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/01-Network_Infrastructure_Configuration
 
 ---
 
@@ -63,15 +65,16 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W02-confi
 
 **WSTG:** `WSTG-CONF-02` · **Default scope:** host-app · **ASVS:** V13 (configuration)
 
-**Test:** Test Application Platform Configuration
+**Test:** Application Platform Configuration
 
 **Objectives:**
 
-- Ensure that default and known files have been removed.
-- Validate that no debugging code or extensions are left in the production environments.
-- Review the logging mechanisms set in place for the application.
+- Ensure that default, sample, and known files have been removed from the deployed platform, container image, or serverless package.
+- Validate that no debugging code, debug endpoints, debug modes, or unused modules/dependencies are left enabled in production environments.
+- Review the logging mechanisms set in place for the application, including what sensitive data may be captured and who/what can access or retain it.
+- Confirm framework-, container-, and serverless-specific production hardening settings are applied rather than left at insecure defaults.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/02-Test_Application_Platform_Configuration
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/02-Application_Platform_Configuration
 
 ---
 
@@ -79,14 +82,14 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W02-confi
 
 **WSTG:** `WSTG-CONF-03` · **Default scope:** host-app · **ASVS:** V13 (configuration)
 
-**Test:** Test File Extensions Handling for Sensitive Information
+**Test:** Review Old Backup and Unreferenced Files for Sensitive Information
 
 **Objectives:**
 
-- Enumerate sensitive file extensions that might contain raw data such as scripts or credentials
-- Validate that no system framework bypasses exist for the rules that have been set
+- Find and analyze old, backup, and unreferenced files - including files exposed only through their extension, and objects left in cloud storage - that might contain sensitive information.
+- Validate that no system or framework bypasses exist for any rules put in place to prevent these files from being served.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/03-Test_File_Extensions_Handling_for_Sensitive_Information
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/03-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information
 
 ---
 
@@ -94,13 +97,14 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W02-confi
 
 **WSTG:** `WSTG-CONF-04` · **Default scope:** host-app · **ASVS:** V13 (configuration)
 
-**Test:** Review Old Backup and Unreferenced Files for Sensitive Information
+**Test:** Enumerate Infrastructure and Application Admin Interfaces
 
 **Objectives:**
 
-Find and analyse unreferenced files that might contain sensitive information.
+- Identify hidden administrator interfaces and functionality, including cloud, container-orchestration, API-management, and CI/CD management consoles.
+- Check any discovered interface for default, weak, or reused credentials, and for exposure to networks/users beyond those intended.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/04-Enumerate_Infrastructure_and_Application_Admin_Interfaces
 
 ---
 
@@ -108,21 +112,7 @@ Find and analyse unreferenced files that might contain sensitive information.
 
 **WSTG:** `WSTG-CONF-05` · **Default scope:** host-app · **ASVS:** V13 (configuration)
 
-**Test:** Enumerate Infrastructure and Application Admin Interfaces
-
-**Objectives:**
-
-Identify hidden administrator interfaces and functionality.
-
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/05-Enumerate_Infrastructure_and_Application_Admin_Interfaces
-
----
-
-#### WSTG-v42-CONF-06
-
-**WSTG:** `WSTG-CONF-06` · **Default scope:** host-app · **ASVS:** V13 (configuration)
-
-**Test:** Test HTTP Methods
+**Test:** HTTP Methods
 
 **Objectives:**
 
@@ -130,7 +120,23 @@ Identify hidden administrator interfaces and functionality.
 - Test for access control bypass.
 - Test HTTP method overriding techniques.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/06-Test_HTTP_Methods
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/05-HTTP_Methods
+
+---
+
+#### WSTG-v42-CONF-06
+
+**WSTG:** `WSTG-CONF-06` · **Default scope:** host-app · **ASVS:** V13 (configuration)
+
+**Test:** HTTP Strict Transport Security
+
+**Objectives:**
+
+- Review the HSTS header, its directives, and their values for consistency with current best practice.
+- Confirm the site is protected against the first-request trust gap, either via preload or an otherwise hardened HTTP-to-HTTPS path.
+- Confirm HSTS is applied consistently across the domain and relevant subdomains, and does not mask mixed-content issues.
+
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/06-HTTP_Strict_Transport_Security
 
 ---
 
@@ -138,13 +144,32 @@ Identify hidden administrator interfaces and functionality.
 
 **WSTG:** `WSTG-CONF-07` · **Default scope:** host-app · **ASVS:** V13 (configuration)
 
-**Test:** Test HTTP Strict Transport Security
+**Test:** File Permissions
 
 **Objectives:**
 
-Review the HSTS header and its validity.
+- Review and identify any rogue file permissions on the host filesystem, in container images/filesystems, and on cloud storage objects.
+- Assess whether Kubernetes volume mounts and `securityContext` settings enforce least-privilege access to files and secrets.
+- Identify secrets stored with overly broad permissions, wherever they are held (filesystem, container image, orchestration secret store, cloud secrets manager export, CI artifacts).
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/07-Test_HTTP_Strict_Transport_Security
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/07-File_Permissions
+
+---
+
+#### WSTG-v42-CONF-08
+
+**WSTG:** `WSTG-CONF-08` · **Default scope:** host-app · **ASVS:** V13 (configuration)
+
+**Test:** Subdomain Takeover
+
+**Objectives:**
+
+- Enumerate all possible domains (previous and current), including wildcard-covered names.
+- Identify any forgotten or misconfigured domains, and any dangling-service signature not covered by a known response fingerprint.
+- Identify links and resources that point to external domains, buckets, or accounts that no longer exist and could be claimed.
+- Where a takeover is confirmed feasible, assess whether the parent application's cookies, CORS policy, OAuth redirect validation, or CSP allowlist extend trust to the claimed subdomain.
+
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/08-Subdomain_Takeover
 
 ---
 
@@ -152,13 +177,15 @@ Review the HSTS header and its validity.
 
 **WSTG:** `WSTG-CONF-09` · **Default scope:** host-app · **ASVS:** V13 (configuration)
 
-**Test:** Test File Permission
+**Test:** Cloud Storage
 
 **Objectives:**
 
-Review and identify any rogue file permissions.
+- Assess that the access control configuration for the storage services (bucket/container-level public access, and object/principal-level ACLs or IAM policies) is properly in place.
+- Assess whether signed/presigned URLs are scoped, time-limited, and handled appropriately.
+- Assess whether object versioning and lifecycle configuration could expose old or supposedly-removed sensitive data.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/09-Test_File_Permission
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/09-Cloud_Storage
 
 ---
 
@@ -166,14 +193,13 @@ Review and identify any rogue file permissions.
 
 **WSTG:** `WSTG-CONF-10` · **Default scope:** host-app · **ASVS:** V13 (configuration)
 
-**Test:** Test for Subdomain Takeover
+**Test:** Content Security Policy
 
 **Objectives:**
 
-- Enumerate all possible domains (previous and current).
-- Identify any forgotten or misconfigured domains.
+Review the Content-Security-Policy header or meta element to identify misconfigurations.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/10-Test_for_Subdomain_Takeover
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/10-Content_Security_Policy
 
 ---
 
@@ -181,13 +207,14 @@ Review and identify any rogue file permissions.
 
 **WSTG:** `WSTG-CONF-11` · **Default scope:** host-app · **ASVS:** V13 (configuration)
 
-**Test:** Test Cloud Storage
+**Test:** Path Confusion
 
 **Objectives:**
 
-Assess that the access control configuration for the storage services is properly in place.
+- Make sure application paths are configured and normalized consistently across all components (application, proxy, cache, CDN, WAF) that make decisions based on the path.
+- Identify cases where trailing slashes, case sensitivity, or encoding differences cause a security control (auth/access rules, routing, cache keying) to be bypassed or behave inconsistently.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/11-Test_Cloud_Storage
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/11-Path_Confusion
 
 ---
 
@@ -195,13 +222,16 @@ Assess that the access control configuration for the storage services is properl
 
 **WSTG:** `WSTG-CONF-12` · **Default scope:** host-app · **ASVS:** V13 (configuration)
 
-**Test:** Testing for Content Security Policy
+**Test:** Additional Browser Security Controls
 
 **Objectives:**
 
-Review the Content-Security-Policy header or meta element to identify misconfigurations.
+- Identify improperly configured security headers.
+- Assess the impact of misconfigured security headers.
+- Validate the correct implementation of required security headers.
+- Identify third-party scripts and style sheets and determine whether they are pinned with Subresource Integrity.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/12-Test_for_Content_Security_Policy
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/12-Additional_Browser_Security_Controls
 
 ---
 
@@ -209,13 +239,17 @@ Review the Content-Security-Policy header or meta element to identify misconfigu
 
 **WSTG:** `WSTG-CONF-13` · **Default scope:** host-app · **ASVS:** V13 (configuration)
 
-**Test:** Test Path Confusion
+**Test:** Feature Flag Security Bypass
 
 **Objectives:**
 
-Make sure application paths are configured correctly.
+- Identify feature flags and kill-switches that control security-relevant functionality.
+- Determine whether feature flag states can be manipulated by an unauthorized client, and verify that backend security controls remain enforced independently of client-side flag state.
+- Verify that security controls remain consistently enforced across flag transitions, rollbacks, staged deployments, and services or instances, including whether stale security assertions or session state can be reused after a transition.
+- Evaluate fail-safe behavior when the feature flag service is unavailable.
+- Identify sensitive information exposed through feature flag configurations, and stale flags that may expose deprecated or unpatched code paths.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/13-Test_for_Path_Confusion
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/13-Feature_Flag_Security_Bypass
 
 ---
 
@@ -223,15 +257,16 @@ Make sure application paths are configured correctly.
 
 **WSTG:** `WSTG-CONF-14` · **Default scope:** host-app · **ASVS:** V13 (configuration)
 
-**Test:** Test Other HTTP Security Header Misconfigurations
+**Test:** Web Cache Poisoning
 
 **Objectives:**
 
-- Identify improperly configured security headers.
-- Assess the impact of misconfigured security headers.
-- Validate the correct implementation of required security headers.
+- Identify which responses are cacheable and which request inputs form the cache key.
+- Find unkeyed headers, cookies, query parameters, or method-override inputs that change the origin response.
+- Confirm that a clean request without the unkeyed input receives the poisoned or incorrect cached response.
+- Verify that authenticated or personalized responses are not stored under keys reachable by other users.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/14-Test_Other_HTTP_Security_Header_Misconfigurations
+**Reference:** https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/14-Web_Cache_Poisoning
 
 ---
 

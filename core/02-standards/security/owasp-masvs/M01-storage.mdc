@@ -9,9 +9,11 @@ alwaysApply: false
 
 # MASVS-M01-001: Storage
 
-**Canonical path:** `docs/defaults/core/02-standards/security/owasp-masvs/M01-storage.mdc`. **Status:** Dormant until `packages/react/native/` exists.
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-masvs/M01-storage.mdc`. **Index:** [README.mdc](./README.mdc).
 
-**ASVS cross-ref:** `v5.0.0-V14.*` (data protection) for shared validation semantics via `@screamform/core`.
+**Official group:** [MASVS-STORAGE](https://mas.owasp.org/MASVS/MASVS-STORAGE/). **Scope:** `library` (library = `packages/react/native/**`; host = `apps/mobile/**`; shared = both / telemetry).
+
+**Never pin on web-only packages** — see [deployment-surface.mdc](../deployment-surface.mdc).
 
 ---
 
@@ -19,9 +21,8 @@ alwaysApply: false
 
 | ID | Summary |
 |----|---------|
-| [MASVS-STORAGE-1](#masvs-storage-1) | No secrets in AsyncStorage/MMKV from library |
-| [MASVS-STORAGE-2](#masvs-storage-2) | No persistent form field values in library |
-| [MASVS-STORAGE-3](#masvs-storage-3) | Document host Keychain/Keystore requirement |
+| [MASVS-STORAGE-1](#masvs-storage-1) | The app securely stores sensitive data. |
+| [MASVS-STORAGE-2](#masvs-storage-2) | The app prevents leakage of sensitive data. |
 
 ---
 
@@ -31,7 +32,13 @@ alwaysApply: false
 
 **MASVS:** MASVS-STORAGE · **Default scope:** library
 
-The React Native library must **not** store credentials, tokens, or API keys in AsyncStorage, MMKV, or unencrypted local storage. Sensitive persistence is a **host app** responsibility (Keychain / Keystore).
+**Verify that:** The app securely stores sensitive data.
+
+Apps handle sensitive data coming from many sources such as the user, the backend, system services or other apps on the 
+
+**Product boundary:** Library must **not** store credentials, tokens, or API keys in AsyncStorage, MMKV, or unencrypted local storage. Sensitive persistence is a **host app** responsibility (Keychain / Keystore).
+
+**@security tests:** cite `MASVS-STORAGE-1:` when the RN or mobile host package exists.
 
 ---
 
@@ -39,21 +46,17 @@ The React Native library must **not** store credentials, tokens, or API keys in 
 
 **MASVS:** MASVS-STORAGE · **Default scope:** library
 
-Do **not** persist submitted or draft form values to device storage from `@screamform/react-native` widgets. State stays in memory or host-controlled secure storage.
+**Verify that:** The app prevents leakage of sensitive data.
 
-**Refs:** `v5.0.0-V2.2.1` (validation) · `v5.0.0-V14.1.1` (data protection)
+There are cases when sensitive data is unintentionally stored or exposed to publicly accessible locations; typically as 
 
----
+**Product boundary:** Do **not** persist submitted or draft form values to device storage from `@screamform/react-native` widgets. State stays in memory or host-controlled secure storage.
 
-#### MASVS-STORAGE-3
-
-**MASVS:** MASVS-STORAGE · **Default scope:** documentation
-
-Package README must state that hosts requiring offline drafts or saved forms must use platform secure storage APIs — not library defaults.
+**@security tests:** cite `MASVS-STORAGE-2:` when the RN or mobile host package exists.
 
 ---
 
 ## 3. Related
 
-- [MASVS index](./README.mdc) · [MASTG storage tests](../owasp-mastg/T01-storage-testing.mdc)
+- [MASVS index](./README.mdc) · [MASTG](../owasp-mastg/README.mdc)
 - [Deployment surface](../deployment-surface.mdc)

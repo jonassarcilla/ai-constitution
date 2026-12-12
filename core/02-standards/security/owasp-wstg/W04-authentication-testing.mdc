@@ -1,13 +1,13 @@
 ---
 id: WSTG-W04-ATHN-001
 priority: P2
-reference: "OWASP WSTG v4.2 | WSTG-ATHN Authentication Testing"
+reference: "OWASP WSTG v4.2 | WSTG-ATHN Authentication"
 description: "Trigger when testing login, credentials, MFA, and auth bypass"
 globs: ["apps/**/src/**","packages/**/src/**/auth/**"]
 alwaysApply: false
 ---
 
-# WSTG-W04-ATHN-001: Authentication Testing
+# WSTG-W04-ATHN-001: Authentication
 
 **Canonical path:** `docs/defaults/core/02-standards/security/owasp-wstg/W04-authentication-testing.mdc`. **Index:** [README.mdc](./README.mdc). Test IDs use `WSTG-v42-{CATEGORY}-{NN}` per [OWASP WSTG referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
 
@@ -15,7 +15,7 @@ alwaysApply: false
 
 ## 1. Context and scope
 
-Applies to **WSTG WSTG-ATHN** (Authentication Testing) when mapping pen-test or automated security checks to the upstream standard.
+Applies to **WSTG WSTG-ATHN** (Authentication) when mapping pen-test or automated security checks to the upstream standard.
 
 **Default priority:** P2. **Default scope:** `host-app` — pin [deployment-surface.mdc](../deployment-surface.mdc) when unsure (mobile browser uses WSTG, not MASVS).
 
@@ -23,21 +23,23 @@ Applies to **WSTG WSTG-ATHN** (Authentication Testing) when mapping pen-test or 
 
 ## Requirement index
 
-Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W04-authentication-testing.mdc` + `WSTG-v42-INPV-01`, or the file-level YAML `id`.
+Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W04-authentication-testing.mdc` + `WSTG-v42-ATHN-01`, or the file-level YAML `id`.
 
 | ID | Default scope | Summary |
 |----|------------------|---------|
-| [WSTG-v42-ATHN-01](#wstg-v42-athn-01) | host-app | Testing for Credentials Transported over an Encrypted Channel |
-| [WSTG-v42-ATHN-02](#wstg-v42-athn-02) | host-app | Testing for Default Credentials |
-| [WSTG-v42-ATHN-03](#wstg-v42-athn-03) | host-app | Testing for Weak Lock Out Mechanism |
-| [WSTG-v42-ATHN-04](#wstg-v42-athn-04) | host-app | Testing for Bypassing Authentication Schema |
-| [WSTG-v42-ATHN-05](#wstg-v42-athn-05) | host-app | Testing for Vulnerable Remember Password |
-| [WSTG-v42-ATHN-06](#wstg-v42-athn-06) | host-app | Testing for Browser Cache Weaknesses |
-| [WSTG-v42-ATHN-07](#wstg-v42-athn-07) | host-app | Testing for Weak Authentication Methods |
-| [WSTG-v42-ATHN-08](#wstg-v42-athn-08) | host-app | Testing for Weak Security Question Answer |
-| [WSTG-v42-ATHN-09](#wstg-v42-athn-09) | host-app | Testing for Weak Password Change or Reset Functionalities |
-| [WSTG-v42-ATHN-10](#wstg-v42-athn-10) | host-app | Testing for Weaker Authentication in Alternative Channel |
-| [WSTG-v42-ATHN-11](#wstg-v42-athn-11) | host-app | Testing Multi-Factor Authentication (MFA) |
+| [WSTG-v42-ATHN-01](#wstg-v42-athn-01) | host-app | Default Credentials |
+| [WSTG-v42-ATHN-02](#wstg-v42-athn-02) | host-app | Weak Lock Out Mechanism |
+| [WSTG-v42-ATHN-03](#wstg-v42-athn-03) | host-app | Bypassing Authentication Schema |
+| [WSTG-v42-ATHN-04](#wstg-v42-athn-04) | host-app | Vulnerable Remember Password |
+| [WSTG-v42-ATHN-05](#wstg-v42-athn-05) | host-app | Browser Cache Weaknesses |
+| [WSTG-v42-ATHN-06](#wstg-v42-athn-06) | host-app | Weak Authentication Methods |
+| [WSTG-v42-ATHN-07](#wstg-v42-athn-07) | host-app | Weak Security Question Answer |
+| [WSTG-v42-ATHN-08](#wstg-v42-athn-08) | host-app | Weak Password Change or Reset Functionalities |
+| [WSTG-v42-ATHN-09](#wstg-v42-athn-09) | host-app | Weaker Authentication in Alternative Channel |
+| [WSTG-v42-ATHN-10](#wstg-v42-athn-10) | host-app | Multi-Factor Authentication (MFA) |
+| [WSTG-v42-ATHN-11](#wstg-v42-athn-11) | host-app | SAML Authentication |
+| [WSTG-v42-ATHN-12](#wstg-v42-athn-12) | host-app | Passkeys and WebAuthn |
+| [WSTG-v42-ATHN-13](#wstg-v42-athn-13) | host-app | OpenID Connect Relying Party |
 
 ---
 ## 2. Test scenarios
@@ -46,13 +48,14 @@ Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W04-authe
 
 **WSTG:** `WSTG-ATHN-01` · **Default scope:** host-app · **ASVS:** V6 (authentication)
 
-**Test:** Testing for Credentials Transported over an Encrypted Channel
+**Test:** Default Credentials
 
 **Objectives:**
 
-See upstream reference.
+- Determine whether the application has any user accounts with default passwords.
+- Review whether new user accounts are created with weak or predictable passwords.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/01-Testing_for_Credentials_Transported_over_an_Encrypted_Channel
+**Reference:** https://wstg.owasp.org/latest/08-Authentication/01-Default_Credentials
 
 ---
 
@@ -60,14 +63,14 @@ See upstream reference.
 
 **WSTG:** `WSTG-ATHN-02` · **Default scope:** host-app · **ASVS:** V6 (authentication)
 
-**Test:** Testing for Default Credentials
+**Test:** Weak Lock Out Mechanism
 
 **Objectives:**
 
-- Determine whether the application has any user accounts with default passwords.
-- Review whether new user accounts are created with weak or predictable passwords.
+- Evaluate the account lockout mechanism's ability to mitigate brute force password guessing.
+- Evaluate the unlock mechanism's resistance to unauthorized account unlocking.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/02-Testing_for_Default_Credentials
+**Reference:** https://wstg.owasp.org/latest/08-Authentication/02-Weak_Lock_Out_Mechanism
 
 ---
 
@@ -75,14 +78,13 @@ See upstream reference.
 
 **WSTG:** `WSTG-ATHN-03` · **Default scope:** host-app · **ASVS:** V6 (authentication)
 
-**Test:** Testing for Weak Lock Out Mechanism
+**Test:** Bypassing Authentication Schema
 
 **Objectives:**
 
-- Evaluate the account lockout mechanism's ability to mitigate brute force password guessing.
-- Evaluate the unlock mechanism's resistance to unauthorized account unlocking.
+Ensure that authentication is applied across all services that require it.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/03-Testing_for_Weak_Lock_Out_Mechanism
+**Reference:** https://wstg.owasp.org/latest/08-Authentication/03-Bypassing_Authentication_Schema
 
 ---
 
@@ -90,13 +92,13 @@ See upstream reference.
 
 **WSTG:** `WSTG-ATHN-04` · **Default scope:** host-app · **ASVS:** V6 (authentication)
 
-**Test:** Testing for Bypassing Authentication Schema
+**Test:** Vulnerable Remember Password
 
 **Objectives:**
 
-Ensure that authentication is applied across all services that require it.
+Validate that the generated session is managed securely and do not put the user's credentials in danger.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/04-Testing_for_Bypassing_Authentication_Schema
+**Reference:** https://wstg.owasp.org/latest/08-Authentication/04-Vulnerable_Remember_Password
 
 ---
 
@@ -104,13 +106,14 @@ Ensure that authentication is applied across all services that require it.
 
 **WSTG:** `WSTG-ATHN-05` · **Default scope:** host-app · **ASVS:** V6 (authentication)
 
-**Test:** Testing for Vulnerable Remember Password
+**Test:** Browser Cache Weaknesses
 
 **Objectives:**
 
-Validate that the generated session is managed securely and do not put the user's credentials in danger.
+- Review if the application stores sensitive information on the client-side.
+- Review if access can occur without authorization.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/05-Testing_for_Vulnerable_Remember_Password
+**Reference:** https://wstg.owasp.org/latest/08-Authentication/05-Browser_Cache_Weaknesses
 
 ---
 
@@ -118,14 +121,13 @@ Validate that the generated session is managed securely and do not put the user'
 
 **WSTG:** `WSTG-ATHN-06` · **Default scope:** host-app · **ASVS:** V6 (authentication)
 
-**Test:** Testing for Browser Cache Weaknesses
+**Test:** Weak Authentication Methods
 
 **Objectives:**
 
-- Review if the application stores sensitive information on the client-side.
-- Review if access can occur without authorization.
+Determine the resistance of the application against brute force password guessing using available password dictionaries by evaluating the length, complexity, reuse, and aging requirements of passwords.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/06-Testing_for_Browser_Cache_Weaknesses
+**Reference:** https://wstg.owasp.org/latest/08-Authentication/06-Weak_Authentication_Methods
 
 ---
 
@@ -133,13 +135,16 @@ Validate that the generated session is managed securely and do not put the user'
 
 **WSTG:** `WSTG-ATHN-07` · **Default scope:** host-app · **ASVS:** V6 (authentication)
 
-**Test:** Testing for Weak Authentication Methods
+**Test:** Weak Security Question Answer
 
 **Objectives:**
 
-Determine the resistance of the application against brute force password guessing using available password dictionaries by evaluating the length, complexity, reuse, and aging requirements of passwords.
+- Determine the complexity and how straight-forward the questions are.
+- Assess possible user answers and brute force capabilities.
+- Identify whether security questions are used at all (as an authenticator, as a recovery step, or as step-up verification) and whether they can be the sole factor for account recovery.
+- Determine whether answers can be discovered through open source intelligence (OSINT) or previously breached data.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/07-Testing_for_Weak_Authentication_Methods
+**Reference:** https://wstg.owasp.org/latest/08-Authentication/07-Weak_Security_Question_Answer
 
 ---
 
@@ -147,14 +152,13 @@ Determine the resistance of the application against brute force password guessin
 
 **WSTG:** `WSTG-ATHN-08` · **Default scope:** host-app · **ASVS:** V6 (authentication)
 
-**Test:** Testing for Weak Security Question Answer
+**Test:** Weak Password Change or Reset Functionalities
 
 **Objectives:**
 
-- Determine the complexity and how straight-forward the questions are.
-- Assess possible user answers and brute force capabilities.
+Determine whether the password change and reset functionality allows accounts to be compromised.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/08-Testing_for_Weak_Security_Question_Answer
+**Reference:** https://wstg.owasp.org/latest/08-Authentication/08-Weak_Password_Change_or_Reset_Functionalities
 
 ---
 
@@ -162,13 +166,14 @@ Determine the resistance of the application against brute force password guessin
 
 **WSTG:** `WSTG-ATHN-09` · **Default scope:** host-app · **ASVS:** V6 (authentication)
 
-**Test:** Testing for Weak Password Change or Reset Functionalities
+**Test:** Weaker Authentication in Alternative Channel
 
 **Objectives:**
 
-Determine whether the password change and reset functionality allows accounts to be compromised.
+- Identify alternative authentication channels.
+- Assess the security measures used and if any bypasses exists on the alternative channels.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/09-Testing_for_Weak_Password_Change_or_Reset_Functionalities
+**Reference:** https://wstg.owasp.org/latest/08-Authentication/09-Weaker_Authentication_in_Alternative_Channel
 
 ---
 
@@ -176,22 +181,7 @@ Determine whether the password change and reset functionality allows accounts to
 
 **WSTG:** `WSTG-ATHN-10` · **Default scope:** host-app · **ASVS:** V6 (authentication)
 
-**Test:** Testing for Weaker Authentication in Alternative Channel
-
-**Objectives:**
-
-- Identify alternative authentication channels.
-- Assess the security measures used and if any bypasses exists on the alternative channels.
-
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/10-Testing_for_Weaker_Authentication_in_Alternative_Channel
-
----
-
-#### WSTG-v42-ATHN-11
-
-**WSTG:** `WSTG-ATHN-11` · **Default scope:** host-app · **ASVS:** V6 (authentication)
-
-**Test:** Testing Multi-Factor Authentication (MFA)
+**Test:** Multi-Factor Authentication (MFA)
 
 **Objectives:**
 
@@ -199,7 +189,59 @@ Determine whether the password change and reset functionality allows accounts to
 - Determine whether the MFA implementation is robust and secure.
 - Attempt to bypass the MFA.
 
-**Reference:** https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/11-Testing_Multi-Factor_Authentication
+**Reference:** https://wstg.owasp.org/latest/08-Authentication/10-Multi-Factor_Authentication
+
+---
+
+#### WSTG-v42-ATHN-11
+
+**WSTG:** `WSTG-ATHN-11` · **Default scope:** host-app · **ASVS:** V6 (authentication)
+
+**Test:** SAML Authentication
+
+**Objectives:**
+
+- Identify the SAML flow in use and the endpoints involved.
+- Determine whether the SP validates the signature, and that the signature covers the data the SP uses.
+- Determine whether the SP enforces the conditions in the assertion (audience, validity period, recipient, and request binding).
+- Assess whether assertions can be replayed or accepted from an untrusted source.
+
+**Reference:** https://wstg.owasp.org/latest/08-Authentication/11-SAML_Authentication
+
+---
+
+#### WSTG-v42-ATHN-12
+
+**WSTG:** `WSTG-ATHN-12` · **Default scope:** host-app · **ASVS:** V6 (authentication)
+
+**Test:** Passkeys and WebAuthn
+
+**Objectives:**
+
+- Determine whether the RP verifies the challenge, origin and RP ID on registration and authentication.
+- Assess whether recovery and fallback paths weaken the protection that passkeys provide.
+- Determine whether adding, listing and removing credentials is protected.
+- Assess how the RP handles user identification and the data it stores for credentials.
+
+**Reference:** https://wstg.owasp.org/latest/08-Authentication/12-Passkeys_and_WebAuthn
+
+---
+
+#### WSTG-v42-ATHN-13
+
+**WSTG:** `WSTG-ATHN-13` · **Default scope:** host-app · **ASVS:** V6 (authentication)
+
+**Test:** OpenID Connect Relying Party
+
+**Objectives:**
+
+- Confirm the RP validates issuer discovery and authentication claims before creating a session.
+- Confirm account identity is bound to `(iss, sub)`, not to email alone.
+- Confirm account-linking and recovery flows cannot attach an attacker-controlled identity to another user's account.
+- Confirm mix-up defenses when the RP can use more than one OP.
+- Confirm the RP enforces requested authentication strength claims when it asks for MFA or recent authentication.
+
+**Reference:** https://wstg.owasp.org/latest/08-Authentication/13-OpenID_Connect_Relying_Party
 
 ---
 

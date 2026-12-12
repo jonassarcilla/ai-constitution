@@ -1,0 +1,77 @@
+---
+id: MASVS-M05-001
+priority: P1
+reference: "OWASP MASVS v2 | MASVS-PLATFORM"
+description: "Trigger when React Native inputs handle sensitive data, clipboard, or autofill (dormant until packages/react/native exists)"
+globs: ["packages/react/native/**"]
+alwaysApply: false
+---
+
+# MASVS-M05-001: Platform Interaction
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-masvs/M05-platform-interaction.mdc`. **Index:** [README.mdc](./README.mdc).
+
+**Official group:** [MASVS-PLATFORM](https://mas.owasp.org/MASVS/MASVS-PLATFORM/). **Scope:** `library` (library = `packages/react/native/**`; host = `apps/mobile/**`; shared = both / telemetry).
+
+**Never pin on web-only packages** — see [deployment-surface.mdc](../deployment-surface.mdc).
+
+---
+
+## Requirement index
+
+| ID | Summary |
+|----|---------|
+| [MASVS-PLATFORM-1](#masvs-platform-1) | The app uses IPC mechanisms securely. |
+| [MASVS-PLATFORM-2](#masvs-platform-2) | The app uses WebViews securely. |
+| [MASVS-PLATFORM-3](#masvs-platform-3) | The app uses the user interface securely. |
+
+---
+
+## 2. Core constraints
+
+#### MASVS-PLATFORM-1
+
+**MASVS:** MASVS-PLATFORM · **Default scope:** library
+
+**Verify that:** The app uses IPC mechanisms securely.
+
+Apps typically use platform provided IPC mechanisms to intentionally expose data or functionality. Both installed apps a
+
+**Product boundary:** Password and sensitive fields must use `secureTextEntry` / equivalent platform masking.
+
+**@security tests:** cite `MASVS-PLATFORM-1:` when the RN or mobile host package exists.
+
+---
+
+#### MASVS-PLATFORM-2
+
+**MASVS:** MASVS-PLATFORM · **Default scope:** library
+
+**Verify that:** The app uses WebViews securely.
+
+WebViews are typically used by apps that have a need for increased control over the UI. This control ensures that WebVie
+
+**Product boundary:** WebViews in host shells: MASVS for **integration**; ASVS/WSTG for web widgets inside WebView.
+
+**@security tests:** cite `MASVS-PLATFORM-2:` when the RN or mobile host package exists.
+
+---
+
+#### MASVS-PLATFORM-3
+
+**MASVS:** MASVS-PLATFORM · **Default scope:** library
+
+**Verify that:** The app uses the user interface securely.
+
+Sensitive data has to be displayed in the UI in many situations (e.g. passwords, credit card details, OTP codes in notif
+
+**Product boundary:** Restrict clipboard / autofill hints on sensitive fields; do not leak field values via screenshots in debug tooling.
+
+**@security tests:** cite `MASVS-PLATFORM-3:` when the RN or mobile host package exists.
+
+---
+
+## 3. Related
+
+- [MASVS index](./README.mdc) · [MASTG](../owasp-mastg/README.mdc)
+- [Deployment surface](../deployment-surface.mdc)

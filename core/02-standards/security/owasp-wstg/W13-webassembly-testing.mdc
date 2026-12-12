@@ -1,0 +1,154 @@
+---
+id: WSTG-W13-WASM-001
+priority: P3
+reference: "OWASP WSTG v4.2 | WSTG-WASM WebAssembly Testing"
+description: "Trigger when testing WebAssembly modules in host apps"
+globs: ["apps/**/src/**","packages/**/**/*.wasm"]
+alwaysApply: false
+---
+
+# WSTG-W13-WASM-001: WebAssembly Testing
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-wstg/W13-webassembly-testing.mdc`. **Index:** [README.mdc](./README.mdc). Test IDs use `WSTG-v42-{CATEGORY}-{NN}` per [OWASP WSTG referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
+
+---
+
+## 1. Context and scope
+
+Applies to **WSTG WSTG-WASM** (WebAssembly Testing) when mapping pen-test or automated security checks to the upstream standard.
+
+**Default priority:** P3. **Default scope:** `host-app` — pin [deployment-surface.mdc](../deployment-surface.mdc) when unsure (mobile browser uses WSTG, not MASVS).
+
+**ASVS cross-ref:** V15 (architecture).
+
+## Requirement index
+
+Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W13-webassembly-testing.mdc` + `WSTG-v42-WASM-01`, or the file-level YAML `id`.
+
+| ID | Default scope | Summary |
+|----|------------------|---------|
+| [WSTG-v42-WASM-01](#wstg-v42-wasm-01) | host-app | WebAssembly Reconnaissance |
+| [WSTG-v42-WASM-02](#wstg-v42-wasm-02) | host-app | WebAssembly Static Analysis |
+| [WSTG-v42-WASM-03](#wstg-v42-wasm-03) | host-app | WebAssembly Dynamic Analysis |
+| [WSTG-v42-WASM-04](#wstg-v42-wasm-04) | host-app | WebAssembly Memory Corruption |
+| [WSTG-v42-WASM-05](#wstg-v42-wasm-05) | host-app | WebAssembly Host Boundary and WASI Misconfigurations |
+| [WSTG-v42-WASM-06](#wstg-v42-wasm-06) | host-app | WebAssembly Resource Exhaustion and Concurrency |
+
+---
+## 2. Test scenarios
+
+#### WSTG-v42-WASM-01
+
+**WSTG:** `WSTG-WASM-01` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** WebAssembly Reconnaissance
+
+**Objectives:**
+
+- Find all WebAssembly modules loaded by the target application, including those not named `.wasm`, compressed, lazy-loaded, loaded through `fetch`, and manual instantiation, or embedded in JavaScript.
+- Identify the compiler toolchain and source language (e.g., C/C++, Rust, Go, .NET) from section metadata, imports, exports, and glue code.
+- Detect exposed debugging artifacts: source maps, DWARF information, and the `name` custom section.
+- Map the infrastructure attack surface by extracting embedded URLs, API endpoints, and internal hostnames or IP addresses.
+
+**Reference:** https://wstg.owasp.org/latest/17-WebAssembly_Testing/01-WebAssembly_Reconnaissance
+
+---
+
+#### WSTG-v42-WASM-02
+
+**WSTG:** `WSTG-WASM-02` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** WebAssembly Static Analysis
+
+**Objectives:**
+
+- Identify the module format and enumerate its sections.
+- Inspect imports, exports, types, functions, tables, memory, globals, element segments, code, and data.
+- Convert the binary into readable representations such as WAT, pseudo-code, disassembly, or JavaScript.
+- Map data-segment offsets and inspect retained debug or compiler metadata in depth.
+- Use a controlled modification of a test copy to check whether a security-sensitive decision appears to be enforced only in client-side code.
+
+**Reference:** https://wstg.owasp.org/latest/17-WebAssembly_Testing/02-WebAssembly_Static_Analysis
+
+---
+
+#### WSTG-v42-WASM-03
+
+**WSTG:** `WSTG-WASM-03` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** WebAssembly Dynamic Analysis
+
+**Objectives:**
+
+- Intercept the module loading pipeline (`WebAssembly.instantiate`, `WebAssembly.instantiateStreaming`, and `new WebAssembly.Instance`) to capture references to active instances and memory segments.
+- Capture and log bidirectional function calls, arguments, memory pointers, and return values crossing the JS/Wasm boundary without violating runtime proxy invariants.
+- Dereference numeric memory pointers to reconstruct strings, structures, and sensitive parameters exchanged between JavaScript and WebAssembly.
+- Search, inspect, and monitor live linear memory (`WebAssembly.Memory`) for transient secrets, unencrypted credentials, and authorization states using native browser tooling.
+- Debug executing modules at runtime using instruction-level breakpoints within disassembled WAT views.
+- Test client-side business logic and validation routines by invoking exported functions with crafted inputs via the browser console.
+
+**Reference:** https://wstg.owasp.org/latest/17-WebAssembly_Testing/03-WebAssembly_Dynamic_Analysis
+
+---
+
+#### WSTG-v42-WASM-04
+
+**WSTG:** `WSTG-WASM-04` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** WebAssembly Memory Corruption
+
+**Objectives:**
+
+- Exploit stack buffer overflows to overwrite adjacent variables, authorization flags, or command buffers in linear memory.
+- Trigger shadow-stack exhaustion via deep recursion or oversized stack frames to overwrite global (`.data` and `.bss`) state.
+- Corrupt static `.data` segments or stack buffers passed to JavaScript sinks and inline macros (such as `EM_ASM`) to achieve XSS or host code execution.
+- Subvert internal module control flow by overwriting function pointers (`__indirect_function_table` indices) used in `call_indirect` dispatches.
+- Exploit heap Use-After-Free (UAF) and double-free conditions to overwrite the contents of freed-and-reallocated chunks and subvert authentication or state checks.
+- Trigger format string vulnerabilities and 32-bit integer truncations across the JS/Wasm boundary to bypass host validation and achieve arbitrary memory reads or writes.
+
+**Reference:** https://wstg.owasp.org/latest/17-WebAssembly_Testing/04-WebAssembly_Memory_Corruption
+
+---
+
+#### WSTG-v42-WASM-05
+
+**WSTG:** `WSTG-WASM-05` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** WebAssembly Host Boundary and WASI Misconfigurations
+
+**Objectives:**
+
+- Enumerate all host imports and WASI capabilities granted to a Wasm module and identify overly permissive bindings.
+- Audit browser Content Security Policy (CSP) headers to verify that Wasm execution does not rely on `'unsafe-eval'` or overly broad source allowlists.
+- Test whether attacker-controlled data crossing the JS/Wasm boundary or Foreign Function Interface (FFI) glue code triggers Cross-Site Scripting (XSS), prototype pollution, or host command injection.
+- Verify that WASI filesystem mounts enforce least-privilege directory scoping, read-only permissions where appropriate, and symlink restrictions.
+- Check for leaked host environment variables and unrestricted outbound networking leading to Server-Side Request Forgery (SSRF) in WASI workloads.
+- Test server-side and edge Wasm deployments for state and memory leakage across reused instances.
+
+**Reference:** https://wstg.owasp.org/latest/17-WebAssembly_Testing/05-WebAssembly_Host_Boundary_and_WASI_Misconfigurations
+
+---
+
+#### WSTG-v42-WASM-06
+
+**WSTG:** `WSTG-WASM-06` · **Default scope:** host-app · **ASVS:** V15 (architecture)
+
+**Test:** WebAssembly Resource Exhaustion and Concurrency
+
+**Objectives:**
+
+- Verify whether linear memory and table growth (`memory.grow`, `table.grow`) are bounded by explicit maximum limits and host resource caps.
+- Test whether long-running loops or algorithmic complexity in Wasm exports can starve browser threads or server-side runtimes lacking fuel metering or epoch interruption.
+- Assess platforms that compile user-supplied Wasm modules for compilation-time and memory-usage exhaustion (compilation bombs).
+- Identify TOCTOU race conditions, unsynchronized shared-state mutations, and unbounded wait deadlocks in multi-threaded modules using `SharedArrayBuffer`.
+- Audit `COOP`, `COEP`, and Cross-Origin Resource Policy (CORP) headers deployed to enable Wasm threads for unintended cross-origin exposure.
+
+**Reference:** https://wstg.owasp.org/latest/17-WebAssembly_Testing/06-WebAssembly_Resource_Exhaustion_and_Concurrency
+
+---
+
+## 3. Related
+
+- [WSTG index](./README.mdc)
+- [Deployment surface](../deployment-surface.mdc)
+- [OWASP Web Security Testing Guide v4.2](https://owasp.org/www-project-web-security-testing-guide/)

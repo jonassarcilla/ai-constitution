@@ -1,0 +1,458 @@
+---
+id: WSTG-W07-INJT-001
+priority: P1
+reference: "OWASP WSTG v4.2 | WSTG-INJT Injection"
+description: "Trigger when testing injection (XSS, SQLi, command, SSTI, SSRF) and related input attacks"
+globs: ["packages/core/src/**","packages/react/*/src/**","apps/**/src/**"]
+alwaysApply: false
+---
+
+# WSTG-W07-INJT-001: Injection
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-wstg/W07-injection.mdc`. **Index:** [README.mdc](./README.mdc). Test IDs use `WSTG-v42-{CATEGORY}-{NN}` per [OWASP WSTG referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
+
+---
+
+## 1. Context and scope
+
+Applies to **WSTG WSTG-INJT** (Injection) when mapping pen-test or automated security checks to the upstream standard.
+
+**Default priority:** P1. **Default scope:** `library` — pin [deployment-surface.mdc](../deployment-surface.mdc) when unsure (mobile browser uses WSTG, not MASVS).
+
+**ASVS cross-ref:** V1 (encoding), V2 (validation).
+
+## Requirement index
+
+Cite in prompts: `@docs/defaults/core/02-standards/security/owasp-wstg/W07-injection.mdc` + `WSTG-v42-INJT-01`, or the file-level YAML `id`.
+
+| ID | Default scope | Summary |
+|----|------------------|---------|
+| [WSTG-v42-INJT-01](#wstg-v42-injt-01) | library | SQL Injection |
+| [WSTG-v42-INJT-02](#wstg-v42-injt-02) | library | NoSQL Injection |
+| [WSTG-v42-INJT-03](#wstg-v42-injt-03) | library | LDAP Injection |
+| [WSTG-v42-INJT-04](#wstg-v42-injt-04) | library | XPath Injection |
+| [WSTG-v42-INJT-05](#wstg-v42-injt-05) | library | Code Injection |
+| [WSTG-v42-INJT-06](#wstg-v42-injt-06) | library | Command Injection |
+| [WSTG-v42-INJT-07](#wstg-v42-injt-07) | library | Server-side Template Injection |
+| [WSTG-v42-INJT-08](#wstg-v42-injt-08) | library | SSI Injection |
+| [WSTG-v42-INJT-09](#wstg-v42-injt-09) | library | Format String Injection |
+| [WSTG-v42-INJT-10](#wstg-v42-injt-10) | library | XML Injection |
+| [WSTG-v42-INJT-11](#wstg-v42-injt-11) | library | JSON Parser Differentials |
+| [WSTG-v42-INJT-12](#wstg-v42-injt-12) | library | CSV Injection |
+| [WSTG-v42-INJT-13](#wstg-v42-injt-13) | library | Insecure Deserialization |
+| [WSTG-v42-INJT-14](#wstg-v42-injt-14) | library | Server-side Document Rendering Injection |
+| [WSTG-v42-INJT-15](#wstg-v42-injt-15) | library | Prototype Pollution |
+| [WSTG-v42-INJT-16](#wstg-v42-injt-16) | library | Mass Assignment |
+| [WSTG-v42-INJT-17](#wstg-v42-injt-17) | library | Unicode Normalization and Case Mapping |
+| [WSTG-v42-INJT-18](#wstg-v42-injt-18) | library | HTTP Parameter Pollution |
+| [WSTG-v42-INJT-19](#wstg-v42-injt-19) | library | HTTP Response Splitting |
+| [WSTG-v42-INJT-20](#wstg-v42-injt-20) | library | HTTP Request Smuggling |
+| [WSTG-v42-INJT-21](#wstg-v42-injt-21) | library | Host Header Injection |
+| [WSTG-v42-INJT-22](#wstg-v42-injt-22) | library | IMAP SMTP Injection |
+| [WSTG-v42-INJT-23](#wstg-v42-injt-23) | library | Server-Side Request Forgery |
+| [WSTG-v42-INJT-24](#wstg-v42-injt-24) | library | Server-side URL Redirect |
+| [WSTG-v42-INJT-25](#wstg-v42-injt-25) | library | Regular Expression Denial of Service |
+
+---
+## 2. Test scenarios
+
+#### WSTG-v42-INJT-01
+
+**WSTG:** `WSTG-INJT-01` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** SQL Injection
+
+**Objectives:**
+
+- Identify SQL injection points.
+- Assess the severity of the injection and the level of access that can be achieved through it.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/01-SQL_Injection
+
+---
+
+#### WSTG-v42-INJT-02
+
+**WSTG:** `WSTG-INJT-02` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** NoSQL Injection
+
+**Objectives:**
+
+- Identify NoSQL injection points.
+- Assess whether query operators or server-side JavaScript can be injected.
+- Assess the severity of the injection and the level of access that can be achieved through it.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/02-NoSQL_Injection
+
+---
+
+#### WSTG-v42-INJT-03
+
+**WSTG:** `WSTG-INJT-03` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** LDAP Injection
+
+**Objectives:**
+
+- Identify LDAP injection points.
+- Assess the severity of the injection.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/03-LDAP_Injection
+
+---
+
+#### WSTG-v42-INJT-04
+
+**WSTG:** `WSTG-INJT-04` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** XPath Injection
+
+**Objectives:**
+
+Identify XPATH injection points.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/04-XPath_Injection
+
+---
+
+#### WSTG-v42-INJT-05
+
+**WSTG:** `WSTG-INJT-05` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** Code Injection
+
+**Objectives:**
+
+- Identify injection points where you can inject code into the application.
+- Assess the injection severity.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/05-Code_Injection
+
+---
+
+#### WSTG-v42-INJT-06
+
+**WSTG:** `WSTG-INJT-06` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** Command Injection
+
+**Objectives:**
+
+- Identify and assess command injection points.
+- Bypass special characters and OS commands filter.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/06-Command_Injection
+
+---
+
+#### WSTG-v42-INJT-07
+
+**WSTG:** `WSTG-INJT-07` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** Server-side Template Injection
+
+**Objectives:**
+
+- Detect template injection vulnerability points.
+- Identify the templating engine.
+- Build the exploit.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/07-Server-side_Template_Injection
+
+---
+
+#### WSTG-v42-INJT-08
+
+**WSTG:** `WSTG-INJT-08` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** SSI Injection
+
+**Objectives:**
+
+- Identify SSI injection points.
+- Assess the severity of the injection.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/08-SSI_Injection
+
+---
+
+#### WSTG-v42-INJT-09
+
+**WSTG:** `WSTG-INJT-09` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** Format String Injection
+
+**Objectives:**
+
+Assess whether injecting format string conversion specifiers into user-controlled fields causes undesired behavior from the application.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/09-Format_String_Injection
+
+---
+
+#### WSTG-v42-INJT-10
+
+**WSTG:** `WSTG-INJT-10` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** XML Injection
+
+**Objectives:**
+
+- Identify XML injection points.
+- Assess the types of exploits that can be attained and their severities.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/10-XML_Injection
+
+---
+
+#### WSTG-v42-INJT-11
+
+**WSTG:** `WSTG-INJT-11` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** JSON Parser Differentials
+
+**Objectives:**
+
+- Identify places where the same JSON document is parsed by more than one component.
+- Determine whether those components disagree on duplicate keys, key matching, invalid characters, non-standard syntax, numbers or trailing data.
+- Assess whether a disagreement lets a request pass a check with one value and be processed with another.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/11-JSON_Parser_Differentials
+
+---
+
+#### WSTG-v42-INJT-12
+
+**WSTG:** `WSTG-INJT-12` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** CSV Injection
+
+**Objectives:**
+
+- Identify CSV/spreadsheet export features that include untrusted input.
+- Verify whether attacker-controlled values are interpreted as formulas when the export is opened in common spreadsheet applications.
+- Check whether separator/quote injection can move a dangerous prefix to the start of a cell.
+- Validate whether mitigations remain effective in Microsoft Excel after saving and re-opening the CSV.
+- Assess practical impact based on who opens the export and how it is used.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/12-CSV_Injection
+
+---
+
+#### WSTG-v42-INJT-13
+
+**WSTG:** `WSTG-INJT-13` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** Insecure Deserialization
+
+**Objectives:**
+
+- Identify entry points where the application accepts serialized objects from untrusted
+- urces (for example, HTTP headers, parameters, or cookies).
+- Determine the serialization format used by the application.
+- Assess whether serialized input is validated or restricted prior to deserialization.
+- Evaluate whether manipulation of serialized data leads to unsafe behavior or security
+- pact.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/13-Insecure_Deserialization
+
+---
+
+#### WSTG-v42-INJT-14
+
+**WSTG:** `WSTG-INJT-14` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** Server-side Document Rendering Injection
+
+**Objectives:**
+
+- Identify features that render user-controlled content into documents or images on the server.
+- Identify the rendering engine and determine whether it processes HTML, CSS, JavaScript, external resources or style sheets supplied by the user.
+- Assess whether the renderer can be used to read local files, reach internal services or run code.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/14-Server-side_Document_Rendering_Injection
+
+---
+
+#### WSTG-v42-INJT-15
+
+**WSTG:** `WSTG-INJT-15` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** Prototype Pollution
+
+**Objectives:**
+
+- Identify functions and libraries that recursively merge, clone, or assign user-controlled properties.
+- Determine whether user input can reach and modify `Object.prototype`.
+- Identify gadgets that turn prototype pollution into a concrete impact.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/15-Prototype_Pollution
+
+---
+
+#### WSTG-v42-INJT-16
+
+**WSTG:** `WSTG-INJT-16` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** Mass Assignment
+
+**Objectives:**
+
+- Identify requests that modify objects
+- Assess if it is possible to modify fields never intended to be modified from outside
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/16-Mass_Assignment
+
+---
+
+#### WSTG-v42-INJT-17
+
+**WSTG:** `WSTG-INJT-17` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** Unicode Normalization and Case Mapping
+
+**Objectives:**
+
+- Identify where the application normalizes or changes the case of input.
+- Determine whether validation, filtering or length checks run before that transformation.
+- Assess whether the transformation can be used to bypass filters for injection, path traversal or length limits.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/17-Unicode_Normalization_and_Case_Mapping
+
+---
+
+#### WSTG-v42-INJT-18
+
+**WSTG:** `WSTG-INJT-18` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** HTTP Parameter Pollution
+
+**Objectives:**
+
+- Identify the back end and the parsing method used.
+- Assess injection points and try bypassing input filters using HPP.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/18-HTTP_Parameter_Pollution
+
+---
+
+#### WSTG-v42-INJT-19
+
+**WSTG:** `WSTG-INJT-19` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** HTTP Response Splitting
+
+**Objectives:**
+
+- Identify user-controlled input that is reflected into HTTP response headers.
+- Assess whether CR (`\r`) and LF (`\n`) characters can be injected into response headers.
+- Determine the potential impact of successful HTTP Response Splitting attacks, such as cache poisoning or client-side exploitation.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/19-HTTP_Response_Splitting
+
+---
+
+#### WSTG-v42-INJT-20
+
+**WSTG:** `WSTG-INJT-20` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** HTTP Request Smuggling
+
+**Objectives:**
+
+- Identify request boundary inconsistencies between frontend and backend components
+- Detect classic CL/TE desynchronization vulnerabilities
+- Evaluate protocol translation logic (HTTP/2 → HTTP/1.1)
+- Assess H2C upgrade handling and downgrade safety
+- Identify endpoints that ignore the request body (CL.0) and whether a browser can be made to desynchronize its own connection
+- Confirm backend request queue poisoning
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/20-HTTP_Request_Smuggling
+
+---
+
+#### WSTG-v42-INJT-21
+
+**WSTG:** `WSTG-INJT-21` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** Host Header Injection
+
+**Objectives:**
+
+- Assess if the Host header is being parsed dynamically in the application.
+- Bypass security controls that rely on the header.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/21-Host_Header_Injection
+
+---
+
+#### WSTG-v42-INJT-22
+
+**WSTG:** `WSTG-INJT-22` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** IMAP SMTP Injection
+
+**Objectives:**
+
+- Identify IMAP/SMTP injection points.
+- Understand the data flow and deployment structure of the system.
+- Assess the injection impacts.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/22-IMAP_SMTP_Injection
+
+---
+
+#### WSTG-v42-INJT-23
+
+**WSTG:** `WSTG-INJT-23` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** Server-Side Request Forgery
+
+**Objectives:**
+
+- Identify SSRF injection points.
+- Test if the injection points are exploitable.
+- Asses the severity of the vulnerability.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/23-Server-Side_Request_Forgery
+
+---
+
+#### WSTG-v42-INJT-24
+
+**WSTG:** `WSTG-INJT-24` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** Server-side URL Redirect
+
+**Objectives:**
+
+- Identify request parameters, path segments and headers that control a redirect or forward.
+- Assess whether the validation of redirect targets can be bypassed to reach an external site.
+- Assess whether a redirect can be used to run script, or chained with OAuth, SSO or SSRF.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/24-Server-side_URL_Redirect
+
+---
+
+#### WSTG-v42-INJT-25
+
+**WSTG:** `WSTG-INJT-25` · **Default scope:** library · **ASVS:** V1 (encoding), V2 (validation)
+
+**Test:** Regular Expression Denial of Service
+
+**Objectives:**
+
+- Identify inputs that are validated or processed with regular expressions.
+- Determine whether any of those regular expressions take super-linear time on crafted input.
+- Determine whether users can supply their own regular expressions and whether those are run with any limits.
+
+**Reference:** https://wstg.owasp.org/latest/11-Injection/25-Regular_Expression_Denial_of_Service
+
+---
+
+## 3. Related
+
+- [WSTG index](./README.mdc)
+- [Deployment surface](../deployment-surface.mdc)
+- [OWASP Web Security Testing Guide v4.2](https://owasp.org/www-project-web-security-testing-guide/)

@@ -1,0 +1,106 @@
+---
+id: MASTG-T02-001
+priority: P2
+reference: "OWASP MASTG | MASVS-CRYPTO"
+description: "Trigger when testing mobile host cryptography (dormant until apps/mobile exists)"
+globs: ["apps/mobile/**"]
+alwaysApply: false
+---
+
+# MASTG-T02-001: MASVS-CRYPTO testing
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-mastg/T02-crypto-testing.mdc`. **MASVS:** [M02-crypto.mdc](../owasp-masvs/M02-crypto.mdc). **Index:** [README.mdc](./README.mdc).
+
+**Status:** Indexed from [OWASP MASTG tests](https://mas.owasp.org/MASTG/tests/). Globs stay dormant until `packages/react/native/` or `apps/mobile/` exist.
+
+---
+
+## Test index
+
+| ID | Platform | Upstream |
+|----|----------|----------|
+| [MASTG-TEST-0013](#mastg-test-0013) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CRYPTO/MASTG-TEST-0013.md) |
+| [MASTG-TEST-0014](#mastg-test-0014) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CRYPTO/MASTG-TEST-0014.md) |
+| [MASTG-TEST-0015](#mastg-test-0015) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CRYPTO/MASTG-TEST-0015.md) |
+| [MASTG-TEST-0016](#mastg-test-0016) | android | [upstream](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CRYPTO/MASTG-TEST-0016.md) |
+| [MASTG-TEST-0061](#mastg-test-0061) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CRYPTO/MASTG-TEST-0061.md) |
+| [MASTG-TEST-0062](#mastg-test-0062) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CRYPTO/MASTG-TEST-0062.md) |
+| [MASTG-TEST-0063](#mastg-test-0063) | ios | [upstream](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CRYPTO/MASTG-TEST-0063.md) |
+
+---
+
+## 2. Test scenarios
+
+#### MASTG-TEST-0013
+
+**MASTG:** MASVS-CRYPTO · **Platform:** android · **Default scope:** host
+
+Map this procedure to [M02-crypto.mdc](../owasp-masvs/M02-crypto.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-CRYPTO/MASTG-TEST-0013.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CRYPTO/MASTG-TEST-0013.md)
+
+---
+
+#### MASTG-TEST-0014
+
+**MASTG:** MASVS-CRYPTO · **Platform:** android · **Default scope:** host
+
+Map this procedure to [M02-crypto.mdc](../owasp-masvs/M02-crypto.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-CRYPTO/MASTG-TEST-0014.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CRYPTO/MASTG-TEST-0014.md)
+
+---
+
+#### MASTG-TEST-0015
+
+**MASTG:** MASVS-CRYPTO · **Platform:** android · **Default scope:** host
+
+Map this procedure to [M02-crypto.mdc](../owasp-masvs/M02-crypto.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-CRYPTO/MASTG-TEST-0015.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CRYPTO/MASTG-TEST-0015.md)
+
+---
+
+#### MASTG-TEST-0016
+
+**MASTG:** MASVS-CRYPTO · **Platform:** android · **Default scope:** host
+
+Map this procedure to [M02-crypto.mdc](../owasp-masvs/M02-crypto.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/android/MASVS-CRYPTO/MASTG-TEST-0016.md](https://github.com/OWASP/mastg/blob/master/tests/android/MASVS-CRYPTO/MASTG-TEST-0016.md)
+
+---
+
+#### MASTG-TEST-0061
+
+**MASTG:** MASVS-CRYPTO · **Platform:** ios · **Default scope:** host
+
+Map this procedure to [M02-crypto.mdc](../owasp-masvs/M02-crypto.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-CRYPTO/MASTG-TEST-0061.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CRYPTO/MASTG-TEST-0061.md)
+
+---
+
+#### MASTG-TEST-0062
+
+**MASTG:** MASVS-CRYPTO · **Platform:** ios · **Default scope:** host
+
+Map this procedure to [M02-crypto.mdc](../owasp-masvs/M02-crypto.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-CRYPTO/MASTG-TEST-0062.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CRYPTO/MASTG-TEST-0062.md)
+
+---
+
+#### MASTG-TEST-0063
+
+**MASTG:** MASVS-CRYPTO · **Platform:** ios · **Default scope:** host
+
+Map this procedure to [M02-crypto.mdc](../owasp-masvs/M02-crypto.mdc) when writing `@security` tests for native surfaces.
+
+**Upstream:** [tests/ios/MASVS-CRYPTO/MASTG-TEST-0063.md](https://github.com/OWASP/mastg/blob/master/tests/ios/MASVS-CRYPTO/MASTG-TEST-0063.md)
+
+---
+
+## 3. Related
+
+- [MASTG index](./README.mdc) · [MASVS MASVS-CRYPTO](../owasp-masvs/M02-crypto.mdc)

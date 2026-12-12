@@ -2,7 +2,7 @@
 id: SECURITY-INDEX
 priority: P1
 reference: "the host project security standards"
-description: "Entry point for OWASP ASVS, WSTG, and dormant MASVS/MASTG security standards"
+description: "Entry point for OWASP ASVS, WSTG, MASVS v2, and MASTG security standards"
 globs: ["packages/**", "apps/**"]
 alwaysApply: false
 ---
@@ -29,13 +29,13 @@ Pin [host-deploy-security.mdc](./host-deploy-security.mdc) (`SECURITY-HOST-DEPLO
 |-----------|--------|-------|--------|------------|
 | **OWASP ASVS v5.0.0** | Active | [owasp-asvs/README.mdc](./owasp-asvs/README.mdc) (`ASVS-INDEX`) | [owasp-asvs.mdc](../owasp-asvs.mdc) | `bun run sync:asvs-mdc` |
 | **OWASP WSTG v4.2** | Active | [owasp-wstg/README.mdc](./owasp-wstg/README.mdc) (`WSTG-INDEX`) | [owasp-wstg.mdc](../owasp-wstg.mdc) | `bun run sync:wstg-mdc` |
-| **OWASP MASVS v2** | Dormant | [owasp-masvs/README.mdc](./owasp-masvs/README.mdc) (`MASVS-INDEX`) | [owasp-masvs.mdc](../owasp-masvs.mdc) | Manual until RN package |
-| **OWASP MASTG** | Dormant | [owasp-mastg/README.mdc](./owasp-mastg/README.mdc) (`MASTG-INDEX`) | [owasp-mastg.mdc](../owasp-mastg.mdc) | Manual until RN package |
+| **OWASP MASVS v2** | Indexed (globs dormant) | [owasp-masvs/README.mdc](./owasp-masvs/README.mdc) (`MASVS-INDEX`) | [owasp-masvs.mdc](../owasp-masvs.mdc) | `bun run sync:masvs-mdc` |
+| **OWASP MASTG** | Indexed (globs dormant) | [owasp-mastg/README.mdc](./owasp-mastg/README.mdc) (`MASTG-INDEX`) | [owasp-mastg.mdc](../owasp-mastg.mdc) | `bun run sync:mastg-mdc` |
 
 ## Layering
 
 - **ASVS** — verification requirements (`v5.0.0-V*`)
 - **WSTG** — web test procedures (`WSTG-v42-*`)
-- **MASVS / MASTG** — native mobile only (`packages/react/native/**`, `apps/mobile/**`)
+- **MASVS / MASTG** — native mobile only (`packages/react/native/**`, `apps/mobile/**`). Full MASVS v2 groups are citable; product enforcement is library subset vs host SOA.
 
 **Never pin MASVS on web-only packages.** Mobile browser = ASVS + WSTG.

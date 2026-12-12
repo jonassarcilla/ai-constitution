@@ -11,7 +11,7 @@ alwaysApply: false
 
 **Source:** [OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/) v4.2. **Regenerate:** `node scripts/sync-wstg-mdc.mjs` (or `bun run sync:wstg-mdc`).
 
-**Test IDs:** `WSTG-v42-{CATEGORY}-{NN}` (e.g. `WSTG-v42-INPV-01`) — see [referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
+**Test IDs:** `WSTG-v42-{CATEGORY}-{NN}` (e.g. `WSTG-v42-INJT-01`). Historical `WSTG-INPV` cites → [`W07-injection.mdc`](./W07-injection.mdc). — see [referencing guidance](https://owasp.org/www-project-web-security-testing-guide/).
 
 **Layering:** WSTG describes *how to test*; pair with [ASVS](./owasp-asvs/README.mdc) for *what must be verified*. Mobile browser = WSTG + ASVS, not MASVS — see [deployment-surface.mdc](../deployment-surface.mdc).
 
@@ -19,22 +19,23 @@ alwaysApply: false
 
 | ID | Category | Tests | File |
 |----|----------|-------|------|
-| WSTG-W01-INFO-001 | WSTG-INFO Information Gathering | 10 | [`W01-information-gathering.mdc`](./W01-information-gathering.mdc) |
-| WSTG-W02-CONF-001 | WSTG-CONF Configuration and Deployment Management Testing | 13 | [`W02-configuration-and-deployment.mdc`](./W02-configuration-and-deployment.mdc) |
-| WSTG-W03-IDNT-001 | WSTG-IDNT Identity Management Testing | 5 | [`W03-identity-management.mdc`](./W03-identity-management.mdc) |
-| WSTG-W04-ATHN-001 | WSTG-ATHN Authentication Testing | 11 | [`W04-authentication-testing.mdc`](./W04-authentication-testing.mdc) |
-| WSTG-W05-ATHZ-001 | WSTG-ATHZ Authorization Testing | 5 | [`W05-authorization-testing.mdc`](./W05-authorization-testing.mdc) |
-| WSTG-W06-SESS-001 | WSTG-SESS Session Management Testing | 11 | [`W06-session-management-testing.mdc`](./W06-session-management-testing.mdc) |
-| WSTG-W07-INPV-001 | WSTG-INPV Input Validation Testing | 21 | [`W07-input-validation.mdc`](./W07-input-validation.mdc) |
-| WSTG-W08-ERRH-001 | WSTG-ERRH Testing for Error Handling | 2 | [`W08-error-handling.mdc`](./W08-error-handling.mdc) |
-| WSTG-W09-CRYP-001 | WSTG-CRYP Testing for Weak Cryptography | 4 | [`W09-weak-cryptography.mdc`](./W09-weak-cryptography.mdc) |
-| WSTG-W10-BUSL-001 | WSTG-BUSL Business Logic Testing | 10 | [`W10-business-logic.mdc`](./W10-business-logic.mdc) |
-| WSTG-W11-CLNT-001 | WSTG-CLNT Client-side Testing | 15 | [`W11-client-side-testing.mdc`](./W11-client-side-testing.mdc) |
-| WSTG-W12-APIT-001 | WSTG-APIT API Testing | 5 | [`W12-api-testing.mdc`](./W12-api-testing.mdc) |
+| WSTG-W01-INFO-001 | WSTG-INFO Information Gathering | 9 | [`W01-information-gathering.mdc`](./W01-information-gathering.mdc) |
+| WSTG-W02-CONF-001 | WSTG-CONF Configuration and Deployment Management | 14 | [`W02-configuration-and-deployment.mdc`](./W02-configuration-and-deployment.mdc) |
+| WSTG-W03-IDNT-001 | WSTG-IDNT Identity Management | 5 | [`W03-identity-management.mdc`](./W03-identity-management.mdc) |
+| WSTG-W04-ATHN-001 | WSTG-ATHN Authentication | 13 | [`W04-authentication-testing.mdc`](./W04-authentication-testing.mdc) |
+| WSTG-W05-ATHZ-001 | WSTG-ATHZ Authorization | 5 | [`W05-authorization-testing.mdc`](./W05-authorization-testing.mdc) |
+| WSTG-W06-SESS-001 | WSTG-SESS Session Management | 11 | [`W06-session-management-testing.mdc`](./W06-session-management-testing.mdc) |
+| WSTG-W07-INJT-001 | WSTG-INJT Injection | 25 | [`W07-injection.mdc`](./W07-injection.mdc) |
+| WSTG-W08-ERRH-001 | WSTG-ERRH Error Handling | 1 | [`W08-error-handling.mdc`](./W08-error-handling.mdc) |
+| WSTG-W09-CRYP-001 | WSTG-CRYP Weak Cryptography | 4 | [`W09-weak-cryptography.mdc`](./W09-weak-cryptography.mdc) |
+| WSTG-W10-BUSL-001 | WSTG-BUSL Business Logic | 11 | [`W10-business-logic.mdc`](./W10-business-logic.mdc) |
+| WSTG-W11-CLNT-001 | WSTG-CLNT Client-side | 20 | [`W11-client-side-testing.mdc`](./W11-client-side-testing.mdc) |
+| WSTG-W12-APIT-001 | WSTG-APIT API Testing | 10 | [`W12-api-testing.mdc`](./W12-api-testing.mdc) |
+| WSTG-W13-WASM-001 | WSTG-WASM WebAssembly Testing | 6 | [`W13-webassembly-testing.mdc`](./W13-webassembly-testing.mdc) |
 
 ## Composer usage
 
 ```text
-Map form injection test to @docs/defaults/core/02-standards/security/owasp-wstg/W07-input-validation.mdc (WSTG-v42-INPV-01).
+Map form injection test to @docs/defaults/core/02-standards/security/owasp-wstg/W07-injection.mdc (WSTG-v42-INJT-01).
 Map DOM XSS test to @docs/defaults/core/02-standards/security/owasp-wstg/W11-client-side-testing.mdc (WSTG-v42-CLNT-01).
 ```

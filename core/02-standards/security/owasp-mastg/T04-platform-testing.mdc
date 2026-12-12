@@ -1,59 +1,12 @@
 ---
-id: MASTG-T04-001
+id: MASTG-T04-PLATFORM-ALIAS
 priority: P2
-reference: "OWASP MASTG | Platform interaction testing"
-description: "Trigger when testing React Native input and platform APIs (dormant until packages/react/native exists)"
-globs: ["packages/react/native/**"]
+reference: "OWASP MASTG | alias"
+description: "Alias — platform tests moved to T05-platform-testing.mdc"
+globs: ["packages/react/native/**", "apps/mobile/**"]
 alwaysApply: false
 ---
 
-# MASTG-T04-001: Platform interaction testing
+# Alias: platform testing
 
-**Canonical path:** `docs/defaults/core/02-standards/security/owasp-mastg/T04-platform-testing.mdc`. **MASVS:** [M04-platform-interaction.mdc](../owasp-masvs/M04-platform-interaction.mdc).
-
----
-
-## Test index
-
-| ID | Summary |
-|----|---------|
-| [MASTG-TEST-0101](#mastg-test-0101) | Password field uses secureTextEntry |
-| [MASTG-TEST-0102](#mastg-test-0102) | Clipboard restricted on OTP/password |
-| [MASTG-TEST-0103](#mastg-test-0103) | Autofill hints correct for field type |
-| [MASTG-TEST-0104](#mastg-test-0104) | Linking.openURL rejects unsafe schemes |
-
----
-
-## 2. Test scenarios
-
-#### MASTG-TEST-0101
-
-Verify password widgets mask input and set `secureTextEntry` on iOS/Android.
-
-**Refs:** [MASVS-PLATFORM-1](../owasp-masvs/M04-platform-interaction.mdc)
-
----
-
-#### MASTG-TEST-0102
-
-Attempt copy/paste on sensitive fields — behavior must match platform best practice (restricted where supported).
-
----
-
-#### MASTG-TEST-0103
-
-Trigger system autofill — field must receive correct `textContentType` / autofill hints.
-
----
-
-#### MASTG-TEST-0104
-
-Supply `javascript:` and custom-scheme URLs through form link actions — must be blocked or sanitized.
-
-**Refs:** `WSTG-v42-CLNT-07` (web equivalent)
-
----
-
-## 3. Related
-
-- [MASTG index](./README.mdc)
+**Cite** [`T05-platform-testing.mdc`](./T05-platform-testing.mdc). Network tests: [`T04-network-testing.mdc`](./T04-network-testing.mdc).

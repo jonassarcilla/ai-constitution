@@ -22,7 +22,7 @@ Besides YAML `id` (file-level, e.g. `TS-001`), most rules use section IDs under 
 | Prefix | File | Example cite |
 |--------|------|----------------|
 | `v5.0.0-V` | `security/owasp-asvs/V*.mdc` | `v5.0.0-V1.2.1` |
-| `WSTG-v42-` | `security/owasp-wstg/W*.mdc` | `WSTG-v42-INPV-01` |
+| `WSTG-v42-` | `security/owasp-wstg/W*.mdc` | `WSTG-v42-INJT-01` |
 | `MASVS-` | `security/owasp-masvs/M*.mdc` | `MASVS-PLATFORM-1` |
 | `MASTG-TEST-` | `security/owasp-mastg/T*.mdc` | `MASTG-TEST-0101` |
 | `WCAG-` / `EN301549-` / `EUAA-` / `ISO-` / `SOC2-` / `ISO-42001-` | `compliance/{wcag,en301549,euaa,iso,soc2}/*.mdc` | `WCAG-2.2-1.3.1`, `ISO-42001-A.7` |

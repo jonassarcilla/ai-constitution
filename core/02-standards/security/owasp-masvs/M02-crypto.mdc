@@ -1,0 +1,62 @@
+---
+id: MASVS-M02-001
+priority: P2
+reference: "OWASP MASVS v2 | MASVS-CRYPTO"
+description: "Trigger when mobile host app implements cryptography or key management (dormant until apps/mobile exists)"
+globs: ["apps/mobile/**"]
+alwaysApply: false
+---
+
+# MASVS-M02-001: Cryptography
+
+**Canonical path:** `docs/defaults/core/02-standards/security/owasp-masvs/M02-crypto.mdc`. **Index:** [README.mdc](./README.mdc).
+
+**Official group:** [MASVS-CRYPTO](https://mas.owasp.org/MASVS/MASVS-CRYPTO/). **Scope:** `host` (library = `packages/react/native/**`; host = `apps/mobile/**`; shared = both / telemetry).
+
+**Never pin on web-only packages** — see [deployment-surface.mdc](../deployment-surface.mdc).
+
+---
+
+## Requirement index
+
+| ID | Summary |
+|----|---------|
+| [MASVS-CRYPTO-1](#masvs-crypto-1) | The app employs current strong cryptography and uses it according to industry best practices. |
+| [MASVS-CRYPTO-2](#masvs-crypto-2) | The app performs key management according to industry best practices. |
+
+---
+
+## 2. Core constraints
+
+#### MASVS-CRYPTO-1
+
+**MASVS:** MASVS-CRYPTO · **Default scope:** host
+
+**Verify that:** The app employs current strong cryptography and uses it according to industry best practices.
+
+Cryptography plays an especially important role in securing the user's data - even more so in a mobile environment, wher
+
+**Product boundary:** Form library must not roll custom crypto. Host apps follow platform Keychain/Keystore and ASVS V11.
+
+**@security tests:** cite `MASVS-CRYPTO-1:` when the RN or mobile host package exists.
+
+---
+
+#### MASVS-CRYPTO-2
+
+**MASVS:** MASVS-CRYPTO · **Default scope:** host
+
+**Verify that:** The app performs key management according to industry best practices.
+
+Even the strongest cryptography would be compromised by poor key management. This control covers the management of crypt
+
+**Product boundary:** Key lifecycle is **host-app / SOA** — not implemented inside UI widgets.
+
+**@security tests:** cite `MASVS-CRYPTO-2:` when the RN or mobile host package exists.
+
+---
+
+## 3. Related
+
+- [MASVS index](./README.mdc) · [MASTG](../owasp-mastg/README.mdc)
+- [Deployment surface](../deployment-surface.mdc)

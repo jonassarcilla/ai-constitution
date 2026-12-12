@@ -13,17 +13,21 @@ This file is a **router stub**. MASTG content lives under [`security/owasp-mastg
 
 **Start here:** [`security/owasp-mastg/README.mdc`](./security/owasp-mastg/README.mdc) (`MASTG-INDEX`).
 
-**Status:** **Dormant** until React Native package or mobile host app exists.
-
-**Test IDs:** `MASTG-TEST-*` — expand when RN package ships.
+**Test IDs:** `MASTG-TEST-*`.
 
 **Pair with:** [MASVS](./security/owasp-masvs/README.mdc) (verification) · [deployment-surface.mdc](./security/deployment-surface.mdc)
 
-## Chapters (stubs)
+**Regenerate:** `node scripts/sync-mastg-mdc.mjs` (or `bun run sync:mastg-mdc`).
+
+## Chapters
 
 | ID | File |
 |----|------|
 | `MASTG-T01-001` | [`T01-storage-testing.mdc`](./security/owasp-mastg/T01-storage-testing.mdc) |
-| `MASTG-T04-001` | [`T04-platform-testing.mdc`](./security/owasp-mastg/T04-platform-testing.mdc) |
-| `MASTG-T07-001` | [`T07-code-quality-testing.mdc`](./security/owasp-mastg/T07-code-quality-testing.mdc) |
+| `MASTG-T02-001` | [`T02-crypto-testing.mdc`](./security/owasp-mastg/T02-crypto-testing.mdc) |
+| `MASTG-T03-001` | [`T03-auth-testing.mdc`](./security/owasp-mastg/T03-auth-testing.mdc) |
+| `MASTG-T04-001` | [`T04-network-testing.mdc`](./security/owasp-mastg/T04-network-testing.mdc) |
+| `MASTG-T05-001` | [`T05-platform-testing.mdc`](./security/owasp-mastg/T05-platform-testing.mdc) |
+| `MASTG-T06-001` | [`T06-code-quality-testing.mdc`](./security/owasp-mastg/T06-code-quality-testing.mdc) |
+| `MASTG-T07-001` | [`T07-resilience-testing.mdc`](./security/owasp-mastg/T07-resilience-testing.mdc) |
 | `MASTG-T08-001` | [`T08-privacy-testing.mdc`](./security/owasp-mastg/T08-privacy-testing.mdc) |
