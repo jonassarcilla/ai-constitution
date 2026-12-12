@@ -22,7 +22,7 @@ Cite sections in prompts with `@file` plus an ID (e.g. `NEXT-010`).
 | ID | Section |
 |----|---------|
 | [NEXT-001](#next-001) | Scope / version caveat |
-| [NEXT-002](#next-002) | Feature-oriented `app/` layout |
+| [NEXT-002](#next-002) | Feature-based screaming architecture |
 | [NEXT-003](#next-003) | Server Components first |
 | [NEXT-004](#next-004) | Data fetching |
 | [NEXT-005](#next-005) | Streaming (`loading.tsx`, Suspense) |
@@ -48,38 +48,65 @@ Cite sections in prompts with `@file` plus an ID (e.g. `NEXT-010`).
 
 ---
 
-## Feature-oriented `app/` layout
+## Feature-based screaming architecture
 
 #### NEXT-002
 
-Organize by **feature**, not by file type, for route cohesion.
+`app/` is the **routing layer only**. Domain UI, hooks, types, and services live under `src/features/<feature>/` so the tree screams **what the product does**, not Next.js. Aligns with [`reactjs/organization.mdc`](./reactjs/organization.mdc) (`REACT-002`).
 
-* **`app/`** — route segments (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `route.ts`).
-* **`components/`** — reusable UI not tied to a single route.
-* **`lib/`** — utilities, data access, integrations.
-* **`public/`** — static assets.
+| Area | Owns |
+|------|------|
+| **`src/app/`** | `page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, `route.ts` — thin wires that import feature public APIs |
+| **`src/features/<name>/`** | Feature UI, hooks, services, types; public surface is `index.ts` |
+| **`src/components/`** | Shared dumb UI (and optional shell chrome) not tied to one feature |
+| **`src/lib/`** | Shared integrations and cross-feature contracts (HTTP helpers, nav, catalog types) |
+| **`src/utils/`** | Pure helpers (`cn`, formatters) |
+| **`public/`** | Static assets |
+
+```text
+src/
+├── app/
+│   ├── page.tsx                 # import from features/dashboard
+│   ├── monitoring/page.tsx
+│   └── api/**/route.ts          # import feature services
+├── features/
+│   ├── dashboard/
+│   ├── monitoring/
+│   └── management/
+├── components/ui/
+├── lib/
+└── utils/
+```
 
 ### Correct
 
 ```tsx
-// app/dashboard/page.tsx
-export default function DashboardPage() {
-	return <main>Dashboard</main>;
-}
+// src/app/management/page.tsx
+import { ManagementBoard } from '@/features/management';
 
-// app/dashboard/components/DashboardOverview.tsx
-export function DashboardOverview() {
-	return <section>Overview</section>;
+export default function ManagementPage() {
+	return <ManagementBoard />;
 }
+```
+
+```tsx
+// src/features/management/index.ts
+export { ManagementBoard } from './components/ManagementBoard';
 ```
 
 ### Incorrect
 
 ```tsx
-// Scattering one feature across unrelated top-level type folders
-// app/dashboard/page.tsx
-// components/dashboard/DashboardOverview.tsx
-// hooks/useDashboardData.ts
+// Domain UI colocated with the route (framework-shaped tree)
+// src/app/management/components/ManagementBoard.tsx
+// src/app/management/hooks/useManagement.ts
+```
+
+```tsx
+// Scattering one feature across type folders
+// src/app/management/page.tsx
+// src/components/management/ManagementBoard.tsx
+// src/hooks/useManagementData.ts
 ```
 
 ---
@@ -550,6 +577,7 @@ Every good/bad snippet in this file must be DeepSource-clean (no `any`, no float
 
 ## Negative constraints
 
+* NEVER put feature UI, hooks, types, or data access under `app/` — `app/` is routing only ([NEXT-002](#next-002)).
 * NEVER mark whole pages/layouts `"use client"` for a small interactive island.
 * NEVER use raw `<a>` for internal routes or `<img>` instead of `next/image`.
 * NEVER use async Client Components.

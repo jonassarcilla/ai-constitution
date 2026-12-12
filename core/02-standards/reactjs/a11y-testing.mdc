@@ -48,8 +48,8 @@ Place compliance tests beside the component as `{Component}.compliance.test.tsx`
 
 Every interactive VSCode component must cite at minimum:
 
-- **WCAG-2.1-4.1.2** — name, role, value (or landmark equivalent)
-- **WCAG-2.1-2.1.1** — keyboard operability (Tab, Space, Enter, or APG keys for listbox)
+- **WCAG-2.2-4.1.2** — name, role, value (or landmark equivalent)
+- **WCAG-2.2-2.1.1** — keyboard operability (Tab, Space, Enter, or APG keys for listbox)
 
 Wrap cases with `withCaseMeta(SUITE_A11Y, { objective, expected })` from `@sf-vscode/test/test-case-meta`.
 
@@ -57,7 +57,7 @@ Wrap cases with `withCaseMeta(SUITE_A11Y, { objective, expected })` from `@sf-vs
 
 ```tsx
 it(
-  'WCAG-2.1-2.1.1: Button is operable with the keyboard',
+  'WCAG-2.2-2.1.1: Button is operable with the keyboard',
   withCaseMeta(SUITE_A11Y, {
     objective: 'Keyboard users can activate the button',
     expected: 'Space invokes click while focused',

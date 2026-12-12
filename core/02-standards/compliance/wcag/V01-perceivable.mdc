@@ -1,7 +1,7 @@
 ---
 id: COMPLIANCE-WCAG-V01-001
 priority: P1
-reference: "WCAG 2.1 | Principle 1 Perceivable"
+reference: "WCAG 2.2 | Principle 1 Perceivable"
 description: "Trigger when verifying perceivable content: text alternatives, structure, contrast, adaptability"
 globs: ["packages/react/*/src/**", "apps/**/src/**"]
 alwaysApply: false
@@ -21,10 +21,10 @@ Principle **1 Perceivable** — information and UI components must be presentabl
 
 | ID | Level | Summary |
 |----|-------|---------|
-| [WCAG-2.1-1.3.1](#wcag-2-1-1-3-1) | A | Info and relationships programmatically determinable |
-| [WCAG-2.1-1.4.4](#wcag-2-1-1-4-4) | AA | Text resizable to 200% without loss |
-| [WCAG-2.1-1.4.10](#wcag-2-1-1-4-10) | AA | Reflow at 320 CSS px without two-dimensional scroll |
-| [WCAG-2.1-1.4.12](#wcag-2-1-1-4-12) | AA | Text spacing overrides do not break layout |
+| [WCAG-2.2-1.3.1](#wcag-2-2-1-3-1) | A | Info and relationships programmatically determinable |
+| [WCAG-2.2-1.4.4](#wcag-2-2-1-4-4) | AA | Text resizable to 200% without loss |
+| [WCAG-2.2-1.4.10](#wcag-2-2-1-4-10) | AA | Reflow at 320 CSS px without two-dimensional scroll |
+| [WCAG-2.2-1.4.12](#wcag-2-2-1-4-12) | AA | Text spacing overrides do not break layout |
 
 *Add rows as new `@compliance` tests cite additional 1.x criteria.*
 
@@ -32,7 +32,7 @@ Principle **1 Perceivable** — information and UI components must be presentabl
 
 ## 2. Core constraints
 
-#### WCAG-2.1-1.3.1
+#### WCAG-2.2-1.3.1
 
 **WCAG:** 1.3.1 Info and Relationships (Level **A**) · **Guideline:** 1.3 Adaptable
 
@@ -46,11 +46,11 @@ Principle **1 Perceivable** — information and UI components must be presentabl
 - Heading hierarchy (`h1`–`h6`) reflects document structure in galleries and docs pages.
 - Fieldsets and groups associate labels with related controls (`fieldset` + `legend`, or `aria-labelledby`).
 
-**@compliance tests:** cite `WCAG-2.1-1.3.1:` in the `it` name; map to this section in PR reviews.
+**@compliance tests:** cite `WCAG-2.2-1.3.1:` in the `it` name; map to this section in PR reviews.
 
 ---
 
-#### WCAG-2.1-1.4.4
+#### WCAG-2.2-1.4.4
 
 **WCAG:** 1.4.4 Resize Text (Level **AA**) · **Guideline:** 1.4 Distinguishable
 
@@ -64,7 +64,7 @@ Principle **1 Perceivable** — information and UI components must be presentabl
 
 ---
 
-#### WCAG-2.1-1.4.10
+#### WCAG-2.2-1.4.10
 
 **WCAG:** 1.4.10 Reflow (Level **AA**) · **Guideline:** 1.4 Distinguishable
 
@@ -78,7 +78,7 @@ Principle **1 Perceivable** — information and UI components must be presentabl
 
 ---
 
-#### WCAG-2.1-1.4.12
+#### WCAG-2.2-1.4.12
 
 **WCAG:** 1.4.12 Text Spacing (Level **AA**) · **Guideline:** 1.4 Distinguishable
 
@@ -100,6 +100,6 @@ Principle **1 Perceivable** — information and UI components must be presentabl
 
 ## 4. Related
 
-- [ISO/IEC 40500 accessibility](../iso/IEC-40500-accessibility.mdc) — harmonized international adoption of WCAG criteria
+- [EN 301 549 web content](../en301549/web-content.mdc) — clauses 9–11 map to WCAG 2.2 AA
 - [a11y.mdc](../../a11y.mdc) — APG patterns and axe usage
 - [reactjs/a11y-magnification.mdc](../../reactjs/a11y-magnification.mdc) — resize, reflow, magnifier checks (`A11Y-012`)

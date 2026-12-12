@@ -377,14 +377,14 @@ If `coverage/`, audit reports, or browser reports are missing, Storybook still s
 | Tag | Storybook panel | Framework scope | Test name prefix |
 |-----|-----------------|-----------------|------------------|
 | `@security` | **Security** | **OWASP ASVS** only | `OWASP-ASVS-V{chapter}.{req}:` |
-| `@compliance` | **Compliance** | **Defaults:** WCAG 2.x + ISO/IEC 40500 + ISO 27001:2022 + SOC 2; extend with HIPAA, GDPR, … | `WCAG-…`, `ISO-IEC-40500-…`, `ISO-A.…`, `SOC2-…`, `GDPR-…`, `HIPAA-…` |
+| `@compliance` | **Compliance** | **Defaults:** WCAG 2.2 + EN 301 549 + EU Accessibility Act + ISO 27001:2022 + SOC 2; extend with HIPAA, GDPR, … | `WCAG-2.2-…`, `EN301549-…`, `EUAA-…`, `ISO-A.…`, `SOC2-…`, `GDPR-…`, `HIPAA-…` |
 
 **Rules**
 
 1. Do not put ASVS assertions under `@compliance` — they belong in `@security`.
 2. Compliance tests map to controls in [`compliance/SOA.md`](../../compliance/SOA.md) (or future crosswalks under `compliance/mappings/`).
 3. `describe('… [@security]', …)` in `*.security.test.tsx` / `describe('… [@compliance]', …)` in `*.compliance.test.tsx` drive Vitest `-t` filters and HTML reporter grouping.
-4. Per-component **Security** MDX pages remain implementer narratives (trust boundaries, ASVS chapter links); **Compliance** MDX pages map default controls (WCAG, ISO/IEC 40500, ISO 27001:2022, SOC 2) and extensible org frameworks to `@compliance` tests. Automated evidence is the bottom panels + `public/audit-reports/`.
+4. Per-component **Security** MDX pages remain implementer narratives (trust boundaries, ASVS chapter links); **Compliance** MDX pages map default controls (WCAG 2.2, EN 301 549, EU Accessibility Act, ISO 27001:2022, SOC 2) and extensible org frameworks to `@compliance` tests. Automated evidence is the bottom panels + `public/audit-reports/`.
 5. Colocate `{Component}.compliance.mdx` beside `{Component}.security.mdx`; attach both with `<Meta of={Stories} name="Security" />` / `name="Compliance"`. Sidebar order under each component: **Docs** → **Security** → **Compliance** → canvas variants (`storySort` `leafRank` in `preview.tsx`).
 
 ---

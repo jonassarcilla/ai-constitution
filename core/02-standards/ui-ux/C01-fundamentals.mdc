@@ -20,7 +20,7 @@ alwaysApply: false
 | [UIUX-C1.3](#uiux-c1-3) | P1 | Minimise interaction cost |
 | [UIUX-C1.4](#uiux-c1-4) | P1 | Minimise cognitive load |
 | [UIUX-C1.5](#uiux-c1-5) | P2 | Use a predefined design system |
-| [UIUX-C1.6](#uiux-c1-6) | P1 | Meet WCAG 2.1 AA as the floor |
+| [UIUX-C1.6](#uiux-c1-6) | P1 | Meet WCAG 2.2 AA as the floor |
 | [UIUX-C1.7](#uiux-c1-7) | P2 | Prefer common design patterns |
 | [UIUX-C1.8](#uiux-c1-8) | P2 | Prioritise with the 80/20 rule |
 | [UIUX-C1.9](#uiux-c1-9) | P2 | Keep implementation cost in mind |
@@ -61,9 +61,9 @@ alwaysApply: false
 
 #### UIUX-C1.6
 
-**PUI:** `C1.6` (level **P1**) · **Also:** `A11Y-007`, WCAG 2.1 AA
+**PUI:** `C1.6` (level **P1**) · **Also:** `A11Y-007`, WCAG 2.2 AA
 
-**Verify that:** The interface meets WCAG 2.1 level AA as the minimum accessibility floor.
+**Verify that:** The interface meets WCAG 2.2 level AA as the minimum accessibility floor.
 
 #### UIUX-C1.7
 

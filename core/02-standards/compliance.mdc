@@ -1,8 +1,8 @@
 ---
 id: COMPLIANCE-ROOT
 priority: P1
-reference: "WCAG 2.x | ISO/IEC 40500 | ISO 27001:2022 | SOC 2 TSC | ISO/IEC 42001"
-description: "Pointer to org compliance framework rules; use compliance/README.mdc or topic files under wcag/, iso/, soc2/"
+reference: "WCAG 2.2 | EN 301 549 | EU Accessibility Act | ISO 27001:2022 | SOC 2 TSC | ISO/IEC 42001"
+description: "Pointer to org compliance framework rules; use compliance/README.mdc or topic files under wcag/, euaa/, en301549/, iso/, soc2/"
 globs: ["packages/**", "apps/**"]
 alwaysApply: false
 ---
@@ -13,9 +13,9 @@ This file is a **router stub**. Compliance rules live under [`compliance/`](./co
 
 **Start here:** [`compliance/README.mdc`](./compliance/README.mdc) (`COMPLIANCE-INDEX`).
 
-**Default org triad:** ISO 27001 · SOC 2 · ISO 42001 (+ WCAG / ISO/IEC 40500 for a11y).
+**Default org triad:** ISO 27001 · SOC 2 · ISO 42001 (+ WCAG 2.2 · EN 301 549 · EU Accessibility Act for a11y).
 
-**Requirement IDs:** match `@compliance` Vitest test prefixes — `WCAG-2.1-{criterion}`, `ISO-IEC-40500-{criterion}`, `ISO-A.{control}`, `SOC2-{criteria}`, `ISO-42001-A.{control}` / `ISO-42001-L1`.
+**Requirement IDs:** match `@compliance` Vitest test prefixes — `WCAG-2.2-{criterion}`, `EN301549-`, `EUAA-`, `ISO-A.{control}`, `SOC2-{criteria}`, `ISO-42001-A.{control}` / `ISO-42001-L1`.
 
 **SOA mapping:** [compliance/SOA.md](../../compliance/SOA.md).
 
@@ -23,6 +23,8 @@ This file is a **router stub**. Compliance rules live under [`compliance/`](./co
 
 | Framework | Index | Topics |
 |-----------|-------|--------|
-| **WCAG 2.x** | [`wcag/README.mdc`](./compliance/wcag/README.mdc) | V01 Perceivable · V02 Operable · V03 Understandable · V04 Robust |
-| **ISO** | [`iso/README.mdc`](./compliance/iso/README.mdc) | IEC 40500 accessibility · 27001 Annex A · 42001 AIMS |
+| **WCAG 2.2** | [`wcag/README.mdc`](./compliance/wcag/README.mdc) | V01 Perceivable · V02 Operable · V03 Understandable · V04 Robust |
+| **EN 301 549** | [`en301549/README.mdc`](./compliance/en301549/README.mdc) | Web / documents / software (clauses 9–11) |
+| **EU Accessibility Act** | [`euaa/README.mdc`](./compliance/euaa/README.mdc) | Directive 2019/882 · amendment alignment |
+| **ISO** | [`iso/README.mdc`](./compliance/iso/README.mdc) | 27001 Annex A · 42001 AIMS |
 | **SOC 2 TSC** | [`soc2/README.mdc`](./compliance/soc2/README.mdc) | CC6 Logical access · CC7 System operations · CC8 Change management |

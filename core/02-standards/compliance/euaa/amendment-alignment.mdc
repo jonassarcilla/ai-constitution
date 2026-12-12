@@ -1,0 +1,66 @@
+---
+id: COMPLIANCE-EUAA-ALIGN-001
+priority: P1
+reference: "Directive (EU) 2019/882 | EN 301 549 | OJEU | amendment alignment"
+description: "Trigger when EAA, EN 301 549, OJEU citation, or WCAG changes; update register and align docs/tests"
+globs: ["compliance/**", "docs/defaults/core/02-standards/compliance/**"]
+alwaysApply: false
+---
+
+# COMPLIANCE-EUAA-ALIGN-001: Track and align EAA amendments
+
+**Canonical path:** `docs/defaults/core/02-standards/compliance/euaa/amendment-alignment.mdc`. **Index:** [README.mdc](./README.mdc). **WHEN:** `AW-COMPLIANCE-EU`.
+
+The directive text changes rarely. **EN 301 549 editions** and **Official Journal (OJEU) citations** change more often. Separate **engineering target** from **legal presumption of conformity**.
+
+## Agent rule
+
+If the host register has `pending_change` with `impact` in `{tests, product, legal-review}` and **no** `aligned_in`, do **not** state full EAA conformity in PR text — implement only the scoped engineering delta.
+
+## Detect
+
+- EUR-Lex: [Directive (EU) 2019/882](https://eur-lex.europa.eu/legal-content/EN/?uri=CELEX:32019L0882) (consolidated text, amending acts)
+- EU **harmonised standards** index — row for **2019/882** vs **2016/2102** (WAD)
+- ETSI EN 301 549 lifecycle (draft → published → delivered to Commission → OJEU)
+- [AccessibleEU](https://accessible-eu-centre.ec.europa.eu/) news
+- National authorities for markets listed on the host register
+
+## Triage
+
+Distinguish: **EAA (2019/882)** vs **WAD (2016/2102)** vs **national-only**; **directive** vs **implementing act** vs **EN edition** vs **OJEU citation only**.
+
+## Classify impact
+
+| Impact | Align |
+|--------|--------|
+| `docs-only` | Register + `euaa` / `en301549` README + taxonomy strings |
+| `constitution` | This pack (patch or minor) + CHANGELOG `### Regulatory alignment` |
+| `tests` | New/changed `@compliance` titles; regenerate catalogs |
+| `product` | UI/engineering work outside this playbook |
+| `legal-review` | No “presumption of conformity” claims until legal updates the register |
+
+## Align (minimal diff)
+
+1. Update host `compliance/accessibility-regulatory-register.md` (`baseline`, `last_verified`, `pending_change`, `aligned_in`, `owner`).
+2. Update `euaa/` and `en301549/` indexes; `wcag/V*` only if success criteria change.
+3. Host: `audit-taxonomy.ts`, SOA, Storybook/reporter copy; regenerate `public/audit-reports/` and test catalog.
+4. Bump **ai-constitution** **patch** (docs) or **minor** (new tests). Tag; bump host submodule.
+
+## ID stability
+
+| Layer | On change |
+|-------|-----------|
+| `EUAA-*` | Update README mapping; IDs stay |
+| `EN301549-4.1.1-*` | New EN edition → `EN301549-4.2.0-*` (or new folder); archive previous edition one release |
+| `WCAG-2.2-*` | Errata: same IDs; new WCAG 2.x: planned prefix migration |
+
+## Cadence
+
+- **Quarterly** register review (owner named on the register)
+- **Weekly** OJEU check optional during EAA launch windows
+
+## Verify
+
+- Register `last_verified` is current
+- Host lint + `test:audit-compliance` + `test:catalog` as applicable
+- Optional: `EUAA-REGISTER-001` — register exists, `last_verified` within 120 days, EN edition matches `en301549/README.mdc`

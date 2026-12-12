@@ -25,7 +25,7 @@ Besides YAML `id` (file-level, e.g. `TS-001`), most rules use section IDs under 
 | `WSTG-v42-` | `security/owasp-wstg/W*.mdc` | `WSTG-v42-INPV-01` |
 | `MASVS-` | `security/owasp-masvs/M*.mdc` | `MASVS-PLATFORM-1` |
 | `MASTG-TEST-` | `security/owasp-mastg/T*.mdc` | `MASTG-TEST-0101` |
-| `WCAG-` / `ISO-` / `SOC2-` / `ISO-42001-` | `compliance/{wcag,iso,soc2}/*.mdc` | `WCAG-2.1-1.3.1`, `ISO-42001-A.7` |
+| `WCAG-` / `EN301549-` / `EUAA-` / `ISO-` / `SOC2-` / `ISO-42001-` | `compliance/{wcag,en301549,euaa,iso,soc2}/*.mdc` | `WCAG-2.2-1.3.1`, `ISO-42001-A.7` |
 | `TS-` | `typescript.mdc` + `typescript/*.mdc` | `TS-011` |
 | `BIOME-` | `biome.mdc` | `BIOME-005` |
 | `CC-` | `clean-code.mdc` | `CC-007` |

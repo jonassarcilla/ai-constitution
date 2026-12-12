@@ -29,6 +29,7 @@ Match the files you touch to a row, then read the minimal pins (do not load the 
 | Security (web) | `security/deployment-surface.mdc` + one ASVS/WSTG chapter |
 | Dependencies | `security/dependency-governance.mdc` |
 | ISO 42001 / agent prompts / AIMS | `compliance/iso/42001-aims.mdc` (`AW-COMPLIANCE-AIMS`) |
+| EAA / EN 301 549 / a11y `@compliance` | Host `compliance/accessibility-regulatory-register.md` if present; `compliance/euaa/README.mdc` (`AW-COMPLIANCE-EU`) |
 
 Full registry: [`docs/defaults/core/00-global/applies-when.mdc`](../core/00-global/applies-when.mdc).
 

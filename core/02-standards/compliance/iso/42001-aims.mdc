@@ -15,7 +15,7 @@ alwaysApply: false
 
 **Scope:** Agent-facing controls for **AI-assisted software development** (coding agents, prompts, generated code). Not a full product-AI certification pack. Host SOA marks product-AI lifecycle controls N/A until the host ships AI systems.
 
-**Default triad:** ISO 27001 + SOC 2 + ISO 42001 are always in scope for `@compliance` (with WCAG / ISO/IEC 40500 for a11y).
+**Default triad:** ISO 27001 + SOC 2 + ISO 42001 are always in scope for `@compliance` (with WCAG 2.2 · EN 301 549 · EU Accessibility Act for a11y).
 
 ---
 

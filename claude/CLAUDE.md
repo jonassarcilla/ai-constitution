@@ -28,6 +28,7 @@ Before editing, match the change path to a row and **read** the pinned files (mi
 | Security (web) | `security/deployment-surface.mdc` + one ASVS/WSTG chapter |
 | `package.json` / lockfile | `security/dependency-governance.mdc` |
 | ISO 42001 / agent prompts / AIMS | `compliance/iso/42001-aims.mdc` (`AW-COMPLIANCE-AIMS`) |
+| EAA / EN 301 549 / a11y `@compliance` | Host `compliance/accessibility-regulatory-register.md` if present; `compliance/euaa/README.mdc` (`AW-COMPLIANCE-EU`) |
 | Product package rules | matching `docs/overrides/03-packages/*` |
 
 Full table: [`applies-when.mdc`](../core/00-global/applies-when.mdc) (`AW-003`).

@@ -74,6 +74,7 @@ Pin paths are relative to a host that mounts this pack at `docs/defaults`. Prefe
 | `AW-12F` | Deployable `apps/**` twelve-factor concerns | `…/twelve-factor.mdc` |
 | `AW-CC` | General craftsmanship / refactor | `…/clean-code.mdc` (summary; chapter only if needed) |
 | `AW-COMPLIANCE-AIMS` | Agent rules, prompts, LLM/AI paths, ISO 42001 / `@compliance` AIMS cites | `…/compliance/iso/42001-aims.mdc` (+ `compliance/README.mdc` when expanding SOA) |
+| `AW-COMPLIANCE-EU` | EAA / EN 301 549 scope, `@compliance` EU evidence, regulatory register updates | Host `compliance/accessibility-regulatory-register.md` (if present) → `…/compliance/euaa/README.mdc` → `…/compliance/en301549/README.mdc` → `wcag/` chapter only if citing criteria |
 
 Product packages: also pin matching `docs/overrides/03-packages/*.mdc` when present.
 

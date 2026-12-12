@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.4.0] - 2026-12-12
+
+### Breaking
+- Internal a11y `@compliance` IDs are **`WCAG-2.2-*`** (was `WCAG-2.1-*`). Same success-criterion numbers unless noted.
+- **ISO/IEC 40500:2012** removed from default frameworks and `ISO-IEC-40500-*` prefix. Hosts should drop duplicate ISO tests and cite `WCAG-2.2-*`. (ISO/IEC 40500:2025 equals WCAG 2.2; EN 301 549 is the EU path.)
+- WCAG 2.2 **4.1.1 Parsing** is obsolete — do not add tests for it.
+
+### Added
+- Default accessibility stack: **WCAG 2.2 AA** · **EN 301 549 v4.1.1** · **EU Accessibility Act** (Directive (EU) 2019/882)
+- `core/02-standards/compliance/euaa/` — index + `amendment-alignment.mdc` (detect/triage/align when directive, OJEU, EN, or WCAG changes)
+- `core/02-standards/compliance/en301549/` — v4.1.1 pin; WAD vs EAA; `web-content.mdc` clauses 9–11
+- `AW-COMPLIANCE-EU` in `applies-when.mdc`
+- WCAG 2.2-only operable rows: `2.4.11`, `2.4.13`, `2.5.7` (backlog-friendly); `2.5.8` already present
+
+### Changed
+- `a11y.mdc` A11Y-009 / `reactjs/a11y-governance.mdc`: Biome + axe remain implementation gates; `@compliance` titles are evidence (`WCAG-2.2-*` / optional `EN301549-*`)
+- UIUX C1.6 floor → WCAG 2.2 AA
+- Hosts: bump submodule; rename test titles; update `audit-taxonomy.ts`; add `compliance/accessibility-regulatory-register.md`
+
+### Regulatory alignment
+- Engineering pin: EN 301 549 **v4.1.1** + WCAG 2.2. OJEU citation under 2019/882 tracked on the **host register** (not assumed).
+
 ## [0.3.0] - 2026-08-30
 
 ### Added

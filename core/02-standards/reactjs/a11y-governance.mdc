@@ -27,6 +27,7 @@ Accessibility must be enforced as a release gate, not treated as best-effort.
    - Components are not production-ready without keyboard access, semantic naming, and focus visibility.
 2. **Automated checks in CI**
    - Run static a11y lint checks (Biome) and runtime checks (axe/Storybook a11y where applicable).
+   - **Biome + axe** gate implementation. **`@compliance` titles** cite **`WCAG-2.2-*`** / optional **`EN301549-*`** for EUAA → EN 301 549 → WCAG 2.2 evidence (not a substitute for lint/axe).
 3. **Severity policy**
    - Critical/serious a11y violations block merge.
    - Moderate warnings require explicit triage and owner.

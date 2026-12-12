@@ -1,0 +1,37 @@
+---
+id: COMPLIANCE-EN301549-INDEX
+priority: P1
+reference: "EN 301 549 v4.1.1 | Accessibility requirements for ICT products and services"
+description: "Trigger when citing EN 301 549 clauses for @compliance or mapping EAA to WCAG 2.2"
+globs: ["packages/**", "apps/**", "compliance/**"]
+alwaysApply: false
+---
+
+# COMPLIANCE-EN301549-INDEX: EN 301 549
+
+**Canonical path:** `docs/defaults/core/02-standards/compliance/en301549/README.mdc`. **Index:** [compliance/README.mdc](../README.mdc).
+
+**Engineering pin:** **EN 301 549 v4.1.1** (ETSI, 2026) — clauses **9–11** (web, non-web documents, non-web software) align with **WCAG 2.2**. Topic: [`web-content.mdc`](./web-content.mdc).
+
+**Requirement IDs:** `EN301549-4.1.1-{clause}` (edition in the prefix). When the edition changes, follow [`euaa/amendment-alignment.mdc`](../euaa/amendment-alignment.mdc).
+
+## WAD vs EAA (do not conflate)
+
+| Law | Directive | Typical EN pin | Notes |
+|-----|-----------|----------------|-------|
+| **EAA** | (EU) **2019/882** | v4.1.1 engineering; **OJEU citation** tracked on host register | Products and services in scope of the Act |
+| **WAD** | (EU) **2016/2102** | Often **v3.2.1** via Implementing Decision (EU) 2021/1339 | Public-sector websites and apps |
+
+Publication of v4.1.1 is **not** automatic EAA legal reference. Presumption of conformity waits on **OJEU citation** under 2019/882.
+
+## Topics
+
+| ID | File |
+|----|------|
+| COMPLIANCE-EN301549-WEB-001 | [`web-content.mdc`](./web-content.mdc) |
+
+## Composer usage
+
+```text
+Map ICT web clauses to @docs/defaults/core/02-standards/compliance/en301549/web-content.mdc (EN301549-4.1.1-9).
+```

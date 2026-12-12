@@ -31,13 +31,13 @@ alwaysApply: false
 
 #### UIUX-C3.1
 
-**PUI:** `C3.1` (level **P1**) · **Also:** `WCAG-2.1-1.4.3`, `A11Y-007`
+**PUI:** `C3.1` (level **P1**) · **Also:** `WCAG-2.2-1.4.3`, `A11Y-007`
 
 **Verify that:** Small text (18px regular or smaller) has at least 4.5:1 contrast. Large text (18px+ bold or 24px+ regular) and UI chrome (borders, controls) have at least 3:1.
 
 #### UIUX-C3.2
 
-**PUI:** `C3.2` (level **P1**) · **Also:** `WCAG-2.1-1.4.1`
+**PUI:** `C3.2` (level **P1**) · **Also:** `WCAG-2.2-1.4.1`
 
 **Verify that:** Status, errors, and selection use a non-colour cue (text, icon, or pattern) in addition to hue.
 

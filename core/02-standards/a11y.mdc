@@ -62,7 +62,7 @@ Cite sections in prompts with `@file` plus an ID (e.g. `A11Y-003`).
 #### A11Y-003
 
 
-ARIA attributes must be **allowed for the element’s role** and must reference **IDs that exist in the DOM** at the time assistive tech reads them. Automated rules (axe, Storybook a11y, RGAA, EN 301 549) flag violations as **critical** or **serious**.
+ARIA attributes must be **allowed for the element’s role** and must reference **IDs that exist in the DOM** at the time assistive tech reads them. Automated rules (axe, Storybook a11y, RGAA, **EN 301 549**) flag violations as **critical** or **serious**. EN 301 549 v4.1.1 web clauses follow **WCAG 2.2 AA**; see [`compliance/en301549/web-content.mdc`](compliance/en301549/web-content.mdc).
 
 ### 2.1 Listbox triggers — never use `aria-controls` (repo rule)
 
@@ -293,7 +293,7 @@ When `renderControlOnly` is false (standalone), use **`FieldAssociableLabel`** s
 
 ### 5.2 VSCode design system (`packages/react/vscode`)
 
-Each shipped molecule/organism needs a **`*.compliance.test.tsx`** (or a `[@compliance]` block in `*.test.tsx`) citing WCAG ids, plus keyboard coverage for **2.1.1** where the control is interactive. Manual SR verification is **required** for `SUITE-A11Y` cases (`manualVerification: 'required'` in `suite-meta.ts`); follow §10.
+Each shipped molecule/organism needs a **`*.compliance.test.tsx`** (or a `[@compliance]` block in `*.test.tsx`) citing **`WCAG-2.2-*`** ids, plus keyboard coverage for **2.1.1** where the control is interactive. Manual SR verification is **required** for `SUITE-A11Y` cases (`manualVerification: 'required'` in `suite-meta.ts`); follow §10.
 
 | Component | Role / naming | Keyboard (2.1.1) | Live regions | Automated `@compliance` |
 |-----------|---------------|------------------|--------------|-------------------------|
@@ -396,7 +396,7 @@ Manual verification protocol: **§11** (`A11Y-012`). WCAG catalog entries: [`com
 - [ ] Storybook / tests cover at least one keyboard path for composite widgets.
 - [ ] Multiple Fields (30) story: no serious *background color could not be determined* / *partially obscured* on `#field_*` or labels (§6.2).
 - [ ] Non-error status changes use `role="status"` or `aria-live="polite"` — not duplicate `role="alert"` (§9).
-- [ ] VSCode components: `*.compliance.test.tsx` cites WCAG ids; interactive widgets include **2.1.1** keyboard test (§5.2).
+- [ ] VSCode components: `*.compliance.test.tsx` cites `WCAG-2.2-*` ids; interactive widgets include **2.1.1** keyboard test (§5.2).
 - [ ] Touched `SUITE-A11Y` cases: manual SR pass recorded per §10 (NVDA or VoiceOver minimum).
 - [ ] Layout, overlay, or typography changes: manual magnification pass per §11 (200% zoom minimum; reflow when width-constrained).
 
@@ -429,6 +429,8 @@ bunx biome check packages/react/src/components/ui/type-pill.tsx
 | `useSemanticElements` | info | Prefer `<button>` / `<a>` over `div` + `role` (suggestion only) |
 
 These complement (do not replace) **axe** / Storybook a11y — Biome is static analysis; axe catches runtime ARIA reference and contrast issues.
+
+**Biome + axe enforce implementation** (this section and [`reactjs/a11y-governance.mdc`](reactjs/a11y-governance.mdc)). **`@compliance` Vitest titles** cite **`WCAG-2.2-*`** (and optional **`EN301549-*`**) for evidence traceability: EU Accessibility Act → EN 301 549 v4.1.1 → WCAG 2.2. This pack does **not** change Biome `a11y` rule IDs when WCAG versions bump; 2.2-only criteria (`2.4.11`, `2.5.7`, …) are covered by tests and manual `SUITE-A11Y` checks, not extra Biome rules.
 
 ### 8.2 Package overrides
 

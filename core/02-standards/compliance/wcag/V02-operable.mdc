@@ -1,7 +1,7 @@
 ---
 id: COMPLIANCE-WCAG-V02-001
 priority: P1
-reference: "WCAG 2.1 | Principle 2 Operable"
+reference: "WCAG 2.2 | Principle 2 Operable"
 description: "Trigger when verifying keyboard access, timing, seizures, navigation, and input modalities"
 globs: ["packages/react/*/src/**", "apps/**/src/**"]
 alwaysApply: false
@@ -23,16 +23,18 @@ Implementation patterns: [`a11y.mdc`](../../a11y.mdc) §2 (keyboard), §5.2 (VSC
 
 | ID | Level | Summary |
 |----|-------|---------|
-| [WCAG-2.1-2.1.1](#wcag-2-1-2-1-1) | A | Keyboard — all functionality available via keyboard |
-| [WCAG-2.1-2.4.7](#wcag-2-1-2-4-7) | AA | Focus visible — keyboard focus indicator visible |
+| [WCAG-2.2-2.1.1](#wcag-2-2-2-1-1) | A | Keyboard — all functionality available via keyboard |
+| [WCAG-2.2-2.4.7](#wcag-2-2-2-4-7) | AA | Focus visible — keyboard focus indicator visible |
+| [WCAG-2.2-2.4.11](#wcag-2-2-2-4-11) | AA | Focus not obscured (minimum) |
+| [WCAG-2.2-2.4.13](#wcag-2-2-2-4-13) | AA | Focus appearance (when asserted) |
+| [WCAG-2.2-2.5.7](#wcag-2-2-2-5-7) | AA | Dragging movements — alternative for pointer drag |
 | [WCAG-2.2-2.5.8](#wcag-2-2-2-5-8) | AA | Target size minimum (24×24 CSS px) |
-| *Reserved* | — | Add rows (e.g. 2.4.3 Focus Order) when `@compliance` tests cite them |
 
 ---
 
 ## 2. Core constraints
 
-### WCAG-2.1-2.1.1
+### WCAG-2.2-2.1.1
 
 **Keyboard (Level A).** Every interactive VSCode component and the host project widget must be operable without a pointing device.
 
@@ -48,9 +50,25 @@ Implementation patterns: [`a11y.mdc`](../../a11y.mdc) §2 (keyboard), §5.2 (VSC
 
 **Gaps (track in component backlog):** `Dialogs` focus trap + Escape; `Labels` actionable chips; full `VscodeShell` tab order.
 
-### WCAG-2.1-2.4.7
+### WCAG-2.2-2.4.7
 
 **Focus Visible (Level AA).** Interactive controls use `:focus-visible` (or design-system equivalent) so keyboard users see which element is focused. See [`A11Y-002`](../../a11y.mdc#a11y-002). Verified manually in Storybook and browser specs where focus ring CSS is asserted.
+
+### WCAG-2.2-2.4.11
+
+**Focus Not Obscured (Minimum) (Level AA, WCAG 2.2).** When a component receives keyboard focus, it is not entirely hidden by author-created content (sticky chrome, toasts, drawers).
+
+**Backlog:** layout/overlay organisms (`VscodeShell`, dialogs, notifications). Manual: [`A11Y-012`](../../a11y.mdc#a11y-012). Add `@compliance` tests when coverage exists.
+
+### WCAG-2.2-2.4.13
+
+**Focus Appearance (Level AAA in WCAG 2.2; treat as **AA floor in this pack** only when a host asserts it).** Focus indicator area and contrast meet WCAG 2.2 2.4.13 when the host opts in. Default host bar remains **2.4.7** plus [`A11Y-002`](../../a11y.mdc#a11y-002).
+
+### WCAG-2.2-2.5.7
+
+**Dragging Movements (Level AA, WCAG 2.2).** Functionality that uses a dragging movement can be achieved by a single pointer without dragging (click/keyboard alternative).
+
+**Backlog:** drag-reorder lists, splitters, canvas. Cite `WCAG-2.2-2.5.7:` when those widgets ship `@compliance` tests.
 
 ### WCAG-2.2-2.5.8
 

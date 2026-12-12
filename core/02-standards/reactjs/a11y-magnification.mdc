@@ -40,9 +40,9 @@ Record pass/fail in the PR or test catalog note (`manualVerification`), same as 
 
 | Criterion | Requirement |
 |-----------|-------------|
-| [WCAG-2.1-1.4.4](../compliance/wcag/V01-perceivable.mdc#wcag-2-1-1-4-4) | Text resizable to **200%** without loss of content or functionality |
-| [WCAG-2.1-1.4.10](../compliance/wcag/V01-perceivable.mdc#wcag-2-1-1-4-10) | **Reflow** at 320 CSS px width — no two-dimensional scrolling for vertical content |
-| [WCAG-2.1-1.4.12](../compliance/wcag/V01-perceivable.mdc#wcag-2-1-1-4-12) | User text-spacing overrides do not break layout |
+| [WCAG-2.2-1.4.4](../compliance/wcag/V01-perceivable.mdc#wcag-2-2-1-4-4) | Text resizable to **200%** without loss of content or functionality |
+| [WCAG-2.2-1.4.10](../compliance/wcag/V01-perceivable.mdc#wcag-2-2-1-4-10) | **Reflow** at 320 CSS px width — no two-dimensional scrolling for vertical content |
+| [WCAG-2.2-1.4.12](../compliance/wcag/V01-perceivable.mdc#wcag-2-2-1-4-12) | User text-spacing overrides do not break layout |
 | [WCAG-2.2-2.5.8](../compliance/wcag/V02-operable.mdc#wcag-2-2-2-5-8) | Minimum **24×24 CSS px** target size (or equivalent spacing) |
 
 ---
@@ -158,8 +158,8 @@ Record result in PR description or test catalog (`manualVerification`).
 
 When adding automated coverage for magnification-related criteria, cite in test titles:
 
-- `WCAG-2.1-1.4.4:` — resize text / 200% zoom smoke (layout assertions)
-- `WCAG-2.1-1.4.10:` — reflow at narrow viewport (no `document.documentElement.scrollWidth` overflow for primary column)
+- `WCAG-2.2-1.4.4:` — resize text / 200% zoom smoke (layout assertions)
+- `WCAG-2.2-1.4.10:` — reflow at narrow viewport (no `document.documentElement.scrollWidth` overflow for primary column)
 
 ### ❌ BAD
 
